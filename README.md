@@ -6,7 +6,11 @@ Visual inspirado no portal [Diolinux](https://diolinux.com.br), com tema escuro 
 
 ## Estrutura do repositório
 
-- `index.html` → página inicial (`https://tyagoalves.github.io/`) com destaques, guias, catálogo filtrável de projetos e seção Sobre.
+- `index.html` → página inicial (`https://tyagoalves.github.io/`).
+- `guias/index.html` → página dedicada de **Blog & Guias**.
+- `projetos/index.html` → catálogo dedicado de **Projetos** (com filtros por categoria).
+- `sobre/index.html` → página dedicada **Sobre** (perfil, experiência e tecnologias).
+- `contato/index.html` → página dedicada **Contato** (e-mail com botão copiar, GitHub, LinkedIn e YouTube em breve).
 - `projetos/<slug>/index.html` → 9 páginas dedicadas de projetos e guias:
   - `antigravity-no-linux`
   - `monitores-no-linux`

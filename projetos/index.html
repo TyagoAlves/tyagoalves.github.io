@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos — Tyago Alves</title>
+<meta name="description" content="Catálogo completo dos projetos open source de Tyago Alves: Linux, Rust/Tauri, C++20, Python, IA local, privacidade, redes e sistemas web.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/portal.css?v=1">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../">Início</a><span>/</span><span>Projetos</span></div>
+
+  <div class="page-hero">
+    <span class="cat-chip">Projetos Open Source</span>
+    <h1>Todos os projetos</h1>
+    <p class="lead">Filtre por área para explorar ferramentas Linux, aplicações desktop, inteligência artificial local, privacidade, redes e sistemas web.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+    <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false">Linux</button>
+    <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Desktop &amp; Software</button>
+    <button type="button" class="filter-btn" data-filter="ia" aria-pressed="false">IA &amp; Privacidade</button>
+    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Sistemas</button>
+    <button type="button" class="filter-btn" data-filter="seguranca" aria-pressed="false">Redes &amp; Segurança</button>
+  </div>
+
+  <div class="cards" id="projects-grid">
+    <article class="post" data-cat="linux software">
+      <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--blue)">Linux · Produtividade</span>
+          <span class="badge">Python · GTK3</span>
+        </div>
+        <h2><a href="https://tyagoalves.github.io/wintools/">WinTools</a></h2>
+        <p>Instalador gráfico GTK3 que traz Win+H (ditado VOSK offline), Win+Shift+S (print), Win+Shift+T (OCR multi-monitor) e Win+V (CopyQ) ao Linux.</p>
+        <div class="card-links">
+          <a href="https://tyagoalves.github.io/wintools/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/wintools">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="web software">
+      <img class="thumb" src="../assets/prints/opendesign-rust.png" alt="Interface do OpenDesign">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--purple)">Design &amp; Desktop</span>
+          <span class="badge">Rust · Tauri · Fabric.js</span>
+        </div>
+        <h2><a href="opendesign-rust/">OpenDesign</a></h2>
+        <p>Editor gráfico offline e open source (alternativa ao Canva) para posts e carrosséis, empacotado em um único .exe para Windows via Tauri.</p>
+        <div class="card-links">
+          <a href="opendesign-rust/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/OpenDesign-Rust/">Site oficial</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="ia seguranca web">
+      <img class="thumb" src="../assets/prints/anonimizador-local.png" alt="Anonimizador Local em execução">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--green)">Segurança &amp; Privacidade</span>
+          <span class="badge">JavaScript</span>
+        </div>
+        <h2><a href="anonimizador-local-presidio-js/">Anonimizador Local</a></h2>
+        <p>Limpe CPF, CNPJ, e-mails, telefones e cartões direto no navegador antes de colar textos em IAs — 100% offline e com trava de validação.</p>
+        <div class="card-links">
+          <a href="anonimizador-local-presidio-js/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">App ao vivo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/prints/prontuario-psicologico.png" alt="Painel do Prontuário Psicológico">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--blue)">Sistemas &amp; Aplicações</span>
+          <span class="badge">TypeScript</span>
+        </div>
+        <h2><a href="prontuario-para-psicologos/">Prontuário Psicológico</a></h2>
+        <p>Sistema web open source para organizar pacientes, evoluções de sessão, agenda e termos LGPD, com exportação em PDF e painel personalizável.</p>
+        <div class="card-links">
+          <a href="prontuario-para-psicologos/">Abrir página →</a>
+          <a href="https://psipront.vercel.app">Demo online</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="linux">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--green)">Linux · Instalação</span>
+          <span class="badge">Bash · Python 3</span>
+        </div>
+        <h2><a href="antigravity-no-linux/">Antigravity no Linux</a></h2>
+        <p>Script automatizado para instalar o Google Antigravity 2.0+ (.tar.gz) com ícone oficial no menu, dock e comando no terminal.</p>
+        <div class="card-links">
+          <a href="antigravity-no-linux/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="linux">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--amber)">Linux · Monitores</span>
+          <span class="badge">Xorg · Wayland</span>
+        </div>
+        <h2><a href="monitores-no-linux/">Monitores sem EDID</a></h2>
+        <p>Script e guia para forçar 1368×768 e alinhar múltiplos monitores VGA/adaptadores que não enviam o EDID no Linux.</p>
+        <div class="card-links">
+          <a href="monitores-no-linux/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="software">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--amber)">Desktop · Produtividade</span>
+          <span class="badge">Rust · Tauri · TS</span>
+        </div>
+        <h2><a href="pomodoro-tomato/">Pomodoro Tomato</a></h2>
+        <p>Temporizador Pomodoro desktop com widget flutuante e histórico local em SQLite, unindo backend em Rust/Tauri e interface em TypeScript.</p>
+        <div class="card-links">
+          <a href="pomodoro-tomato/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="software linux">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--red)">Mídia · Nativo</span>
+          <span class="badge">C++20</span>
+        </div>
+        <h2><a href="cinecpp-core/">CineCPP-Core</a></h2>
+        <p>Núcleo leve de editor de vídeo em C++20 voltado a Alpine Linux, com timeline, leitura nativa via FFmpeg e atalhos inspirados em editores profissionais.</p>
+        <div class="card-links">
+          <a href="cinecpp-core/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="ia">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--purple)">Inteligência Artificial</span>
+          <span class="badge">Python</span>
+        </div>
+        <h2><a href="opencode-lite/">OpenCode Lite</a></h2>
+        <p>Assistente de programação no terminal com IA local via Ollama ou APIs na nuvem, capaz de ler, editar e buscar arquivos com tool calling.</p>
+        <div class="card-links">
+          <a href="opencode-lite/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="seguranca linux">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--cyan)">Infraestrutura &amp; Redes</span>
+          <span class="badge">FreeBSD · PF · AWS</span>
+        </div>
+        <h2><a href="brsense/">BRSense</a></h2>
+        <p>Laboratório de firewall combinando FreeBSD 14 (PF) e automação no Windows Defender Firewall, com exportação de logs para AWS S3 e painel web.</p>
+        <div class="card-links">
+          <a href="brsense/">Abrir página →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="sec-subhead">Outros repositórios úteis<span class="dot">.</span></h2>
+  <div class="mini-list">
+    <a class="mini-item" href="https://github.com/TyagoAlves/style">
+      <b>style</b>
+      <span>Cabeçalho, menu, zoom de imagens, tema Claro/Escuro e rodapé únicos deste portal.</span>
+    </a>
+    <a class="mini-item" href="https://github.com/TyagoAlves/Gerenciador-AD">
+      <b>Gerenciador AD</b>
+      <span>Gerenciamento de Active Directory com PowerShell e Windows Forms.</span>
+    </a>
+    <a class="mini-item" href="https://github.com/TyagoAlves/Fila-Tecnicos-Service-Desk">
+      <b>Fila de Técnicos — Service Desk</b>
+      <span>Organização de filas e rotinas de atendimento para equipes de suporte.</span>
+    </a>
+    <a class="mini-item" href="https://github.com/TyagoAlves/CaixaD-aguaSmart">
+      <b>Caixa d'Água Smart</b>
+      <span>Automação e monitoramento com hardware usando C++ e ESP8266.</span>
+    </a>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+  (function () {
+    var filterBtns = document.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll("#projects-grid .post");
+    filterBtns.forEach(function (fb) {
+      fb.addEventListener("click", function () {
+        var f = fb.getAttribute("data-filter");
+        filterBtns.forEach(function (b) {
+          var active = b === fb;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute("data-cat") || "").split(" ");
+          var show = (f === "all") || cats.indexOf(f) !== -1;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+  })();
+</script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
+</body>
+</html>

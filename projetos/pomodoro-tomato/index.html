@@ -17,18 +17,18 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=6">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Pomodoro Tomato</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>Pomodoro Tomato</span></div>
 
   <div class="project-grid">
     <article class="article-body">
-      <div class="back-row"><a class="back-link" href="../../#projetos">← Todos os projetos</a></div>
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--amber);color:#261602">Desktop · Produtividade</span>
       <h1>Pomodoro Tomato: foco no desktop com interface leve em Rust e Tauri</h1>
       <p class="lead">Um temporizador Pomodoro simples e direto para o computador — nascido do Tomato (Kotlin Multiplatform) e evoluído para uma versão desktop nativa com widget flutuante e histórico salvo localmente.</p>
@@ -43,6 +43,7 @@
         <a href="#detalhes">Original vs Desktop</a>
         <a href="#como-usar">Como explorar</a>
         <a href="#notas">Próximos passos</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <div class="callout"><b>Duas frentes no mesmo repositório:</b> a branch <code>main</code> preserva a base original multiplataforma (Kotlin/Compose), enquanto a evolução <code>PomodoroTauri</code> foca em um aplicativo desktop mais leve e integrado ao sistema.</div>
@@ -98,6 +99,22 @@ git branch -a
           </div>
         </details>
       </section>
+    
+      <section id="faq">
+        <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>Já existe instalador pronto para baixar?</summary>
+          <p>Ainda não. Por enquanto o projeto está disponível a partir do código-fonte — os instaladores para Linux e Windows fazem parte dos próximos passos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso de internet ou conta para usar?</summary>
+          <p>Não. O temporizador, as preferências e o histórico de sessões funcionam totalmente offline em SQLite local.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Qual a diferença entre a branch main e a versão desktop?</summary>
+          <p>A <code>main</code> preserva a base original em Kotlin Multiplatform; a linha <code>PomodoroTauri</code> foca em um app desktop leve com Rust, Tauri e TypeScript.</p>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">
@@ -130,6 +147,6 @@ git branch -a
 <div id="site-footer"></div>
 
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 </body>
 </html>

@@ -312,6 +312,26 @@ details.clean-fold summary{
 }
 details.clean-fold .fold-body{margin-top:12px}
 
+details.faq-item{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:13px 16px;
+  margin-bottom:10px;
+  background:var(--surface);
+}
+details.faq-item summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--ink);
+  padding:4px 0;
+  font-size:.95rem;
+}
+details.faq-item p{
+  color:var(--sub);
+  margin:8px 0 2px;
+  font-size:.92rem;
+}
+
 /* sidebar */
 aside.sidebar{
   position:sticky;

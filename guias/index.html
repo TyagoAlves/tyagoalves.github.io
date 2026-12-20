@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog &amp; Guias — Tyago Alves</title>
+<meta name="description" content="Guias práticos e tutoriais de Linux escritos por Tyago Alves: atalhos do Windows no Linux, instalação do Google Antigravity 2.0+ e múltiplos monitores sem EDID.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/portal.css?v=1">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../">Início</a><span>/</span><span>Blog &amp; Guias</span></div>
+
+  <div class="page-hero">
+    <span class="cat-chip" style="background:var(--green)">Blog &amp; Guias</span>
+    <h1>Guias práticos de Linux e tutoriais</h1>
+    <p class="lead">Passo a passo direto ao ponto com soluções reais que uso no meu dia a dia no Linux — scripts prontos, explicações claras e foco em fazer funcionar rápido.</p>
+  </div>
+
+  <div class="cards">
+    <article class="post">
+      <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools no Linux">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--blue)">Tutorial · Atalhos Linux</span>
+          <span class="badge">Python · GTK3</span>
+        </div>
+        <h2><a href="https://tyagoalves.github.io/wintools/">Como trazer Win+H, Win+Shift+S, Win+Shift+T e Win+V ao Linux</a></h2>
+        <p>Configure ditado por voz 100% offline, print/recorte, OCR multi-monitor e histórico do Ctrl+C em menos de 1 minuto com instalador gráfico.</p>
+        <div class="card-links">
+          <a href="https://tyagoalves.github.io/wintools/">Abrir guia completo →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--green)">Guia Linux · Script</span>
+          <span class="badge">Bash · Python 3</span>
+        </div>
+        <h2><a href="../projetos/antigravity-no-linux/">Como instalar o Google Antigravity (v2.0+) no Linux</a></h2>
+        <p>Script automatizado para instalar o pacote <code>.tar.gz</code> no modo usuário ou <code>/opt</code>, extrair o ícone oficial do <code>app.asar</code> e criar o atalho no menu e terminal.</p>
+        <div class="card-links">
+          <a href="../projetos/antigravity-no-linux/">Abrir guia completo →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--amber)">Guia Linux · Monitores</span>
+          <span class="badge">Xorg · Wayland</span>
+        </div>
+        <h2><a href="../projetos/monitores-no-linux/">Como corrigir monitores travados em 1024×768 (sem EDID)</a></h2>
+        <p>Entenda por que cabos VGA e adaptadores travam a resolução e use um script pronto para forçar <code>1368×768</code> e alinhar vários monitores no Xorg e Wayland.</p>
+        <div class="card-links">
+          <a href="../projetos/monitores-no-linux/">Abrir guia completo →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="sec-subhead">Mais conteúdos em breve<span class="dot">.</span></h2>
+  <p class="lead">Novos guias de Linux, automação, segurança e IA local serão publicados aqui conforme os projetos evoluem.</p>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="guias"></script>
+</body>
+</html>

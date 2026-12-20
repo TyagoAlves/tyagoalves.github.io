@@ -17,18 +17,18 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=6">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Anonimizador Local</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>Anonimizador Local</span></div>
 
   <div class="project-grid">
     <article class="article-body">
-      <div class="back-row"><a class="back-link" href="../../#projetos">← Todos os projetos</a></div>
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--green)">Segurança &amp; Privacidade</span>
       <h1>Anonimizador Local: remova CPF, e-mails e dados sensíveis antes de usar IA</h1>
       <p class="lead">Cole um texto no navegador e limpe automaticamente CPFs, CNPJs, e-mails, telefones e cartões antes de enviar para ferramentas de IA. Tudo roda 100% offline, sem backend e sem mandar nada para nenhum servidor.</p>
@@ -47,6 +47,7 @@
         <a href="#detalhes">Antes e depois</a>
         <a href="#como-usar">Como usar no código</a>
         <a href="#notas">Dados detectados</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <figure class="cover">
@@ -103,6 +104,22 @@ resultado.anonymized;  // null quando bloqueado</code></pre>
           </div>
         </details>
       </section>
+    
+      <section id="faq">
+        <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>O texto colado é enviado para algum servidor?</summary>
+          <p>Não. Todo o processamento roda localmente no seu navegador em JavaScript puro, sem backend e sem requisições externas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ele garante 100% de detecção de dados pessoais?</summary>
+          <p>Não. Como usa regras, léxico e validadores matemáticos (sem modelo neural de IA), funciona como uma camada extra de proteção — revise sempre o resultado antes de compartilhar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O que acontece se a validação final encontrar algum dado restante?</summary>
+          <p>Por usar trava de segurança (<i>fail-closed</i>), o sistema bloqueia a liberação da saída em vez de entregar um texto com risco de vazamento.</p>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">
@@ -136,6 +153,6 @@ resultado.anonymized;  // null quando bloqueado</code></pre>
 <div id="site-footer"></div>
 
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 </body>
 </html>

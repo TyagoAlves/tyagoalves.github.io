@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — Tyago Alves</title>
+<meta name="description" content="Entre em contato com Tyago Alves por e-mail, GitHub ou LinkedIn para dúvidas, sugestões de projetos ou colaborações open source.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/portal.css?v=1">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../">Início</a><span>/</span><span>Contato</span></div>
+
+  <div class="page-hero">
+    <span class="cat-chip">Contato</span>
+    <h1>Vamos conversar</h1>
+    <p class="lead">Fique à vontade para mandar dúvidas sobre qualquer guia, sugerir melhorias nos projetos ou trocar ideias sobre Linux, desenvolvimento e automação.</p>
+  </div>
+
+  <div class="cards two">
+    <article class="post contact-card">
+      <div class="in">
+        <span class="ic">📧</span>
+        <h2>E-mail direto</h2>
+        <p>Melhor canal para conversas mais longas, parcerias ou sugestões de projetos.</p>
+        <span class="val" id="email-val">tyagoalvesds@outlook.com.br</span>
+        <div class="card-links" style="border-top:none;padding-top:0;margin-top:0">
+          <a class="btn blue small" href="mailto:tyagoalvesds@outlook.com.br">Enviar e-mail</a>
+          <button type="button" class="btn ghost small" id="copy-email-btn">Copiar e-mail</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post contact-card">
+      <div class="in">
+        <span class="ic">💻</span>
+        <h2>GitHub</h2>
+        <p>Acompanhe os repositórios, abra issues para relatar problemas ou envie pull requests.</p>
+        <span class="val">github.com/TyagoAlves</span>
+        <div class="card-links" style="border-top:none;padding-top:0;margin-top:0">
+          <a class="btn blue small" href="https://github.com/TyagoAlves">Abrir perfil no GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post contact-card">
+      <div class="in">
+        <span class="ic">💼</span>
+        <h2>LinkedIn</h2>
+        <p>Experiência profissional, certificações e networking na área de TI e desenvolvimento.</p>
+        <span class="val">Tyago Alves de Souza</span>
+        <div class="card-links" style="border-top:none;padding-top:0;margin-top:0">
+          <a class="btn blue small" href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">Conectar no LinkedIn →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post contact-card">
+      <div class="in">
+        <span class="ic">▶️</span>
+        <h2>YouTube (em breve)</h2>
+        <p>Em breve também em vídeo: tutoriais práticos de Linux, bastidores dos projetos e ferramentas open source.</p>
+        <span class="val">Em preparação</span>
+        <div class="card-links" style="border-top:none;padding-top:0;margin-top:0">
+          <a class="btn ghost small" href="../guias/">Ver guias publicados →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy-email-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var email = "tyagoalvesds@outlook.com.br";
+      function ok() {
+        btn.textContent = "Copiado!";
+        setTimeout(function () { btn.textContent = "Copiar e-mail"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(ok);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok();
+      }
+    });
+  })();
+</script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="contato"></script>
+</body>
+</html>

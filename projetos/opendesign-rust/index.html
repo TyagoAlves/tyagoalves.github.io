@@ -17,18 +17,18 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=6">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>OpenDesign</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>OpenDesign</span></div>
 
   <div class="project-grid">
     <article class="article-body">
-      <div class="back-row"><a class="back-link" href="../../#projetos">← Todos os projetos</a></div>
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--purple)">Design &amp; Desktop</span>
       <h1>OpenDesign: editor gráfico offline e open source (alternativa ao Canva)</h1>
       <p class="lead">Crie posts, carrosséis e artes para redes sociais sem conta, sem nuvem e sem assinatura. Roda localmente no Windows em um único aplicativo empacotado com Rust e Tauri, salvando tudo em SQLite.</p>
@@ -47,6 +47,7 @@
         <a href="#detalhes">Downloads</a>
         <a href="#como-usar">Gerar localmente</a>
         <a href="#notas">Origem e licença</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <figure class="cover">
@@ -68,7 +69,10 @@
 
       <section id="detalhes">
         <h2>Downloads e integridade (Windows)<span class="dot">.</span></h2>
-        <div class="table-wrap">
+        <details class="clean-fold" id="download-options">
+          <summary>Clique aqui para ver as opções de download (Windows .exe, NSIS e MSI)</summary>
+          <div class="fold-body">
+            <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Arquivo</th><th>Tipo</th><th>Tamanho</th><th>SHA-256</th></tr>
@@ -81,6 +85,8 @@
           </table>
         </div>
         <p>Os hashes completos e links diretos estão disponíveis no <a href="https://github.com/TyagoAlves/OpenDesign-Rust#baixar-o-exe">README do repositório</a>.</p>
+          </div>
+        </details>
       </section>
 
       <section id="como-usar">
@@ -103,6 +109,22 @@ powershell -NoProfile -File scripts/check-embedded-bundle.ps1 `
           <div class="fold-body">
             <p>Fork mantido por Tyago Alves a partir do projeto <a href="https://github.com/clawnify/OpenDesign">clawnify/OpenDesign</a>, licenciado sob <b>MIT</b>. Também oferece interface opcional para agentes via <code>?agent=true</code>.</p>
           </div>
+        </details>
+      </section>
+    
+      <section id="faq">
+        <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>Funciona sem internet e sem conta?</summary>
+          <p>Sim. Tudo roda localmente no computador e os projetos ficam salvos em SQLite (<code>%APPDATA%\com.opendesign.app\opendesign.db</code>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Qual arquivo devo baixar no Windows?</summary>
+          <p>O instalador <b>NSIS</b> é o mais recomendado para instalação comum; o <code>.exe</code> portátil roda sem instalar; e o <code>.msi</code> é voltado a ambientes corporativos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Tem versão para Linux?</summary>
+          <p>Os binários prontos publicados atualmente são para Windows 10+ (WebView2). Como o projeto usa Tauri e código aberto (MIT), é possível acompanhar e adaptar pelo repositório.</p>
         </details>
       </section>
     </article>
@@ -139,6 +161,6 @@ powershell -NoProfile -File scripts/check-embedded-bundle.ps1 `
 <div id="site-footer"></div>
 
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 </body>
 </html>

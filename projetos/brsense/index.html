@@ -17,18 +17,18 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=6">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>BRSense</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>BRSense</span></div>
 
   <div class="project-grid">
     <article class="article-body">
-      <div class="back-row"><a class="back-link" href="../../#projetos">← Todos os projetos</a></div>
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--cyan);color:#062126">Infraestrutura &amp; Redes</span>
       <h1>BRSense: laboratório de firewall FreeBSD PF, Windows e logs na AWS</h1>
       <p class="lead">Um laboratório prático para testar regras de firewall em rede (FreeBSD PF) e estações Windows, centralizando logs no Amazon S3 e acompanhando tudo em um painel web leve.</p>
@@ -43,6 +43,7 @@
         <a href="#detalhes">Arquivos do lab</a>
         <a href="#como-usar">Como explorar</a>
         <a href="#notas">Status e segurança</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <div class="callout"><b>O que você aprende aqui:</b> como combinar filtragem de pacotes no FreeBSD (PF), automação de firewall no Windows via PowerShell e coleta centralizada de logs na AWS sem precisar de equipamentos caros.</div>
@@ -97,6 +98,22 @@ python3 -m http.server 8000 --directory dashboard</code></pre>
           </div>
         </details>
       </section>
+    
+      <section id="faq">
+        <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>O laboratório está rodando online agora na AWS?</summary>
+          <p>Não. As instâncias permanecem desativadas para controle de custos, mas os scripts, regras PF e o painel estático seguem disponíveis para estudo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso testar sem gastar na AWS?</summary>
+          <p>Sim. Você pode ler as regras em <code>pf.conf</code>, inspecionar os scripts Windows/PowerShell e abrir o painel estático localmente com Python.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O repositório tem senhas ou chaves fixas?</summary>
+          <p>Não há chaves de acesso fixas; recomenda-se sempre usar variáveis de ambiente ou perfis IAM com permissões mínimas ao reproduzir.</p>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">
@@ -129,6 +146,6 @@ python3 -m http.server 8000 --directory dashboard</code></pre>
 <div id="site-footer"></div>
 
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 </body>
 </html>
