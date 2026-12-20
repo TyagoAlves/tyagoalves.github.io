@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRSense — Tyago Alves</title>
+<meta name="description" content="Laboratório prático de segurança de redes e DevSecOps reunindo firewall FreeBSD PF, automação de regras no Windows Defender Firewall, exportação de logs para AWS S3 e dashboard web de telemetria.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="../../">Início</a>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="../../">Início</a>
+      <a href="../../#guias">Blog &amp; Guias</a>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../#sobre">Sobre</a>
+      <a class="btn blue small" href="https://github.com/TyagoAlves/brsense">Ver no GitHub</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / BRSense</div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <span class="cat-chip" style="background:var(--cyan)">Infraestrutura &amp; Redes</span>
+      <h1>🛡️ BRSense — Firewall &amp; Network Security Lab</h1>
+      <p class="lead">Laboratório prático de segurança de redes e DevSecOps reunindo firewall FreeBSD PF, automação de regras no Windows Defender Firewall, exportação de logs para AWS S3 e dashboard web de telemetria.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>19/06/2026</span><span class="sep">•</span>
+        <span>4 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        
+        <a class="btn blue" href="https://github.com/TyagoAlves/brsense">Repositório no GitHub →</a>
+        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+      </div>
+
+      <div class="callout"><b>Status da infraestrutura:</b> a instância FreeBSD PF em nuvem permanece desativada para controle de custos, mas todo o bootstrap (<code>firewall-bootstrap.sh</code>), scripts de automação e procedimentos seguem documentados no repositório (<code>v1.0.0-stable</code>).</div>
+
+      <h2>Principais recursos <span class="dot">.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card"><b>Firewall FreeBSD 14 + PF</b><p>Bootstrap documentado para regras em <code>/etc/pf.conf</code>, NAT, filtragem de portas e registro de eventos.</p></div>
+        <div class="feature-card"><b>Automação Windows Firewall</b><p>Scripts PowerShell e instalador empacotado com Python/PyInstaller para padronizar regras no Windows Defender Firewall.</p></div>
+        <div class="feature-card"><b>Centralização de logs em AWS S3</b><p>Exportador em Bash + AWS CLI enviando logs do PF para armazenamento centralizado seguindo princípio de menor privilégio IAM.</p></div>
+        <div class="feature-card"><b>Dashboard web de telemetria</b><p>Painel leve em HTML5/CSS/JS atualizado por rotinas SRE para visualizar status das instâncias e eventos.</p></div>
+      </div>
+
+      <h2>Componentes da arquitetura <span class="dot">.</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Componente</th><th>Tecnologia</th><th>Responsabilidade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Firewall de rede</td><td>FreeBSD 14 / PF</td><td>Filtragem de pacotes, NAT e geração de logs de rede</td></tr>
+            <tr><td>Firewall Windows</td><td>Windows Defender / PowerShell</td><td>Aplicação automatizada de regras em endpoints Windows</td></tr>
+            <tr><td>Exportador de logs</td><td>Bash / AWS CLI</td><td>Envio de registros do PF para bucket AWS S3</td></tr>
+            <tr><td>Dashboard</td><td>HTML5 / CSS / JavaScript</td><td>Visualização de telemetria, status e eventos</td></tr>
+            <tr><td>Infraestrutura de lab</td><td>AWS EC2 + Alpine Linux</td><td>Ambiente demonstrativo com SSH/SCP e práticas DevSecOps</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Referência de bootstrap FreeBSD PF <span class="dot">.</span></h2>
+      <p>Os scripts de provisionamento e bootstrap ficam no repositório para revisão e adaptação à sua VPC/conta AWS:</p>
+      <pre><code># Clonar o repositório do laboratório
+git clone https://github.com/TyagoAlves/brsense.git
+cd brsense
+
+# Exemplo de envio do bootstrap para uma instância FreeBSD via SSH
+ssh -i MinhaChaveFree.pem freebsd@IP_DA_INSTANCIA \
+  &#x27;su -c &quot;sh -s&quot;&#x27; &lt; firewall-bootstrap.sh</code></pre>
+
+      <h2>Boas práticas adotadas <span class="dot">.</span></h2>
+      <p>O projeto documenta explicitamente o uso de identidades IAM restritas ao menor privilégio, ausência de credenciais fixas em scripts e revisão prévia das regras de <code>/etc/pf.conf</code> antes de qualquer uso fora de laboratório.</p>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Infraestrutura &amp; Redes</b></li>
+          <li><span>Linguagem</span><b>FreeBSD PF · Shell · PowerShell</b></li>
+          <li><span>Ambiente</span><b>FreeBSD 14 / Windows / AWS</b></li>
+          <li><span>Licença</span><b>Open Source</b></li>
+        </ul>
+        <div class="chips"><span class="chip">FreeBSD 14</span><span class="chip">Packet Filter (PF)</span><span class="chip">PowerShell</span><span class="chip">AWS EC2 / S3</span><span class="chip">Bash</span><span class="chip">Python</span></div>
+        <div class="side-links">
+          
+          <a class="btn blue small" href="https://github.com/TyagoAlves/brsense">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="../../">Início</a>
+        <a href="../../#guias">Blog &amp; Guias</a>
+        <a href="../../#projetos">Projetos</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Destaques</h4>
+        <a href="../antigravity-no-linux/">Antigravity no Linux</a>
+        <a href="../monitores-no-linux/">Monitores sem EDID</a>
+        <a href="../opencode-lite/">opencode-lite</a>
+        <a href="../brsense/">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/theme.js"></script>
+</body>
+</html>

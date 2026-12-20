@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonimizador Local — Tyago Alves</title>
+<meta name="description" content="Ferramenta independente em JavaScript puro para detecção, análise de risco e anonimização de dados sensíveis (PII) diretamente no navegador — sem backend, sem dependências externas e com validação fail-closed.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="../../">Início</a>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="../../">Início</a>
+      <a href="../../#guias">Blog &amp; Guias</a>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../#sobre">Sobre</a>
+      <a class="btn blue small" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Ver no GitHub</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Anonimizador Local</div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <span class="cat-chip" style="background:var(--green)">Segurança &amp; Privacidade</span>
+      <h1>🔐 Anonimizador Local — Presidio-JS</h1>
+      <p class="lead">Ferramenta independente em JavaScript puro para detecção, análise de risco e anonimização de dados sensíveis (PII) diretamente no navegador — sem backend, sem dependências externas e com validação fail-closed.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>08/12/2026</span><span class="sep">•</span>
+        <span>4 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn blue" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">🌐 Abrir aplicação ao vivo</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Repositório no GitHub →</a>
+        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+      </div>
+
+      <div class="callout"><b>Aviso de segurança:</b> projeto independente inspirado na arquitetura Analyzer + Anonymizer do Microsoft Presidio (sem vínculo com a Microsoft). Atua como camada auxiliar de redução de risco — revise sempre o texto antes de enviá-lo a serviços externos de IA.</div>
+
+      <h2>Principais recursos <span class="dot">.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card"><b>100% offline no navegador</b><p>Todo o processamento acontece localmente em JavaScript puro, sem envio de dados para servidores.</p></div>
+        <div class="feature-card"><b>Validação matemática e normalização</b><p>Checksums de CPF, CNPJ e Luhn (cartões) + normalização defensiva contra caracteres invisíveis, homóglifos e Unicode NFKC.</p></div>
+        <div class="feature-card"><b>Múltiplas estratégias + Web Crypto</b><p>Anonimização por tags, mascaramento e pseudonimização criptográfica usando <code>HMAC-SHA-256</code> via Web Crypto API.</p></div>
+        <div class="feature-card"><b>Validador fail-closed</b><p>Revarredura independente da saída antes de liberá-la: se qualquer falha interna ou vazamento for detectado, a saída é bloqueada.</p></div>
+      </div>
+
+      <h2>Pipeline modular sem dependência de DOM <span class="dot">.</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Componente</th><th>Arquivo</th><th>Responsabilidade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pipeline</td><td><code>js/pipeline.js</code></td><td>Orquestra as etapas e converte falhas internas em bloqueio fail-closed</td></tr>
+            <tr><td>Detector</td><td><code>js/detector.js</code></td><td>Normalização defensiva e detecção de documentos, contatos e credenciais</td></tr>
+            <tr><td>Analisador de Risco</td><td><code>js/risk-analyzer.js</code></td><td>Calcula nível de confiança e sinaliza possíveis dados não classificados</td></tr>
+            <tr><td>Anonimizador</td><td><code>js/anonymizer.js</code></td><td>Aplica tags, mascaramento ou pseudonimização</td></tr>
+            <tr><td>Criptografia</td><td><code>js/crypto.js</code></td><td>HMAC-SHA-256 nativo com Web Crypto API</td></tr>
+            <tr><td>Validador de Saída</td><td><code>js/output-validator.js</code></td><td>Revarredura independente com checksums próprios antes de liberar o texto</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Exemplo de uso da API do núcleo <span class="dot">.</span></h2>
+      <p>Além da interface web pronta no GitHub Pages, o pipeline pode ser reutilizado em testes ou extensões de navegador:</p>
+      <pre><code>const resultado = await PresidioLocal.Pipeline.run(texto, {
+  mode: &quot;tag&quot;,
+  enabledEntities: new Set([&quot;CPF&quot;, &quot;EMAIL&quot;]),
+  customTerms: &quot;ProjetoX&quot;
+});
+
+resultado.approved;    // true somente se a validação liberar a saída
+resultado.anonymized;  // null quando a saída é bloqueada (fail-closed)
+resultado.risk;        // nível, contagens, avisos e suspeitas
+resultado.validation;  // status e motivos de bloqueio</code></pre>
+
+      <h2>Testar agora no navegador <span class="dot">.</span></h2>
+      <p>Você pode abrir a versão hospedada diretamente em <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">tyagoalves.github.io/Anonimizador-Local-Presidio-JS</a> — ela roda integralmente no seu navegador, inclusive com suporte a tema claro e escuro.</p>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Segurança &amp; Privacidade</b></li>
+          <li><span>Linguagem</span><b>JavaScript (Vanilla)</b></li>
+          <li><span>Ambiente</span><b>Navegador (100% offline / client-side)</b></li>
+          <li><span>Licença</span><b>MIT</b></li>
+        </ul>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Web Crypto API</span><span class="chip">HMAC-SHA-256</span><span class="chip">PII / LGPD</span><span class="chip">Fail-Closed</span><span class="chip">GitHub Actions</span></div>
+        <div class="side-links">
+          <a class="btn blue small" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">🌐 Abrir aplicação ao vivo</a>
+          <a class="btn ghost small" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="../../">Início</a>
+        <a href="../../#guias">Blog &amp; Guias</a>
+        <a href="../../#projetos">Projetos</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Destaques</h4>
+        <a href="../antigravity-no-linux/">Antigravity no Linux</a>
+        <a href="../monitores-no-linux/">Monitores sem EDID</a>
+        <a href="../opencode-lite/">opencode-lite</a>
+        <a href="../brsense/">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/theme.js"></script>
+</body>
+</html>

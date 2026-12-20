@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>opencode-lite — Tyago Alves</title>
+<meta name="description" content="Assistente de programação no terminal com IA local opcional via Ollama e fluxo completo de agente com Tool Calling — capaz de ler, editar, buscar arquivos e rodar comandos no seu ambiente de desenvolvimento.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="../../">Início</a>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="../../">Início</a>
+      <a href="../../#guias">Blog &amp; Guias</a>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../#sobre">Sobre</a>
+      <a class="btn blue small" href="https://github.com/TyagoAlves/opencode-lite">Ver no GitHub</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / opencode-lite</div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <span class="cat-chip" style="background:var(--purple)">Inteligência Artificial</span>
+      <h1>🤖 OpenCode Lite — AI Coding Assistant</h1>
+      <p class="lead">Assistente de programação no terminal com IA local opcional via Ollama e fluxo completo de agente com Tool Calling — capaz de ler, editar, buscar arquivos e rodar comandos no seu ambiente de desenvolvimento.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>21/06/2026</span><span class="sep">•</span>
+        <span>3 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        
+        <a class="btn blue" href="https://github.com/TyagoAlves/opencode-lite">Repositório no GitHub →</a>
+        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+      </div>
+
+      <div class="callout"><b>Privacidade opcional:</b> rodando com <b>Ollama</b>, seus prompts e código permanecem 100% na sua máquina, sem envio para APIs em nuvem. Quando quiser, também conecta a OpenRouter, Groq, GitHub Models e Together AI.</div>
+
+      <h2>Principais recursos <span class="dot">.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card"><b>8 ferramentas integradas</b><p>Executar comandos no terminal, ler/criar/editar arquivos, pesquisar por regex, localizar arquivos por padrão, listar diretórios e consultar URLs.</p></div>
+        <div class="feature-card"><b>Loop real de Tool Calling</b><p>O modelo decide quais ferramentas acionar, recebe o retorno real da execução local e continua o raciocínio até concluir a tarefa.</p></div>
+        <div class="feature-card"><b>Fallback parser</b><p>Interpreta chamadas de ferramenta mesmo em modelos que retornam tool calls em formato textual.</p></div>
+        <div class="feature-card"><b>CLI rica com histórico</b><p>Interface de terminal em Python com Markdown, cores e destaque de sintaxe via Rich, além de configuração persistente.</p></div>
+      </div>
+
+      <h2>Arquitetura modular <span class="dot">.</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Módulo</th><th>Responsabilidade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>main.py</code> / <code>__main__.py</code></td><td>Ponto de entrada e execução via <code>python -m</code></td></tr>
+            <tr><td><code>cli.py</code></td><td>Interface interativa com Rich, comandos da CLI e ciclo de tool calling</td></tr>
+            <tr><td><code>llm.py</code></td><td>Integração com Ollama local e APIs compatíveis com OpenAI (OpenRouter, Groq, etc.)</td></tr>
+            <tr><td><code>tools.py</code></td><td>Definição, validação e execução das 8 ferramentas locais</td></tr>
+            <tr><td><code>config.py</code></td><td>Persistência de provedores, modelos e preferências do usuário</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Clonando e rodando localmente <span class="dot">.</span></h2>
+      <p>Requer Python 3.10+ (e Ollama instalado caso queira rodar modelos 100% locais):</p>
+      <pre><code>git clone https://github.com/TyagoAlves/opencode-lite.git
+cd opencode-lite
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python3 main.py</code></pre>
+
+      <h2>Provedores suportados <span class="dot">.</span></h2>
+      <p>O <b>OpenCode Lite</b> permite alternar facilmente entre inferência local (<b>Ollama</b>) e provedores em nuvem como <b>OpenRouter</b>, <b>Groq</b>, <b>GitHub Models</b> e <b>Together AI</b>, mantendo o mesmo fluxo de agente e ferramentas.</p>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Inteligência Artificial</b></li>
+          <li><span>Linguagem</span><b>Python 3.10+</b></li>
+          <li><span>Ambiente</span><b>CLI multiplataforma</b></li>
+          <li><span>Licença</span><b>Open Source</b></li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Tool Calling</span><span class="chip">OpenRouter</span><span class="chip">Groq</span><span class="chip">Rich CLI</span></div>
+        <div class="side-links">
+          
+          <a class="btn blue small" href="https://github.com/TyagoAlves/opencode-lite">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="../../">Início</a>
+        <a href="../../#guias">Blog &amp; Guias</a>
+        <a href="../../#projetos">Projetos</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Destaques</h4>
+        <a href="../antigravity-no-linux/">Antigravity no Linux</a>
+        <a href="../monitores-no-linux/">Monitores sem EDID</a>
+        <a href="../opencode-lite/">opencode-lite</a>
+        <a href="../brsense/">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/theme.js"></script>
+</body>
+</html>

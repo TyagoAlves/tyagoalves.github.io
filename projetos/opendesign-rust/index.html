@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenDesign-Rust — Tyago Alves</title>
+<meta name="description" content="Alternativa open source ao Canva que roda 100% localmente em um único executável desktop — guarda projetos, brand kits e fontes em SQLite local, sem exigir conta, nuvem ou assinatura.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="../../">Início</a>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="../../">Início</a>
+      <a href="../../#guias">Blog &amp; Guias</a>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../#sobre">Sobre</a>
+      <a class="btn blue small" href="https://github.com/TyagoAlves/OpenDesign-Rust">Ver no GitHub</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / OpenDesign-Rust</div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <span class="cat-chip" style="background:var(--purple)">Design &amp; Desktop</span>
+      <h1>🎨 OpenDesign — Editor gráfico em um único .exe</h1>
+      <p class="lead">Alternativa open source ao Canva que roda 100% localmente em um único executável desktop — guarda projetos, brand kits e fontes em SQLite local, sem exigir conta, nuvem ou assinatura.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>20/11/2026</span><span class="sep">•</span>
+        <span>4 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn blue" href="https://tyagoalves.github.io/OpenDesign-Rust/">🌐 Abrir site do OpenDesign</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/OpenDesign-Rust">Repositório no GitHub →</a>
+        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+      </div>
+
+      <div class="callout"><b>Release verificada:</b> o binário desktop passou pelo gate de rastreabilidade (78/78 assets conferidos por SHA-256) e QA completo nos instaladores <b>NSIS</b>, <b>MSI</b> e <b>executável portátil</b>.</div>
+
+      <h2>Principais recursos <span class="dot">.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card"><b>Canvas retina com Fabric.js v6</b><p>Editor fluido para posts, carrosséis e gráficos de redes sociais com desfazer/refazer e templates prontos para LinkedIn.</p></div>
+        <div class="feature-card"><b>Brand kits e fontes locais</b><p>Organize logos, paletas de cores e fontes importadas do computador, com exportação/importação em JSON.</p></div>
+        <div class="feature-card"><b>Exportação PNG 2× e PDF</b><p>Exporte uma página ou o carrossel inteiro em alta resolução (PNG 2× ou PDF) com salvamento automático em SQLite.</p></div>
+        <div class="feature-card"><b>Sem nuvem e pronto para agentes</b><p>Dados salvos localmente em <code>opendesign.db</code>, além de modo opcional para preenchimento de templates via API ou agente (<code>?agent=true</code>).</p></div>
+      </div>
+
+      <h2>Downloads e verificação de integridade <span class="dot">.</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Artefato</th><th>Tipo</th><th>Tamanho</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign.exe'><code>OpenDesign.exe</code></a></td><td>Executável portátil (sem instalação)</td><td>13,9 MB</td></tr>
+            <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign_1.0.0_x64-setup.exe'><code>OpenDesign_1.0.0_x64-setup.exe</code></a></td><td>Instalador NSIS com atalhos e desinstalação limpa (recomendado)</td><td>4,98 MB</td></tr>
+            <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign_1.0.0_x64_en-US.msi'><code>OpenDesign_1.0.0_x64_en-US.msi</code></a></td><td>Instalador MSI para implantação corporativa</td><td>6,30 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Compilar e validar o binário localmente <span class="dot">.</span></h2>
+      <p>No Windows com Rust, pnpm e WebView2:</p>
+      <pre><code>git clone https://github.com/TyagoAlves/OpenDesign-Rust.git
+cd OpenDesign-Rust
+
+pnpm install --frozen-lockfile
+pnpm test
+pnpm tauri build --no-bundle
+
+# Gate somente leitura de verificação do bundle embutido
+powershell -NoProfile -File scripts/check-embedded-bundle.ps1 `
+  -Exe target/release/app.exe -DistDir dist -FullAssetSet</code></pre>
+
+      <h2>Origem e licença <span class="dot">.</span></h2>
+      <p>Fork mantido por <b>TyagoAlves</b> a partir de <a href="https://github.com/clawnify/OpenDesign">clawnify/OpenDesign</a> sob licença <b>MIT</b>, com empacotamento desktop Tauri, CI para NSIS/MSI e verificação de integridade dos binários.</p>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Design &amp; Desktop</b></li>
+          <li><span>Linguagem</span><b>TypeScript · Rust (Tauri)</b></li>
+          <li><span>Ambiente</span><b>Windows Desktop (.exe / NSIS / MSI) &amp; Web</b></li>
+          <li><span>Licença</span><b>MIT</b></li>
+        </ul>
+        <div class="chips"><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Fabric.js v6</span><span class="chip">Preact</span><span class="chip">Hono</span><span class="chip">SQLite</span><span class="chip">NSIS / MSI</span></div>
+        <div class="side-links">
+          <a class="btn blue small" href="https://tyagoalves.github.io/OpenDesign-Rust/">🌐 Abrir site do OpenDesign</a>
+          <a class="btn ghost small" href="https://github.com/TyagoAlves/OpenDesign-Rust">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="../../">Início</a>
+        <a href="../../#guias">Blog &amp; Guias</a>
+        <a href="../../#projetos">Projetos</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Destaques</h4>
+        <a href="../antigravity-no-linux/">Antigravity no Linux</a>
+        <a href="../monitores-no-linux/">Monitores sem EDID</a>
+        <a href="../opencode-lite/">opencode-lite</a>
+        <a href="../brsense/">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/theme.js"></script>
+</body>
+</html>

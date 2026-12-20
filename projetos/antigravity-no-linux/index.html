@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity no Linux — Tyago Alves</title>
+<meta name="description" content="Guia prático e script automatizado para instalar o Google Antigravity (v2.0+) no sistema Linux — integrando o aplicativo ao menu de aplicativos, barra de tarefas/dock e terminal sem depender de pacote .deb.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="../../">Início</a>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="../../">Início</a>
+      <a href="../../#guias">Blog &amp; Guias</a>
+      <a href="../../#projetos">Projetos</a>
+      <a href="../../#sobre">Sobre</a>
+      <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Ver no GitHub</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Antigravity no Linux</div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <span class="cat-chip" style="background:var(--green)">Guia Linux · Script</span>
+      <h1>🚀 Configurando o Google Antigravity no Linux</h1>
+      <p class="lead">Guia prático e script automatizado para instalar o Google Antigravity (v2.0+) no sistema Linux — integrando o aplicativo ao menu de aplicativos, barra de tarefas/dock e terminal sem depender de pacote .deb.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>3 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        
+        <a class="btn blue" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Repositório no GitHub →</a>
+        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+      </div>
+
+      <div class="callout"><b>Por que isso é necessário?</b> A partir da versão 2.0, o Google distribui o Antigravity para Linux apenas como arquivo compactado (<code>.tar.gz</code>), e não mais via pacote <code>.deb</code> ou repositório APT (que atendia somente a linha legada 1.x).</div>
+
+      <h2>Principais recursos <span class="dot">.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card"><b>Aceita .tar.gz ou pasta extraída</b><p>Funciona passando o arquivo compactado ou a pasta já descompactada (descendo automaticamente até <code>Antigravity-x64</code>).</p></div>
+        <div class="feature-card"><b>Detecção automática do binário</b><p>Identifica automaticamente o executável real <code>antigravity-app</code> e cria o comando <code>antigravity</code> no <code>PATH</code>.</p></div>
+        <div class="feature-card"><b>Extração do ícone oficial</b><p>Extrai o <code>icon.png</code> (512×512) de dentro de <code>resources/app.asar</code> via Python 3, sem precisar instalar ferramentas extras.</p></div>
+        <div class="feature-card"><b>Modo usuário ou sistema</b><p>Instala em <code>~/.local</code> sem precisar de <code>sudo</code> (padrão) ou em <code>/opt/antigravity</code> com <code>--system</code>, incluindo <code>--uninstall</code>.</p></div>
+      </div>
+
+      <h2>O que o script configura <span class="dot">.</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Modo usuário (sem sudo)</th><th>Modo sistema (--system)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arquivos do app</td><td><code>~/.local/share/antigravity</code></td><td><code>/opt/antigravity</code></td></tr>
+            <tr><td>Comando no terminal</td><td><code>~/.local/bin/antigravity</code></td><td><code>/usr/local/bin/antigravity</code></td></tr>
+            <tr><td>Ícone oficial (512×512)</td><td><code>~/.local/share/icons/hicolor/512x512/apps/antigravity-app.png</code></td><td><code>/usr/share/icons/hicolor/512x512/apps/antigravity-app.png</code></td></tr>
+            <tr><td>Entrada no menu</td><td><code>~/.local/share/applications/antigravity-app.desktop</code></td><td><code>/usr/share/applications/antigravity-app.desktop</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Como usar <span class="dot">.</span></h2>
+      <p>Baixe o pacote Linux em <a href='https://antigravity.google/download'>antigravity.google/download</a>, clone o repositório e execute o script:</p>
+      <pre><code>git clone https://github.com/TyagoAlves/configurando-antigravity-no-sistema.git
+cd configurando-antigravity-no-sistema
+chmod +x install-antigravity.sh
+
+# Instalação para o usuário atual (sem sudo, recomendada)
+./install-antigravity.sh ~/Downloads/Antigravity
+
+# Ou passando o arquivo .tar.gz diretamente
+./install-antigravity.sh ~/Downloads/Antigravity*.tar.gz
+
+# Para instalar em /opt para todos os usuários
+sudo ./install-antigravity.sh --system ~/Downloads/Antigravity
+
+# Para desinstalar mantendo seus dados em ~/.gemini e ~/.config
+./install-antigravity.sh --user --uninstall</code></pre>
+
+      <h2>Atualizações e CLI oficial <span class="dot">.</span></h2>
+      <p>Para atualizar o Antigravity no futuro, basta fechar o aplicativo, baixar o novo <code>.tar.gz</code> e rodar o script novamente. Suas configurações, login e histórico ficam preservados em <code>~/.gemini</code> e <code>~/.config</code>.</p>
+<p>Se também quiser a interface de linha de comando oficial (<code>agy</code>), rode:</p>
+<pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Guia Linux · Script</b></li>
+          <li><span>Linguagem</span><b>Shell (Bash)</b></li>
+          <li><span>Ambiente</span><b>Linux (Ubuntu, Zorin, Debian, Fedora)</b></li>
+          <li><span>Licença</span><b>Open Source</b></li>
+        </ul>
+        <div class="chips"><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">GNOME</span><span class="chip">Desktop Entry</span><span class="chip">Python 3</span><span class="chip">ASAR</span></div>
+        <div class="side-links">
+          
+          <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+        <a class="related-link" href="../opencode-lite/"><b>opencode-lite</b><span>Inteligência Artificial</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="../../">Início</a>
+        <a href="../../#guias">Blog &amp; Guias</a>
+        <a href="../../#projetos">Projetos</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Destaques</h4>
+        <a href="../antigravity-no-linux/">Antigravity no Linux</a>
+        <a href="../monitores-no-linux/">Monitores sem EDID</a>
+        <a href="../opencode-lite/">opencode-lite</a>
+        <a href="../brsense/">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/theme.js"></script>
+</body>
+</html>
