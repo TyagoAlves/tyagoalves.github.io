@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Prontuário Psicológico</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Prontuário Psicológico</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,35 +77,47 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Importante sobre LGPD:</b> o projeto implementa recursos voltados a consentimento, snapshots e privacidade, mas está <b>em desenvolvimento</b> e não substitui avaliação jurídica/técnica para produção. Não insira dados reais de pacientes na demonstração.</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>Pacientes, evoluções e agenda</b><p>Cadastro de pacientes, registros de evolução com editor de texto rico, agendamentos e serviços configuráveis.</p></div>
         <div class="feature-card"><b>Consentimentos e PDF</b><p>Fluxo de consentimento com snapshots congelados do texto assinado, revogação, modelos LGPD configuráveis e exportação em PDF.</p></div>
         <div class="feature-card"><b>Painel administrativo completo</b><p>Personalização de marca, logotipo, cores, textos globais, equipe, backup/restauração e limpeza seletiva de dados.</p></div>
         <div class="feature-card"><b>Integridade e testes E2E</b><p>Validações completas, tratamento de quota de armazenamento com rollback, análise com Oxlint e testes automatizados com Playwright.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Stack técnica <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Tecnologia</th><th>Utilização no sistema</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Stack técnica <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tecnologia</th><th>Utilização no sistema</th></tr>
+            </thead>
+            <tbody>
             <tr><td>React 19 + TypeScript 6</td><td>Interface tipada e modular</td></tr>
             <tr><td>Vite 8 + React Router 7</td><td>Build rápido e roteamento da aplicação</td></tr>
             <tr><td>Zustand 5</td><td>Gerenciamento previsível de estado e rollback</td></tr>
             <tr><td>Tailwind CSS 4 + Lucide React</td><td>Estilização e iconografia</td></tr>
             <tr><td>Playwright + Oxlint</td><td>Testes automatizados (incluindo painel admin) e análise estática</td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Executando localmente <span class="dot">.</span></h2>
-      <p>Requer Node.js e npm instalados:</p>
-      <pre><code>git clone https://github.com/TyagoAlves/Prontuario-para-Psiclogos.git
+      <section id="como-usar">
+        <h2>Executando localmente <span class="dot">.</span></h2>
+        <p>Requer Node.js e npm instalados:</p>
+        <pre><code>git clone https://github.com/TyagoAlves/Prontuario-para-Psiclogos.git
 cd Prontuario-para-Psiclogos
 npm install
 
@@ -120,9 +130,16 @@ npm run ci
 # Testes automatizados com Playwright
 npm test
 npm run test:admin</code></pre>
+      </section>
 
-      <h2>Demonstração online <span class="dot">.</span></h2>
-      <p>Você pode explorar a interface e os fluxos administrativos diretamente na demonstração publicada em <a href="https://psipront.vercel.app/">psipront.vercel.app</a> (utilize apenas dados fictícios).</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Demonstração online</summary>
+          <div class="fold-body">
+            <p>Você pode explorar a interface e os fluxos administrativos diretamente na demonstração publicada em <a href="https://psipront.vercel.app/">psipront.vercel.app</a> (utilize apenas dados fictícios).</p>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

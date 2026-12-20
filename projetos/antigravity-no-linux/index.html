@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Antigravity no Linux</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Antigravity no Linux</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,34 +77,46 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Por que isso é necessário?</b> A partir da versão 2.0, o Google distribui o Antigravity para Linux apenas como arquivo compactado (<code>.tar.gz</code>), e não mais via pacote <code>.deb</code> ou repositório APT (que atendia somente a linha legada 1.x).</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>Aceita .tar.gz ou pasta extraída</b><p>Funciona passando o arquivo compactado ou a pasta já descompactada (descendo automaticamente até <code>Antigravity-x64</code>).</p></div>
         <div class="feature-card"><b>Detecção automática do binário</b><p>Identifica automaticamente o executável real <code>antigravity-app</code> e cria o comando <code>antigravity</code> no <code>PATH</code>.</p></div>
         <div class="feature-card"><b>Extração do ícone oficial</b><p>Extrai o <code>icon.png</code> (512×512) de dentro de <code>resources/app.asar</code> via Python 3, sem precisar instalar ferramentas extras.</p></div>
         <div class="feature-card"><b>Modo usuário ou sistema</b><p>Instala em <code>~/.local</code> sem precisar de <code>sudo</code> (padrão) ou em <code>/opt/antigravity</code> com <code>--system</code>, incluindo <code>--uninstall</code>.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>O que o script configura <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Item</th><th>Modo usuário (sem sudo)</th><th>Modo sistema (--system)</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>O que o script configura <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Modo usuário (sem sudo)</th><th>Modo sistema (--system)</th></tr>
+            </thead>
+            <tbody>
             <tr><td>Arquivos do app</td><td><code>~/.local/share/antigravity</code></td><td><code>/opt/antigravity</code></td></tr>
             <tr><td>Comando no terminal</td><td><code>~/.local/bin/antigravity</code></td><td><code>/usr/local/bin/antigravity</code></td></tr>
             <tr><td>Ícone oficial (512×512)</td><td><code>~/.local/share/icons/hicolor/512x512/apps/antigravity-app.png</code></td><td><code>/usr/share/icons/hicolor/512x512/apps/antigravity-app.png</code></td></tr>
             <tr><td>Entrada no menu</td><td><code>~/.local/share/applications/antigravity-app.desktop</code></td><td><code>/usr/share/applications/antigravity-app.desktop</code></td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Como usar <span class="dot">.</span></h2>
-      <p>Baixe o pacote Linux em <a href='https://antigravity.google/download'>antigravity.google/download</a>, clone o repositório e execute o script:</p>
-      <pre><code>git clone https://github.com/TyagoAlves/configurando-antigravity-no-sistema.git
+      <section id="como-usar">
+        <h2>Como usar <span class="dot">.</span></h2>
+        <p>Baixe o pacote Linux em <a href='https://antigravity.google/download'>antigravity.google/download</a>, clone o repositório e execute o script:</p>
+        <pre><code>git clone https://github.com/TyagoAlves/configurando-antigravity-no-sistema.git
 cd configurando-antigravity-no-sistema
 chmod +x install-antigravity.sh
 
@@ -121,11 +131,18 @@ sudo ./install-antigravity.sh --system ~/Downloads/Antigravity
 
 # Para desinstalar mantendo seus dados em ~/.gemini e ~/.config
 ./install-antigravity.sh --user --uninstall</code></pre>
+      </section>
 
-      <h2>Atualizações e CLI oficial <span class="dot">.</span></h2>
-      <p>Para atualizar o Antigravity no futuro, basta fechar o aplicativo, baixar o novo <code>.tar.gz</code> e rodar o script novamente. Suas configurações, login e histórico ficam preservados em <code>~/.gemini</code> e <code>~/.config</code>.</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Atualizações e CLI oficial</summary>
+          <div class="fold-body">
+            <p>Para atualizar o Antigravity no futuro, basta fechar o aplicativo, baixar o novo <code>.tar.gz</code> e rodar o script novamente. Suas configurações, login e histórico ficam preservados em <code>~/.gemini</code> e <code>~/.config</code>.</p>
 <p>Se também quiser a interface de linha de comando oficial (<code>agy</code>), rode:</p>
 <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

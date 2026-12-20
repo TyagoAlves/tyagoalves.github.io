@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/brsense">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / BRSense</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>BRSense</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,44 +77,63 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Status da infraestrutura:</b> a instância FreeBSD PF em nuvem permanece desativada para controle de custos, mas todo o bootstrap (<code>firewall-bootstrap.sh</code>), scripts de automação e procedimentos seguem documentados no repositório (<code>v1.0.0-stable</code>).</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>Firewall FreeBSD 14 + PF</b><p>Bootstrap documentado para regras em <code>/etc/pf.conf</code>, NAT, filtragem de portas e registro de eventos.</p></div>
         <div class="feature-card"><b>Automação Windows Firewall</b><p>Scripts PowerShell e instalador empacotado com Python/PyInstaller para padronizar regras no Windows Defender Firewall.</p></div>
         <div class="feature-card"><b>Centralização de logs em AWS S3</b><p>Exportador em Bash + AWS CLI enviando logs do PF para armazenamento centralizado seguindo princípio de menor privilégio IAM.</p></div>
         <div class="feature-card"><b>Dashboard web de telemetria</b><p>Painel leve em HTML5/CSS/JS atualizado por rotinas SRE para visualizar status das instâncias e eventos.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Componentes da arquitetura <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Componente</th><th>Tecnologia</th><th>Responsabilidade</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Componentes da arquitetura <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Componente</th><th>Tecnologia</th><th>Responsabilidade</th></tr>
+            </thead>
+            <tbody>
             <tr><td>Firewall de rede</td><td>FreeBSD 14 / PF</td><td>Filtragem de pacotes, NAT e geração de logs de rede</td></tr>
             <tr><td>Firewall Windows</td><td>Windows Defender / PowerShell</td><td>Aplicação automatizada de regras em endpoints Windows</td></tr>
             <tr><td>Exportador de logs</td><td>Bash / AWS CLI</td><td>Envio de registros do PF para bucket AWS S3</td></tr>
             <tr><td>Dashboard</td><td>HTML5 / CSS / JavaScript</td><td>Visualização de telemetria, status e eventos</td></tr>
             <tr><td>Infraestrutura de lab</td><td>AWS EC2 + Alpine Linux</td><td>Ambiente demonstrativo com SSH/SCP e práticas DevSecOps</td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Referência de bootstrap FreeBSD PF <span class="dot">.</span></h2>
-      <p>Os scripts de provisionamento e bootstrap ficam no repositório para revisão e adaptação à sua VPC/conta AWS:</p>
-      <pre><code># Clonar o repositório do laboratório
+      <section id="como-usar">
+        <h2>Referência de bootstrap FreeBSD PF <span class="dot">.</span></h2>
+        <p>Os scripts de provisionamento e bootstrap ficam no repositório para revisão e adaptação à sua VPC/conta AWS:</p>
+        <pre><code># Clonar o repositório do laboratório
 git clone https://github.com/TyagoAlves/brsense.git
 cd brsense
 
 # Exemplo de envio do bootstrap para uma instância FreeBSD via SSH
 ssh -i MinhaChaveFree.pem freebsd@IP_DA_INSTANCIA \
   &#x27;su -c &quot;sh -s&quot;&#x27; &lt; firewall-bootstrap.sh</code></pre>
+      </section>
 
-      <h2>Boas práticas adotadas <span class="dot">.</span></h2>
-      <p>O projeto documenta explicitamente o uso de identidades IAM restritas ao menor privilégio, ausência de credenciais fixas em scripts e revisão prévia das regras de <code>/etc/pf.conf</code> antes de qualquer uso fora de laboratório.</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Boas práticas adotadas</summary>
+          <div class="fold-body">
+            <p>O projeto documenta explicitamente o uso de identidades IAM restritas ao menor privilégio, ausência de credenciais fixas em scripts e revisão prévia das regras de <code>/etc/pf.conf</code> antes de qualquer uso fora de laboratório.</p>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

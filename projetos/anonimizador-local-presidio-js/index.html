@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Anonimizador Local</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Anonimizador Local</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,36 +77,48 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Aviso de segurança:</b> projeto independente inspirado na arquitetura Analyzer + Anonymizer do Microsoft Presidio (sem vínculo com a Microsoft). Atua como camada auxiliar de redução de risco — revise sempre o texto antes de enviá-lo a serviços externos de IA.</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>100% offline no navegador</b><p>Todo o processamento acontece localmente em JavaScript puro, sem envio de dados para servidores.</p></div>
         <div class="feature-card"><b>Validação matemática e normalização</b><p>Checksums de CPF, CNPJ e Luhn (cartões) + normalização defensiva contra caracteres invisíveis, homóglifos e Unicode NFKC.</p></div>
         <div class="feature-card"><b>Múltiplas estratégias + Web Crypto</b><p>Anonimização por tags, mascaramento e pseudonimização criptográfica usando <code>HMAC-SHA-256</code> via Web Crypto API.</p></div>
         <div class="feature-card"><b>Validador fail-closed</b><p>Revarredura independente da saída antes de liberá-la: se qualquer falha interna ou vazamento for detectado, a saída é bloqueada.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Pipeline modular sem dependência de DOM <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Componente</th><th>Arquivo</th><th>Responsabilidade</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Pipeline modular sem dependência de DOM <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Componente</th><th>Arquivo</th><th>Responsabilidade</th></tr>
+            </thead>
+            <tbody>
             <tr><td>Pipeline</td><td><code>js/pipeline.js</code></td><td>Orquestra as etapas e converte falhas internas em bloqueio fail-closed</td></tr>
             <tr><td>Detector</td><td><code>js/detector.js</code></td><td>Normalização defensiva e detecção de documentos, contatos e credenciais</td></tr>
             <tr><td>Analisador de Risco</td><td><code>js/risk-analyzer.js</code></td><td>Calcula nível de confiança e sinaliza possíveis dados não classificados</td></tr>
             <tr><td>Anonimizador</td><td><code>js/anonymizer.js</code></td><td>Aplica tags, mascaramento ou pseudonimização</td></tr>
             <tr><td>Criptografia</td><td><code>js/crypto.js</code></td><td>HMAC-SHA-256 nativo com Web Crypto API</td></tr>
             <tr><td>Validador de Saída</td><td><code>js/output-validator.js</code></td><td>Revarredura independente com checksums próprios antes de liberar o texto</td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Exemplo de uso da API do núcleo <span class="dot">.</span></h2>
-      <p>Além da interface web pronta no GitHub Pages, o pipeline pode ser reutilizado em testes ou extensões de navegador:</p>
-      <pre><code>const resultado = await PresidioLocal.Pipeline.run(texto, {
+      <section id="como-usar">
+        <h2>Exemplo de uso da API do núcleo <span class="dot">.</span></h2>
+        <p>Além da interface web pronta no GitHub Pages, o pipeline pode ser reutilizado em testes ou extensões de navegador:</p>
+        <pre><code>const resultado = await PresidioLocal.Pipeline.run(texto, {
   mode: &quot;tag&quot;,
   enabledEntities: new Set([&quot;CPF&quot;, &quot;EMAIL&quot;]),
   customTerms: &quot;ProjetoX&quot;
@@ -118,9 +128,16 @@ resultado.approved;    // true somente se a validação liberar a saída
 resultado.anonymized;  // null quando a saída é bloqueada (fail-closed)
 resultado.risk;        // nível, contagens, avisos e suspeitas
 resultado.validation;  // status e motivos de bloqueio</code></pre>
+      </section>
 
-      <h2>Testar agora no navegador <span class="dot">.</span></h2>
-      <p>Você pode abrir a versão hospedada diretamente em <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">tyagoalves.github.io/Anonimizador-Local-Presidio-JS</a> — ela roda integralmente no seu navegador, inclusive com suporte a tema claro e escuro.</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Testar agora no navegador</summary>
+          <div class="fold-body">
+            <p>Você pode abrir a versão hospedada diretamente em <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">tyagoalves.github.io/Anonimizador-Local-Presidio-JS</a> — ela roda integralmente no seu navegador, inclusive com suporte a tema claro e escuro.</p>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

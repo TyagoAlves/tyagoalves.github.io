@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/OpenDesign-Rust">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / OpenDesign-Rust</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>OpenDesign-Rust</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,33 +77,45 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Release verificada:</b> o binário desktop passou pelo gate de rastreabilidade (78/78 assets conferidos por SHA-256) e QA completo nos instaladores <b>NSIS</b>, <b>MSI</b> e <b>executável portátil</b>.</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>Canvas retina com Fabric.js v6</b><p>Editor fluido para posts, carrosséis e gráficos de redes sociais com desfazer/refazer e templates prontos para LinkedIn.</p></div>
         <div class="feature-card"><b>Brand kits e fontes locais</b><p>Organize logos, paletas de cores e fontes importadas do computador, com exportação/importação em JSON.</p></div>
         <div class="feature-card"><b>Exportação PNG 2× e PDF</b><p>Exporte uma página ou o carrossel inteiro em alta resolução (PNG 2× ou PDF) com salvamento automático em SQLite.</p></div>
         <div class="feature-card"><b>Sem nuvem e pronto para agentes</b><p>Dados salvos localmente em <code>opendesign.db</code>, além de modo opcional para preenchimento de templates via API ou agente (<code>?agent=true</code>).</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Downloads e verificação de integridade <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Artefato</th><th>Tipo</th><th>Tamanho</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Downloads e verificação de integridade <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Artefato</th><th>Tipo</th><th>Tamanho</th></tr>
+            </thead>
+            <tbody>
             <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign.exe'><code>OpenDesign.exe</code></a></td><td>Executável portátil (sem instalação)</td><td>13,9 MB</td></tr>
             <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign_1.0.0_x64-setup.exe'><code>OpenDesign_1.0.0_x64-setup.exe</code></a></td><td>Instalador NSIS com atalhos e desinstalação limpa (recomendado)</td><td>4,98 MB</td></tr>
             <tr><td><a href='https://github.com/TyagoAlves/OpenDesign-Rust/raw/refs/heads/main/Release/OpenDesign_1.0.0_x64_en-US.msi'><code>OpenDesign_1.0.0_x64_en-US.msi</code></a></td><td>Instalador MSI para implantação corporativa</td><td>6,30 MB</td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Compilar e validar o binário localmente <span class="dot">.</span></h2>
-      <p>No Windows com Rust, pnpm e WebView2:</p>
-      <pre><code>git clone https://github.com/TyagoAlves/OpenDesign-Rust.git
+      <section id="como-usar">
+        <h2>Compilar e validar o binário localmente <span class="dot">.</span></h2>
+        <p>No Windows com Rust, pnpm e WebView2:</p>
+        <pre><code>git clone https://github.com/TyagoAlves/OpenDesign-Rust.git
 cd OpenDesign-Rust
 
 pnpm install --frozen-lockfile
@@ -115,9 +125,16 @@ pnpm tauri build --no-bundle
 # Gate somente leitura de verificação do bundle embutido
 powershell -NoProfile -File scripts/check-embedded-bundle.ps1 `
   -Exe target/release/app.exe -DistDir dist -FullAssetSet</code></pre>
+      </section>
 
-      <h2>Origem e licença <span class="dot">.</span></h2>
-      <p>Fork mantido por <b>TyagoAlves</b> a partir de <a href="https://github.com/clawnify/OpenDesign">clawnify/OpenDesign</a> sob licença <b>MIT</b>, com empacotamento desktop Tauri, CI para NSIS/MSI e verificação de integridade dos binários.</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Origem e licença</summary>
+          <div class="fold-body">
+            <p>Fork mantido por <b>TyagoAlves</b> a partir de <a href="https://github.com/clawnify/OpenDesign">clawnify/OpenDesign</a> sob licença <b>MIT</b>, com empacotamento desktop Tauri, CI para NSIS/MSI e verificação de integridade dos binários.</p>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

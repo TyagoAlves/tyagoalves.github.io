@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/CineCPP-Core">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / CineCPP-Core</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>CineCPP-Core</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,35 +77,47 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Foco de engenharia:</b> o projeto disponibiliza hoje uma <b>CLI interativa</b> para validar entrada, keymaps, timeline e FFmpeg de forma independente antes da camada gráfica completa em SDL2.</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>InputManager & KeybindingEngine</b><p>Carregamento dinâmico de perfis de teclado em JSON, já incluindo presets para Adobe Premiere Pro (24 bindings), DaVinci Resolve (22) e Affinity (20).</p></div>
         <div class="feature-card"><b>TimelineEngine</b><p>Estruturas de dados em C++20 para organizar faixas e clipes com alto desempenho e controle arquitetural.</p></div>
         <div class="feature-card"><b>FFmpegReader</b><p>Integração nativa com FFmpeg para leitura de metadados e informações de arquivos de vídeo.</p></div>
         <div class="feature-card"><b>Base portátil em CMake</b><p>Compilação limpa com GCC 14 / CMake 3.31 validada em Alpine Linux 3.22, preparada para futura expansão com SDL2.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Componentes e stack técnica <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Componente / Tecnologia</th><th>Papel no CineCPP-Core</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Componentes e stack técnica <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Componente / Tecnologia</th><th>Papel no CineCPP-Core</th></tr>
+            </thead>
+            <tbody>
             <tr><td><code>InputManager</code> / <code>KeybindingEngine</code></td><td>Captura de eventos e resolução de atalhos por perfis JSON</td></tr>
             <tr><td><code>TimelineEngine</code></td><td>Gerenciamento de faixas, clipes e operações na linha do tempo</td></tr>
             <tr><td><code>FFmpegReader</code></td><td>Extração de metadados de arquivos de vídeo via <code>ffmpeg-dev</code></td></tr>
             <tr><td>C++20 + CMake</td><td>Núcleo nativo compilado com foco em desempenho e modularidade</td></tr>
             <tr><td>SDL2 (previsto)</td><td>Base planejada para a camada gráfica e reprodução</td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Compilação no Alpine Linux <span class="dot">.</span></h2>
-      <p>Instale as dependências de build e compile em modo Release:</p>
-      <pre><code># Pré-requisitos no Alpine Linux
+      <section id="como-usar">
+        <h2>Compilação no Alpine Linux <span class="dot">.</span></h2>
+        <p>Instale as dependências de build e compile em modo Release:</p>
+        <pre><code># Pré-requisitos no Alpine Linux
 apk add g++ cmake git make ffmpeg-dev sdl2-dev
 
 # Clonar e compilar
@@ -118,9 +128,16 @@ cmake --build build -j$(nproc)
 
 # Executar a CLI interativa
 ./build/cinecpp</code></pre>
+      </section>
 
-      <h2>Personalizando perfis de atalhos <span class="dot">.</span></h2>
-      <p>Os keymaps ficam em <code>keymaps/</code> (<code>adobe_premiere.json</code>, <code>davinci_resolve.json</code> e <code>affinity.json</code>). Para criar o seu próprio perfil, basta copiar um arquivo JSON e carregá-lo dentro da CLI com <code>load keymaps/meu_perfil.json</code>.</p>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Personalizando perfis de atalhos</summary>
+          <div class="fold-body">
+            <p>Os keymaps ficam em <code>keymaps/</code> (<code>adobe_premiere.json</code>, <code>davinci_resolve.json</code> e <code>affinity.json</code>). Para criar o seu próprio perfil, basta copiar um arquivo JSON e carregá-lo dentro da CLI com <code>load keymaps/meu_perfil.json</code>.</p>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">

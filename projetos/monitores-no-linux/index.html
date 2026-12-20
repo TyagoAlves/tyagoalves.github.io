@@ -21,18 +21,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
-    <nav>
-      <a href="../../">Início</a>
-      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
-      <a href="https://github.com/TyagoAlves">GitHub</a>
-      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
-    </nav>
-  </div>
-</div>
-
 <header class="site" id="site-header">
   <div class="wrap">
     <a class="logo" href="../../">
@@ -42,12 +30,12 @@
         <span class="tagline">projetos, Linux e tecnologia</span>
       </span>
     </a>
-    <nav class="main">
+    <nav class="main" aria-label="Navegação principal">
       <a href="../../">Início</a>
       <a href="../../#guias">Blog &amp; Guias</a>
       <a href="../../#projetos">Projetos</a>
       <a href="../../#sobre">Sobre</a>
-      <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">Ver no GitHub</a>
+      <a href="../../#contato">Contato</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
@@ -55,12 +43,22 @@
         <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="theme-label">Escuro</span>
       </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+    <a href="../../">Início</a>
+    <a href="../../#guias">Blog &amp; Guias</a>
+    <a href="../../#projetos">Projetos</a>
+    <a href="../../#sobre">Sobre</a>
+    <a href="../../#contato">Contato</a>
+  </nav>
 </header>
 
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a> / <a href="../../#projetos">Projetos</a> / Monitores sem EDID</div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Monitores sem EDID</span></div>
 
   <div class="project-grid">
     <article class="article-body">
@@ -79,33 +77,45 @@
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#notas">Notas</a>
+      </div>
+
       <div class="callout"><b>Por que isso acontece?</b> Quando o monitor não envia o arquivo <b>EDID</b> para a placa de vídeo (0 bytes em <code>/sys/class/drm/*/edid</code>), o sistema restringe a resolução para modos seguros como <code>1024×768</code>. Usar <code>1368×768</code> (múltiplo de 8 na largura via <code>cvt</code>) evita faixas pretas e artefatos comuns em <code>1366×768</code>.</div>
 
-      <h2>Principais recursos <span class="dot">.</span></h2>
-      <div class="feature-grid">
+      <section id="recursos">
+        <h2>Principais recursos <span class="dot">.</span></h2>
+        <div class="feature-grid">
         <div class="feature-card"><b>Criação automática de modeline</b><p>Gera e aplica o modo <code>1368x768_60</code> via <code>cvt</code> e <code>xrandr</code> na saída sem EDID.</p></div>
         <div class="feature-card"><b>Alinhamento de 3 monitores</b><p>Posiciona os monitores lado a lado sem sobreposição e define o monitor principal corretamente.</p></div>
         <div class="feature-card"><b>Autostart no login</b><p>Com <code>--install</code>, instala em <code>~/.local/bin/configurar-monitores</code> e aplica automaticamente a cada login no Xorg.</p></div>
         <div class="feature-card"><b>Caminho alternativo para Wayland</b><p>Documenta o parâmetro <code>video=&lt;SAIDA&gt;:1368x768@60</code> no GRUB para sessões Wayland.</p></div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Setup de referência (3 monitores) <span class="dot">.</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Posição</th><th>Saída (Xorg)</th><th>Saída (DRM/Wayland)</th><th>Resolução</th><th>Posição (xrandr)</th></tr>
-          </thead>
-          <tbody>
+      <section id="detalhes">
+        <h2>Setup de referência (3 monitores) <span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Posição</th><th>Saída (Xorg)</th><th>Saída (DRM/Wayland)</th><th>Resolução</th><th>Posição (xrandr)</th></tr>
+            </thead>
+            <tbody>
             <tr><td>Esquerda</td><td><code>HDMI-1-1</code></td><td><code>HDMI-A-1</code></td><td><code>1368×768</code></td><td><code>+0+0</code></td></tr>
             <tr><td>Meio (sem EDID)</td><td><code>DVI-I-1-1</code></td><td><code>DVI-I-1</code></td><td><code>1368×768</code></td><td><code>+1368+0</code></td></tr>
             <tr><td>Direita (Principal)</td><td><code>DVI-D-1</code></td><td><code>DVI-D-1</code> / <code>DVI-D-2</code></td><td><code>1600×900</code></td><td><code>+2736+0</code></td></tr>
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h2>Como aplicar com o script <span class="dot">.</span></h2>
-      <p>Clone o repositório e rode no Xorg (Zorin Desktop on Xorg / Ubuntu on Xorg):</p>
-      <pre><code>git clone https://github.com/TyagoAlves/configurando-monitores-no-sistema.git
+      <section id="como-usar">
+        <h2>Como aplicar com o script <span class="dot">.</span></h2>
+        <p>Clone o repositório e rode no Xorg (Zorin Desktop on Xorg / Ubuntu on Xorg):</p>
+        <pre><code>git clone https://github.com/TyagoAlves/configurando-monitores-no-sistema.git
 cd configurando-monitores-no-sistema
 chmod +x configurar-monitores.sh
 
@@ -117,13 +127,20 @@ chmod +x configurar-monitores.sh
 
 # Consultar status atual das saídas
 ./configurar-monitores.sh --status</code></pre>
+      </section>
 
-      <h2>Dicas rápidas de solução de problemas <span class="dot">.</span></h2>
-      <ul>
+      <section id="notas">
+        <details class="clean-fold" open>
+          <summary>Dicas rápidas de solução de problemas</summary>
+          <div class="fold-body">
+            <ul>
 <li><b>Tela deslocada em cabo VGA:</b> aperte o botão <b>Auto</b> no próprio monitor para recalibrar fase e posição.</li>
 <li><b>Wayland via GRUB:</b> descubra a saída em <code>grep . /sys/class/drm/*/status</code> e adicione <code>video=DVI-I-1:1368x768@60</code> em <code>GRUB_CMDLINE_LINUX_DEFAULT</code>, rodando <code>sudo update-grub</code> em seguida.</li>
 <li><b>Trocar para Xorg no login:</b> clique no ícone de engrenagem no canto inferior direito da tela de login e selecione <b>Desktop on Xorg</b>.</li>
 </ul>
+          </div>
+        </details>
+      </section>
     </article>
 
     <aside class="sidebar">
