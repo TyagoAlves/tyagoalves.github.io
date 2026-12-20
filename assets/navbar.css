@@ -1,0 +1,164 @@
+/* Menu global unificado — TyagoAlves (usado na home, projetos/* e wintools) */
+html{scrollbar-gutter:stable}
+
+header.ta-site{
+  background:var(--header-bg, rgba(15,17,21,.72));
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border-bottom:1px solid var(--line, rgba(255,255,255,.10));
+  position:sticky;
+  top:0;
+  z-index:100;
+  transition:background-color .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+header.ta-site.scrolled{
+  background:var(--header-bg-scrolled, rgba(15,17,21,.88));
+  box-shadow:var(--header-shadow, 0 8px 30px rgba(0,0,0,.38));
+}
+header.ta-site .ta-wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding:13px 20px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-height:66px;
+}
+
+.ta-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--ink, #f2f5fa);
+  min-width:0;
+  flex-shrink:0;
+}
+.ta-logo .ta-avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:2px solid var(--blue, #3b82f6);
+  object-fit:cover;
+  display:block;
+  flex-shrink:0;
+}
+.ta-logo .ta-word{
+  font-size:1.45rem;
+  font-weight:900;
+  letter-spacing:-.03em;
+  display:block;
+  line-height:1.12;
+}
+.ta-logo .ta-word b{
+  color:var(--blue, #3b82f6);
+  font-weight:900;
+}
+.ta-logo .ta-tagline{
+  display:block;
+  font-size:.72rem;
+  font-weight:500;
+  color:var(--mut, #8b95a7);
+  letter-spacing:0;
+  line-height:1.2;
+  white-space:nowrap;
+}
+
+nav.ta-nav{
+  margin-left:auto;
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+nav.ta-nav a{
+  color:var(--ink, #f2f5fa);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  line-height:1.2;
+  white-space:nowrap;
+  transition:color .15s ease;
+}
+nav.ta-nav a:hover,
+nav.ta-nav a[aria-current="page"]{
+  color:var(--blue, #3b82f6);
+}
+
+.ta-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:8px;
+  flex-shrink:0;
+}
+.ta-theme-btn,
+.ta-menu-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:36px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1px solid var(--line, rgba(255,255,255,.10));
+  background:var(--ghost-bg, rgba(255,255,255,.04));
+  color:var(--ink, #f2f5fa);
+  font:inherit;
+  font-size:.86rem;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color .18s ease, background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.ta-theme-btn:hover,
+.ta-menu-btn:hover{
+  border-color:var(--blue, #3b82f6);
+  color:var(--blue, #3b82f6);
+}
+.ta-theme-btn:active,
+.ta-menu-btn:active{
+  transform:scale(.97);
+}
+.ta-theme-btn svg,
+.ta-menu-btn svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+}
+.ta-theme-btn{min-width:92px}
+.ta-menu-btn{display:none;width:36px;padding:0}
+
+@media (max-width:900px){
+  header.ta-site .ta-wrap{flex-wrap:wrap}
+  .ta-tools{margin-left:auto}
+  .ta-menu-btn{display:inline-flex}
+  nav.ta-nav{
+    display:none;
+    order:10;
+    width:100%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+    padding:12px 0 4px;
+    border-top:1px solid var(--line, rgba(255,255,255,.10));
+    margin-left:0;
+  }
+  nav.ta-nav.open{display:flex}
+  nav.ta-nav a{
+    width:100%;
+    padding:9px 8px;
+    border-radius:8px;
+  }
+  nav.ta-nav a:hover{background:var(--surface-2, rgba(255,255,255,.05))}
+}
+
+@media (max-width:600px){
+  header.ta-site .ta-wrap{padding:11px 16px}
+  .ta-logo .ta-word{font-size:1.28rem}
+  .ta-logo .ta-tagline{display:none}
+}
+
+@media (max-width:420px){
+  .ta-theme-btn{min-width:36px;width:36px;padding:0}
+  .ta-theme-btn .ta-theme-label{display:none}
+}
