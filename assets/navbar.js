@@ -57,7 +57,7 @@
 
   var mount = document.getElementById("site-navbar");
   if (mount) {
-    mount.innerHTML = headerHtml;
+    mount.outerHTML = headerHtml;
   } else if (document.body) {
     document.body.insertAdjacentHTML("afterbegin", headerHtml);
   }
