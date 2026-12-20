@@ -6,7 +6,7 @@
   var label = document.getElementById("theme-label");
   var header = document.getElementById("site-header");
   var menuBtn = document.getElementById("menu-toggle");
-  var mobileNav = document.getElementById("mobile-nav");
+  var mainNav = document.getElementById("main-nav") || document.getElementById("mobile-nav");
 
   function applyUI(theme) {
     var isDark = theme === "dark";
@@ -34,15 +34,15 @@
     });
   }
 
-  if (menuBtn && mobileNav) {
+  if (menuBtn && mainNav) {
     function setMenu(open) {
-      mobileNav.classList.toggle("open", open);
+      mainNav.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
     }
     menuBtn.addEventListener("click", function () {
-      setMenu(!mobileNav.classList.contains("open"));
+      setMenu(!mainNav.classList.contains("open"));
     });
-    mobileNav.querySelectorAll("a").forEach(function (link) {
+    mainNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setMenu(false); });
     });
     document.addEventListener("keydown", function (ev) {
