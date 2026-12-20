@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tyago Alves — Blog, Projetos Open Source e Linux</title>
+<meta name="description" content="Portal e blog de Tyago Alves: projetos open source, ferramentas para Linux como o WinTools, guias práticos, Rust, TypeScript, Python, IA local e segurança.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<style>
+  :root,
+  [data-theme="dark"]{
+    color-scheme: dark;
+    --blue:#3b82f6;
+    --blue-hover:#2563eb;
+    --blue-dark:#17253b;
+    --bg:#0f1115;
+    --surface:#161a21;
+    --surface-2:#1c212b;
+    --ink:#f2f5fa;
+    --body:#cfd6e2;
+    --sub:#a4afc2;
+    --mut:#8b95a7;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.20);
+    --topbar-bg:rgba(9,11,15,.86);
+    --topbar-text:#b4bfd2;
+    --header-bg:rgba(15,17,21,.70);
+    --header-bg-scrolled:rgba(15,17,21,.84);
+    --header-shadow:0 8px 30px rgba(0,0,0,.38);
+    --card-shadow:0 12px 28px rgba(0,0,0,.42);
+    --hl-num:#343e50;
+    --chip-bg:#1c2230;
+    --ghost-bg:rgba(255,255,255,.04);
+    --footer:#0a0c10;
+    --footer-border:rgba(255,255,255,.08);
+    --green:#22c55e;
+    --purple:#a855f7;
+    --red:#f87171;
+    --amber:#f59e0b;
+    --cyan:#22d3ee;
+    --radius:12px;
+  }
+
+  [data-theme="light"]{
+    color-scheme: light;
+    --blue:#2568ef;
+    --blue-hover:#1b54c9;
+    --blue-dark:#22334c;
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --surface-2:#f5f6f8;
+    --ink:#121212;
+    --body:#333333;
+    --sub:#555555;
+    --mut:#767676;
+    --line:#e3e5e8;
+    --line-strong:#121212;
+    --topbar-bg:rgba(18,18,18,.94);
+    --topbar-text:#cfcfcf;
+    --header-bg:rgba(255,255,255,.74);
+    --header-bg-scrolled:rgba(255,255,255,.88);
+    --header-shadow:0 8px 24px rgba(18,18,18,.08);
+    --card-shadow:0 8px 24px rgba(18,18,18,.10);
+    --hl-num:#d7dee8;
+    --chip-bg:#f2f4f8;
+    --ghost-bg:#ffffff;
+    --footer:#1c1d1e;
+    --footer-border:#333333;
+    --green:#00a86b;
+    --purple:#8c0ff7;
+    --red:#e0342b;
+    --amber:#d97706;
+    --cyan:#0891b2;
+    --radius:12px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Ubuntu,sans-serif;
+    background:var(--bg);
+    color:var(--body);
+    line-height:1.65;
+    transition:background-color .22s ease, color .22s ease;
+  }
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  img{max-width:100%}
+
+  /* barra superior */
+  .topbar{
+    background:var(--topbar-bg);
+    color:var(--topbar-text);
+    font-size:.84rem;
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar .tag{color:#fff;font-weight:600}
+  .topbar nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+  .topbar a{color:var(--topbar-text);text-decoration:none}
+  .topbar a:hover{color:#fff}
+
+  /* cabeçalho com transparência / efeito vidro (estilo Diolinux) */
+  header.site{
+    background:var(--header-bg);
+    backdrop-filter:blur(16px) saturate(180%);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:50;
+    transition:background-color .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  header.site.scrolled{
+    background:var(--header-bg-scrolled);
+    box-shadow:var(--header-shadow);
+  }
+  header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:13px;padding-bottom:13px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .avatar-mini{width:36px;height:36px;border-radius:50%;border:2px solid var(--blue);object-fit:cover;display:block}
+  .logo .word{font-size:1.45rem;font-weight:900;letter-spacing:-.03em}
+  .logo .word b{color:var(--blue);font-weight:900}
+  .logo .tagline{display:block;font-size:.72rem;font-weight:500;color:var(--mut);letter-spacing:0}
+  nav.main{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;transition:color .15s ease}
+  nav.main a:hover{color:var(--blue)}
+
+  .header-tools{display:flex;align-items:center;gap:10px;margin-left:8px}
+  .theme-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 13px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--ghost-bg);
+    color:var(--ink);
+    font:inherit;
+    font-size:.86rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:border-color .18s ease, background-color .18s ease, color .18s ease, transform .12s ease;
+    white-space:nowrap;
+  }
+  .theme-toggle:hover{border-color:var(--blue);color:var(--blue)}
+  .theme-toggle:active{transform:scale(.97)}
+  .theme-toggle svg{width:16px;height:16px;flex-shrink:0}
+
+  .btn{display:inline-block;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background-color .18s ease, border-color .18s ease, color .18s ease}
+  .btn.blue{background:var(--blue);color:#fff}
+  .btn.blue:hover{background:var(--blue-hover);color:#fff}
+  .btn.dark{background:#12151c;color:#fff;border-color:rgba(255,255,255,.16)}
+  .btn.dark:hover{background:#232938}
+  .btn.ghost{background:var(--ghost-bg);border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.white{background:#fff;color:#121212}
+  .btn.white:hover{background:#eef3ff}
+  .btn.small{padding:8px 16px;font-size:.88rem}
+
+  .crumbs{font-size:.85rem;color:var(--mut);padding:16px 0 0}
+  .crumbs a{color:var(--mut);text-decoration:none}
+  .crumbs a:hover{color:var(--blue)}
+
+  /* hero / destaque principal */
+  .hero-grid{display:grid;grid-template-columns:1fr 340px;gap:36px;padding:24px 0 10px}
+  .cat-chip{display:inline-block;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px;text-decoration:none}
+  .cat-chip.green{background:var(--green);color:#06210f}
+  h1{font-size:clamp(1.85rem,4.2vw,2.75rem);line-height:1.18;color:var(--ink);margin:14px 0 12px;letter-spacing:-.02em}
+  .lead{font-size:1.1rem;color:var(--sub);margin:0 0 14px}
+  .meta{font-size:.88rem;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+  .meta .author{color:var(--ink);font-weight:700}
+  .meta .sep{opacity:.5}
+  figure.cover{margin:0}
+  figure.cover img{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+  figure.cover figcaption{font-size:.85rem;color:var(--mut);border-bottom:1px solid var(--line);padding:10px 2px 16px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+  aside .side-title{font-size:1.05rem;color:var(--ink);margin:4px 0 6px;border-bottom:3px solid var(--blue);padding-bottom:8px}
+  .hl{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body);align-items:flex-start}
+  .hl:last-child{border-bottom:none}
+  .hl .num{font-size:1.7rem;font-weight:900;color:var(--hl-num);line-height:1.05;min-width:28px;transition:color .15s ease}
+  .hl:hover .num{color:var(--blue)}
+  .hl .t{font-weight:700;color:var(--ink);font-size:.95rem;line-height:1.35;display:block}
+  .hl:hover .t{color:var(--blue)}
+  .hl .s{font-size:.8rem;color:var(--mut);display:block;margin-top:3px}
+
+  .profile-mini{
+    margin-top:18px;
+    padding:16px 18px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:var(--surface);
+  }
+  .profile-mini .pm-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .profile-mini img{width:46px;height:46px;border-radius:50%;border:2px solid var(--blue);object-fit:cover}
+  .profile-mini b{color:var(--ink);display:block;font-size:.98rem}
+  .profile-mini small{color:var(--mut);font-size:.8rem}
+  .profile-mini p{margin:0;font-size:.88rem;color:var(--sub);line-height:1.55}
+
+  /* faixa de pilares */
+  .quick{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+  .quick .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0}
+  .quick .item{padding:22px 18px;border-left:1px solid var(--line)}
+  .quick .item:first-child{border-left:none}
+  .quick .item .ic{font-size:1.4rem}
+  .quick .item b{color:var(--ink);display:block;margin:6px 0 4px}
+  .quick .item p{margin:0;font-size:.9rem;color:var(--sub)}
+
+  section{padding:46px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--line-strong);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:1.65rem;color:var(--ink);letter-spacing:-.01em}
+  .sec-head .dot{color:var(--blue)}
+  .sec-head a{margin-left:auto;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap}
+  .sec-head a:hover{text-decoration:underline}
+  .sec-sub{color:var(--sub);margin:-10px 0 22px}
+
+  /* filtros de projetos */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 22px}
+  .filter-btn{
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--sub);
+    font:inherit;
+    font-size:.85rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .16s ease;
+  }
+  .filter-btn:hover{border-color:var(--blue);color:var(--ink)}
+  .filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .post{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--surface);
+    text-decoration:none;
+    color:var(--body);
+    display:flex;
+    flex-direction:column;
+    transition:box-shadow .2s ease, transform .18s ease, border-color .2s ease;
+  }
+  .post:hover{box-shadow:var(--card-shadow);border-color:rgba(59,130,246,.38);transform:translateY(-2px)}
+  .post.hidden{display:none}
+  .post .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .post .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .post .cat{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .post .badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip-bg);color:var(--sub);border:1px solid var(--line)}
+  .post h3{margin:0 0 8px;font-size:1.12rem;color:var(--ink);line-height:1.35}
+  .post p{margin:0;font-size:.93rem;color:var(--sub);flex:1}
+  .post .card-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;font-weight:700}
+  .post .card-links a{text-decoration:none}
+  .post .card-links a:hover{text-decoration:underline}
+
+  /* lista compacta de outros projetos */
+  .mini-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:20px}
+  .mini-item{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    background:var(--surface);
+    text-decoration:none;
+    color:var(--body);
+    transition:border-color .16s ease;
+  }
+  .mini-item:hover{border-color:var(--blue)}
+  .mini-item b{color:var(--ink);display:block;margin-bottom:3px;font-size:.96rem}
+  .mini-item span{color:var(--sub);font-size:.88rem}
+
+  /* faixa CTA / YouTube em breve */
+  .cta-band{
+    background:linear-gradient(135deg,var(--blue-dark),#0e1b2d);
+    color:#dbe6f7;
+    margin:54px 0 0;
+    padding:44px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .cta-band .yt-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(248,113,113,.16);
+    color:#fecaca;
+    border:1px solid rgba(248,113,113,.35);
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:.78rem;
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .cta-band h2{color:#fff;margin:0 0 8px;font-size:1.7rem}
+  .cta-band p{max-width:600px;margin:0 auto 22px}
+  .cta-band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cta-band small{display:block;margin-top:14px;color:#9db4d4}
+
+  /* sobre & carreira */
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+  .about-box{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    background:var(--surface);
+  }
+  .about-box h3{margin:0 0 10px;color:var(--ink);font-size:1.12rem}
+  .about-box p{margin:0 0 12px;color:var(--sub);font-size:.95rem}
+  .about-box p:last-child{margin-bottom:0}
+  .about-box ul{margin:0;padding-left:20px;color:var(--sub);font-size:.94rem}
+  .about-box li{margin-bottom:8px}
+  .about-box li b{color:var(--ink)}
+
+  .stack-group{margin-bottom:14px}
+  .stack-group:last-child{margin-bottom:0}
+  .stack-group .sg-title{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:7px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    background:var(--chip-bg);
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:4px 10px;
+    border-radius:8px;
+    font-size:.82rem;
+    font-weight:600;
+  }
+
+  footer{background:var(--footer);color:#b9c0cc;margin-top:64px;border-top:1px solid var(--footer-border)}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding:44px 0 30px}
+  footer h4{color:#fff;margin:0 0 12px;font-size:1rem}
+  footer a{color:#b9c0cc;text-decoration:none;display:block;padding:3px 0;font-size:.93rem}
+  footer a:hover{color:#fff}
+  footer .brand{color:#fff;font-weight:900;font-size:1.3rem}
+  footer .brand b{color:var(--blue)}
+  footer p{font-size:.92rem;margin:10px 0 0}
+  footer .bottom{border-top:1px solid var(--footer-border);padding:16px 0 22px;font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap}
+  footer .bottom a{display:inline}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr 1fr}
+    nav.main{display:none}
+    .header-tools{margin-left:auto}
+    .quick .item{border-left:none;border-top:1px solid var(--line)}
+    .quick .item:first-child{border-top:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Blog, Linux e Projetos Open Source · Inspirado no Diolinux</span>
+    <nav>
+      <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      <a href="https://github.com/TyagoAlves">GitHub</a>
+      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">
+      <span>
+        <span class="word">Tyago<b>Alves</b></span>
+        <span class="tagline">projetos, Linux e tecnologia</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="#guias">Blog &amp; Guias</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="btn blue small" href="https://tyagoalves.github.io/wintools/">🪟 Conhecer o WinTools</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="#">Início</a> / Portal &amp; Projetos</div>
+
+  <div class="hero-grid">
+    <article>
+      <a class="cat-chip" href="https://tyagoalves.github.io/wintools/">Primeiro projeto compartilhado</a>
+      <h1>WinTools: trazendo Win+H, Win+Shift+S, OCR e Win+V para o Linux</h1>
+      <p class="lead">Um instalador gráfico open source feito para quem migra do Windows para o Linux e sente falta dos atalhos de produtividade do dia a dia — com ditado 100% offline, extração de texto em múltiplos monitores e pacotes para Debian/Ubuntu/Zorin, Fedora, Arch e Alpine.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>Linux · Python · Open Source</span>
+      </div>
+      <figure class="cover">
+        <a href="https://tyagoalves.github.io/wintools/">
+          <img src="assets/wintools-painel.png" alt="Painel do WinTools no Linux mostrando status dos componentes">
+        </a>
+        <figcaption>Primeiro projeto compartilhado no portal: o WinTools configura ditado offline, print/recorte, OCR multi-monitor e histórico com um clique.</figcaption>
+      </figure>
+      <div class="hero-actions">
+        <a class="btn blue" href="https://tyagoalves.github.io/wintools/">🪟 Abrir página do WinTools</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/wintools">Ver código no GitHub</a>
+      </div>
+    </article>
+
+    <aside>
+      <h3 class="side-title">Mais destaques</h3>
+      <a class="hl" href="https://tyagoalves.github.io/wintools/">
+        <span class="num">1</span>
+        <span>
+          <span class="t">WinTools: atalhos estilo Windows no Linux com um clique</span>
+          <span class="s">Projeto em destaque · Site &amp; instaladores</span>
+        </span>
+      </a>
+      <a class="hl" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">
+        <span class="num">2</span>
+        <span>
+          <span class="t">Configurando o Google Antigravity (v2.0+) no Linux</span>
+          <span class="s">Guia &amp; Script · Menu, ícone e terminal</span>
+        </span>
+      </a>
+      <a class="hl" href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">
+        <span class="num">3</span>
+        <span>
+          <span class="t">Múltiplos monitores sem EDID (1368×768) no Linux</span>
+          <span class="s">Guia &amp; Script · Xorg e Wayland</span>
+        </span>
+      </a>
+      <a class="hl" href="https://github.com/TyagoAlves/opencode-lite">
+        <span class="num">4</span>
+        <span>
+          <span class="t">opencode-lite: assistente de programação com IA local</span>
+          <span class="s">IA Local · Ollama, OpenRouter e tool calling</span>
+        </span>
+      </a>
+
+      <div class="profile-mini">
+        <div class="pm-head">
+          <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves">
+          <div>
+            <b>Tyago Alves</b>
+            <small>Brasília, DF · Dev &amp; Ticket Manager</small>
+          </div>
+        </div>
+        <p>Desenvolvedor de Software focado em problemas reais: Linux, Rust, TypeScript, Python, IA local, privacidade e automação.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="quick">
+  <div class="wrap">
+    <div class="item"><span class="ic">🐧</span><b>Linux &amp; Comunidade</b><p>Ferramentas práticas, scripts e guias diretos ao ponto para melhorar o desktop Linux.</p></div>
+    <div class="item"><span class="ic">🦀</span><b>Software &amp; Full-Stack</b><p>Aplicações desktop e web usando Rust, Tauri, TypeScript, Python e C++.</p></div>
+    <div class="item"><span class="ic">🤖</span><b>IA Local &amp; Privacidade</b><p>LLMs locais, OCR offline, anonimização de dados sensíveis e ferramentas sem telemetria.</p></div>
+    <div class="item"><span class="ic">🔐</span><b>Infra &amp; Segurança</b><p>Redes, firewall FreeBSD/PF, gestão de incidentes, Active Directory e automação.</p></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="guias">
+    <div class="sec-head">
+      <h2>Blog &amp; Guias compartilhados <span class="dot">.</span></h2>
+      <a href="https://github.com/TyagoAlves?tab=repositories">Todos os repositórios →</a>
+    </div>
+    <p class="sec-sub">Projetos e soluções reais que fui construindo no meu dia a dia e decidi compartilhar abertamente com a comunidade.</p>
+    <div class="cards">
+      <div class="post">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--blue)">Linux · Primeiro Projeto</span>
+            <span class="badge">Site próprio</span>
+          </div>
+          <h3>WinTools: ditado offline, print, OCR multi-monitor e histórico</h3>
+          <p>Instalador gráfico com pacotes .deb, .rpm, pacman e .apk para trazer Win+H, Win+Shift+S, Win+Shift+T e Win+V ao Linux.</p>
+          <div class="card-links">
+            <a href="https://tyagoalves.github.io/wintools/">Abrir site →</a>
+            <a href="https://github.com/TyagoAlves/wintools">Código no GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--green)">Guia Linux · Script</span>
+            <span class="badge">Shell</span>
+          </div>
+          <h3>Instalando o Google Antigravity (v2.0+) no sistema Linux</h3>
+          <p>Guia passo a passo e script que instala o pacote .tar.gz no modo usuário ou /opt, extrai o ícone oficial do app.asar e cria o atalho no menu.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Ler guia e script →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--amber)">Guia Linux · Monitores</span>
+            <span class="badge">Xorg / Wayland</span>
+          </div>
+          <h3>Configurando múltiplos monitores sem EDID (1368×768)</h3>
+          <p>Solução prática com script para forçar resolução correta em monitores que não reportam EDID corretamente no Linux.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">Ler guia e script →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="sec-head">
+      <h2>Projetos públicos em destaque <span class="dot">.</span></h2>
+      <a href="https://github.com/TyagoAlves">Perfil no GitHub →</a>
+    </div>
+    <p class="sec-sub">Seleção de projetos open source divididos por área de atuação.</p>
+
+    <div class="filters" role="tablist" aria-label="Filtrar projetos por categoria">
+      <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+      <button type="button" class="filter-btn" data-filter="linux">Linux</button>
+      <button type="button" class="filter-btn" data-filter="software">Desktop &amp; Software</button>
+      <button type="button" class="filter-btn" data-filter="ia">IA &amp; Privacidade</button>
+      <button type="button" class="filter-btn" data-filter="web">Web &amp; Sistemas</button>
+      <button type="button" class="filter-btn" data-filter="seguranca">Redes &amp; Segurança</button>
+    </div>
+
+    <div class="cards" id="projects-grid">
+      <div class="post" data-cat="linux software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--blue)">Linux · Produtividade</span>
+            <span class="badge">Python</span>
+          </div>
+          <h3>WinTools</h3>
+          <p>Ferramentas estilo Windows no Linux com instalador gráfico GTK3: Win+H (ditado VOSK offline), Win+Shift+S (print), Win+Shift+T (OCR multi-monitor) e Win+V (CopyQ).</p>
+          <div class="card-links">
+            <a href="https://tyagoalves.github.io/wintools/">Página oficial →</a>
+            <a href="https://github.com/TyagoAlves/wintools">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--amber)">Desktop · Produtividade</span>
+            <span class="badge">Rust · Tauri · TS</span>
+          </div>
+          <h3>Pomodoro-Tomato</h3>
+          <p>Aplicação de produtividade focada em desktop, combinando backend nativo em Rust com Tauri e interface moderna em TypeScript.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/Pomodoro-Tomato">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="software linux">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--red)">Mídia · Nativo</span>
+            <span class="badge">C++20</span>
+          </div>
+          <h3>CineCPP-Core</h3>
+          <p>Projeto de editor de vídeo desenvolvido em C++20 voltado a Alpine Linux, explorando performance nativa e processamento de mídia.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/CineCPP-Core">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="ia">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--purple)">Inteligência Artificial</span>
+            <span class="badge">Python</span>
+          </div>
+          <h3>opencode-lite</h3>
+          <p>Assistente de programação com IA local, suporte a Ollama, OpenRouter e Groq, com execução de 8 ferramentas integradas via tool calling.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/opencode-lite">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="ia seguranca web">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--green)">Segurança &amp; Privacidade</span>
+            <span class="badge">JavaScript</span>
+          </div>
+          <h3>Anonimizador-Local-Presidio-JS</h3>
+          <p>Ferramenta client-side para detecção e anonimização local de dados sensíveis diretamente no navegador, sem enviar informações para servidores externos.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="seguranca linux">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--cyan)">Infraestrutura &amp; Redes</span>
+            <span class="badge">FreeBSD · PF · Shell</span>
+          </div>
+          <h3>BRSense</h3>
+          <p>Projeto de firewall NGFW baseado em FreeBSD e Packet Filter (PF), com painel web, API REST e filtro de DNS.</p>
+          <div class="card-links">
+            <a href="https://github.com/TyagoAlves/brsense">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="web">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--blue)">Sistemas &amp; Aplicações</span>
+            <span class="badge">TypeScript</span>
+          </div>
+          <h3>Prontuário para Psicólogos</h3>
+          <p>Sistema completo para gestão de prontuários psicológicos com consentimentos LGPD, histórico de registros, painel administrativo e geração de PDF.</p>
+          <div class="card-links">
+            <a href="https://psipront.vercel.app">Ver demo →</a>
+            <a href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="web software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--purple)">Design &amp; Web</span>
+            <span class="badge">TypeScript · Fabric.js</span>
+          </div>
+          <h3>OpenDesign-Rust</h3>
+          <p>Editor gráfico open source voltado para artes de redes sociais, construído com Fabric.js, Preact, Hono e SQLite.</p>
+          <div class="card-links">
+            <a href="https://tyagoalves.github.io/OpenDesign-Rust/">Abrir app →</a>
+            <a href="https://github.com/TyagoAlves/OpenDesign-Rust">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-list">
+      <a class="mini-item" href="https://github.com/TyagoAlves/Gerenciador-AD">
+        <b>Gerenciador-AD</b>
+        <span>Gerenciamento de Active Directory com PowerShell e Windows Forms.</span>
+      </a>
+      <a class="mini-item" href="https://github.com/TyagoAlves/Fila-Tecnicos-Service-Desk">
+        <b>Fila-Tecnicos-Service-Desk</b>
+        <span>Organização de filas e rotinas de atendimento para equipes de Service Desk.</span>
+      </a>
+      <a class="mini-item" href="https://github.com/TyagoAlves/CaixaD-aguaSmart">
+        <b>CaixaD-aguaSmart</b>
+        <span>Automação e monitoramento com hardware usando C++ e ESP8266.</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="cta-band">
+  <div class="wrap">
+    <span class="yt-pill">▶ Em breve: Canal no YouTube</span>
+    <h2>Construindo e compartilhando aos poucos com a comunidade.</h2>
+    <p>Este portal é o ponto central dos meus projetos, guias de Linux e experimentos em código aberto. O próximo passo é levar esse conteúdo também em vídeo para o YouTube — vamos evoluindo passo a passo.</p>
+    <div class="row">
+      <a class="btn white" href="https://github.com/TyagoAlves">★ Acompanhar no GitHub</a>
+      <a class="btn dark" href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">💼 Conectar no LinkedIn</a>
+    </div>
+    <small>Visual inspirado no portal Diolinux · Código aberto · Feito em Brasília, DF</small>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="sobre">
+    <div class="sec-head">
+      <h2>Sobre mim &amp; Carreira <span class="dot">.</span></h2>
+      <a href="https://github.com/TyagoAlves/TyagoAlves">Ver README do perfil →</a>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-box">
+        <h3>Quem é Tyago Alves</h3>
+        <p>Sou estudante de <b>Análise e Desenvolvimento de Sistemas</b> e atuo como <b>Analista de Processos (Ticket Manager)</b> em Brasília, DF.</p>
+        <p>Minha trajetória em suporte técnico, infraestrutura e gestão de incidentes me aproximou do desenvolvimento de software. Gosto de identificar problemas reais e transformá-los em soluções práticas: aplicações desktop, ferramentas para Linux, automações e sistemas focados em segurança e privacidade.</p>
+        <ul>
+          <li><b>Experiência:</b> Analista de Processos (Ticket Manager), suporte técnico, gestão de incidentes e certificação <b>ITIL 4 Foundation</b>.</li>
+          <li><b>Foco atual:</b> desenvolvimento de software, arquitetura de aplicações, IA local, segurança da informação e automação.</li>
+          <li><b>Objetivo:</b> compartilhar projetos úteis, documentar aprendizados neste blog e expandir para conteúdo em vídeo.</li>
+        </ul>
+      </div>
+
+      <div class="about-box">
+        <h3>Tecnologias &amp; Ferramentas</h3>
+        <div class="stack-group">
+          <div class="sg-title">Linguagens</div>
+          <div class="chips">
+            <span class="chip">Rust</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span>
+            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span>
+            <span class="chip">PHP</span><span class="chip">PowerShell</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="sg-title">Frameworks &amp; Apps</div>
+          <div class="chips">
+            <span class="chip">Tauri</span><span class="chip">React</span><span class="chip">Node.js</span>
+            <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Windows Forms</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="sg-title">Dados, Segurança &amp; Infra</div>
+          <div class="chips">
+            <span class="chip">Linux</span><span class="chip">FreeBSD</span><span class="chip">PF</span>
+            <span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">Web Crypto API</span>
+            <span class="chip">Active Directory</span><span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">🐧 Tyago<b>Alves</b></div>
+        <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#guias">Blog &amp; Guias</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre mim</a>
+        <a href="https://tyagoalves.github.io/wintools/">WinTools</a>
+      </div>
+      <div>
+        <h4>Projetos no GitHub</h4>
+        <a href="https://github.com/TyagoAlves/wintools">WinTools</a>
+        <a href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Antigravity no Linux</a>
+        <a href="https://github.com/TyagoAlves/opencode-lite">opencode-lite</a>
+        <a href="https://github.com/TyagoAlves/brsense">BRSense</a>
+      </div>
+      <div>
+        <h4>Contato &amp; Créditos</h4>
+        <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>
+        <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>
+        <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>
+        <a href="https://diolinux.com.br">Visual inspirado no Diolinux</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tyago Alves</span>
+      <span>·</span><a href="https://github.com/TyagoAlves/tyagoalves.github.io">Código deste portal</a>
+      <span>·</span><span>Inspirado no design do <a href="https://diolinux.com.br">Diolinux</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("theme-toggle");
+    var sun = document.getElementById("theme-icon-sun");
+    var moon = document.getElementById("theme-icon-moon");
+    var label = document.getElementById("theme-label");
+    var header = document.getElementById("site-header");
+
+    function applyUI(theme) {
+      var isDark = theme === "dark";
+      root.setAttribute("data-theme", theme);
+      sun.style.display = isDark ? "block" : "none";
+      moon.style.display = isDark ? "none" : "block";
+      label.textContent = isDark ? "Claro" : "Escuro";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("title", isDark ? "Mudar para tema claro" : "Mudar para tema escuro");
+    }
+
+    var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    applyUI(current);
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyUI(next);
+      try {
+        localStorage.setItem("tyagoalves-theme", next);
+        localStorage.setItem("wintools-theme", next);
+      } catch (e) {}
+    });
+
+    function onScroll() {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    var filterBtns = document.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll("#projects-grid .post");
+    filterBtns.forEach(function (fb) {
+      fb.addEventListener("click", function () {
+        var f = fb.getAttribute("data-filter");
+        filterBtns.forEach(function (b) { b.classList.toggle("active", b === fb); });
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute("data-cat") || "").split(" ");
+          var show = (f === "all") || cats.indexOf(f) !== -1;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
