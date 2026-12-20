@@ -105,6 +105,24 @@ img{max-width:100%;height:auto}
 .crumbs a{color:var(--mut);text-decoration:none}
 .crumbs a:hover{color:var(--blue)}
 
+.back-row{margin:0 0 12px}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:36px;
+  padding:5px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--ghost-bg);
+  color:var(--sub);
+  font-size:.83rem;
+  font-weight:700;
+  text-decoration:none;
+  transition:border-color .15s ease, color .15s ease;
+}
+.back-link:hover{border-color:var(--blue);color:var(--blue)}
+
 /* layout principal — min-width:0 evita estourar largura no mobile */
 .project-grid{
   display:grid;
