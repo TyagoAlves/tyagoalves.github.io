@@ -11,8 +11,8 @@
   --body:#cfd6e2;
   --sub:#9faac0;
   --mut:#838ea3;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.20);
   --header-bg:rgba(15,17,21,.72);
   --header-bg-scrolled:rgba(15,17,21,.88);
   --header-shadow:0 8px 30px rgba(0,0,0,.38);
@@ -43,10 +43,10 @@
   --ink:#121212;
   --body:#333333;
   --sub:#555b66;
-  --mut:#737a87;
-  --line:#e5e7eb;
+  --mut:#64748b;
+  --line:#e3e5e8;
   --line-strong:#1f2937;
-  --header-bg:rgba(255,255,255,.76);
+  --header-bg:rgba(255,255,255,.78);
   --header-bg-scrolled:rgba(255,255,255,.92);
   --header-shadow:0 8px 24px rgba(18,18,18,.08);
   --chip-bg:#eef1f6;
@@ -57,11 +57,11 @@
   --ghost-bg:#ffffff;
   --footer:#1c1d1e;
   --footer-border:#333333;
-  --green:#00a86b;
-  --purple:#8c0ff7;
-  --red:#e0342b;
-  --amber:#d97706;
-  --cyan:#0891b2;
+  --green:#047857;
+  --purple:#7e22ce;
+  --red:#dc2626;
+  --amber:#b45309;
+  --cyan:#0e7490;
   --radius:14px;
 }
 
@@ -99,7 +99,7 @@ img{max-width:100%;height:auto}
 .btn.blue:hover{background:var(--blue-hover);color:#fff}
 .btn.ghost{background:var(--ghost-bg);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
-.btn.small{padding:8px 15px;font-size:.87rem}
+.btn.small{padding:8px 15px;font-size:.87rem;min-height:40px}
 
 .crumbs{font-size:.84rem;color:var(--mut);padding:20px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .crumbs a{color:var(--mut);text-decoration:none}
@@ -153,6 +153,9 @@ h1{
   border-top:1px solid var(--line);
 }
 .toc-pills a{
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
   font-size:.82rem;
   font-weight:700;
   color:var(--sub);
@@ -164,6 +167,10 @@ h1{
   transition:border-color .15s ease, color .15s ease;
 }
 .toc-pills a:hover{border-color:var(--blue);color:var(--ink)}
+
+figure.cover{margin:18px 0 12px}
+figure.cover img{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+figure.cover figcaption{font-size:.84rem;color:var(--mut);border-bottom:1px solid var(--line);padding:10px 2px 12px}
 
 .callout{
   border:1px solid var(--callout-border);
@@ -240,7 +247,8 @@ pre code{
   position:absolute;
   top:8px;
   right:10px;
-  padding:4px 10px;
+  min-height:32px;
+  padding:5px 12px;
   border-radius:8px;
   border:1px solid rgba(255,255,255,.15);
   background:rgba(255,255,255,.07);
@@ -282,11 +290,20 @@ details.clean-fold summary{
   font-weight:700;
   color:var(--ink);
   font-size:.96rem;
+  padding:4px 0;
 }
 details.clean-fold .fold-body{margin-top:12px}
 
 /* sidebar */
-aside.sidebar{position:sticky;top:82px;display:flex;flex-direction:column;gap:18px}
+aside.sidebar{
+  position:sticky;
+  top:82px;
+  max-height:calc(100dvh - 100px);
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
 .side-card{
   border:1px solid var(--line);
   border-radius:var(--radius);
@@ -338,21 +355,9 @@ aside.sidebar{position:sticky;top:82px;display:flex;flex-direction:column;gap:18
 .related-link:hover b{color:var(--blue)}
 .related-link span{display:block;color:var(--mut);font-size:.79rem;margin-top:2px}
 
-footer{background:var(--footer);color:#b9c0cc;margin-top:64px;border-top:1px solid var(--footer-border)}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding:42px 0 28px}
-footer h4{color:#fff;margin:0 0 12px;font-size:.98rem}
-footer a{color:#b9c0cc;text-decoration:none;display:block;padding:3px 0;font-size:.91rem}
-footer a:hover{color:#fff}
-footer .brand{color:#fff;font-weight:900;font-size:1.25rem}
-footer .brand b{color:var(--blue)}
-footer p{font-size:.9rem;margin:10px 0 0}
-footer .bottom{border-top:1px solid var(--footer-border);padding:16px 0 22px;font-size:.84rem;display:flex;gap:12px;flex-wrap:wrap}
-footer .bottom a{display:inline}
-
 @media (max-width:900px){
   .project-grid{grid-template-columns:minmax(0, 1fr);gap:28px}
-  aside.sidebar{position:static}
-  footer .cols{grid-template-columns:1fr 1fr}
+  aside.sidebar{position:static;max-height:none;overflow:visible}
 }
 
 @media (max-width:600px){
@@ -363,5 +368,5 @@ footer .bottom a{display:inline}
   .spec-list li{flex-direction:column;gap:2px}
   .spec-list b{text-align:left}
   th, td{padding:9px 11px;font-size:.86rem}
-  footer .cols{grid-template-columns:1fr;gap:22px}
+  th{white-space:normal}
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pomodoro-Tomato — Tyago Alves</title>
-<meta name="description" content="Aplicativo Pomodoro multiplataforma focado em produtividade e simplicidade — combinando a base Kotlin Multiplatform do Tomato com uma evolução desktop nativa construída em Rust, Tauri, TypeScript e SQLite.">
+<title>Pomodoro Tomato — Tyago Alves</title>
+<meta name="description" content="Temporizador Pomodoro desktop com widget flutuante e histórico local em SQLite, unindo backend nativo em Rust/Tauri e interface em TypeScript.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
 <script>
   (function () {
@@ -17,89 +17,88 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Pomodoro-Tomato</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>Pomodoro Tomato</span></div>
 
   <div class="project-grid">
     <article class="article-body">
-      <span class="cat-chip" style="background:var(--amber)">Desktop · Produtividade</span>
-      <h1>🍅 Pomodoro-Tomato</h1>
-      <p class="lead">Aplicativo Pomodoro multiplataforma focado em produtividade e simplicidade — combinando a base Kotlin Multiplatform do Tomato com uma evolução desktop nativa construída em Rust, Tauri, TypeScript e SQLite.</p>
+      <span class="cat-chip" style="background:var(--amber);color:#261602">Desktop · Produtividade</span>
+      <h1>Pomodoro Tomato: foco no desktop com interface leve em Rust e Tauri</h1>
+      <p class="lead">Um temporizador Pomodoro simples e direto para o computador — nascido do Tomato (Kotlin Multiplatform) e evoluído para uma versão desktop nativa com widget flutuante e histórico salvo localmente.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>05/12/2026</span><span class="sep">•</span>
-        <span>3 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        
         <a class="btn blue" href="https://github.com/TyagoAlves/Pomodoro-Tomato">Repositório no GitHub →</a>
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
         <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
-        <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#detalhes">Original vs Desktop</a>
+        <a href="#como-usar">Como explorar</a>
+        <a href="#notas">Próximos passos</a>
       </div>
 
-      <div class="callout"><b>Origem do fork:</b> derivado do projeto open source <a href='https://github.com/nsh07/Tomato'>nsh07/Tomato</a>. A linha desktop em Rust/Tauri evolui de forma dedicada na branch <a href='https://github.com/TyagoAlves/Pomodoro-Tomato/tree/PomodoroTauri'><code>PomodoroTauri</code></a>.</div>
+      <div class="callout"><b>Duas frentes no mesmo repositório:</b> a branch <code>main</code> preserva a base original multiplataforma (Kotlin/Compose), enquanto a evolução <code>PomodoroTauri</code> foca em um aplicativo desktop mais leve e integrado ao sistema.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>Na prática<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>Ciclos de foco e descanso</b><p>Temporizador baseado na técnica Pomodoro com períodos personalizáveis, acompanhamento de sessões e estatísticas.</p></div>
-        <div class="feature-card"><b>Interface Material Design 3</b><p>Visual limpo e consistente com preferências personalizáveis e suporte à internacionalização na versão desktop.</p></div>
-        <div class="feature-card"><b>Widget desktop independente</b><p>Janela de widget dedicada para manter o cronômetro sempre visível, sincronizada com as preferências do app principal.</p></div>
-        <div class="feature-card"><b>Persistência local em SQLite</b><p>Armazenamento local confiável com testes automatizados de interface, persistência e integração entre front-end e núcleo Rust.</p></div>
+          <div class="feature-card"><b>Ciclos de foco e pausa</b><p>Temporizador completo com tempos ajustáveis de foco, pausa curta e pausa longa, além de controle rápido de retomada.</p></div>
+          <div class="feature-card"><b>Visual limpo e agradável</b><p>Interface inspirada no Material Design 3 com foco em leitura rápida e zero distração durante o trabalho.</p></div>
+          <div class="feature-card"><b>Widget sempre à vista</b><p>Janela compacta flutuante para acompanhar os minutos restantes mesmo enquanto você usa outros programas.</p></div>
+          <div class="feature-card"><b>Histórico salvo offline</b><p>Suas sessões concluídas e preferências ficam gravadas localmente em SQLite, sem exigir conta.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Arquitetura e camadas <span class="dot">.</span></h2>
+        <h2>O que muda entre as duas linhas<span class="dot">.</span></h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Camada</th><th>Tecnologia</th><th>Finalidade</th></tr>
+              <tr><th>Aspecto</th><th>Base original (<code>main</code>)</th><th>Versão desktop (<code>PomodoroTauri</code>)</th></tr>
             </thead>
             <tbody>
-            <tr><td>Base original</td><td>Kotlin Multiplatform</td><td>Estrutura original multiplataforma do Tomato</td></tr>
-            <tr><td>Interface desktop</td><td>TypeScript</td><td>Interface inspirada em Material Design 3 e interação</td></tr>
-            <tr><td>Backend desktop</td><td>Rust</td><td>Núcleo de lógica e integração com recursos do sistema</td></tr>
-            <tr><td>Runtime desktop</td><td>Tauri</td><td>Ponte leve entre interface web e APIs nativas</td></tr>
-            <tr><td>Persistência</td><td>SQLite</td><td>Armazenamento local de dados, estatísticas e preferências</td></tr>
+              <tr><td>Tecnologias</td><td>Kotlin Multiplatform · Compose</td><td>Rust · Tauri · TypeScript</td></tr>
+              <tr><td>Foco</td><td>Multiplataforma móvel e desktop</td><td>Experiência nativa leve para computador</td></tr>
+              <tr><td>Persistência</td><td>Camada local KMP</td><td>SQLite local no backend Rust</td></tr>
+              <tr><td>Diferencial</td><td>Base de origem do projeto</td><td>Widget flutuante integrado ao desktop</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="como-usar">
-        <h2>Como explorar o código <span class="dot">.</span></h2>
-        <p>Você pode clonar a linha principal ou alternar diretamente para a branch da implementação desktop em Rust/Tauri:</p>
-        <pre><code># Clonar o repositório
-git clone https://github.com/TyagoAlves/Pomodoro-Tomato.git
+        <h2>Explorar o código<span class="dot">.</span></h2>
+        <p>O projeto ainda está em evolução a partir do código-fonte (sem instaladores prontos publicados):</p>
+        <pre><code>git clone https://github.com/TyagoAlves/Pomodoro-Tomato.git
 cd Pomodoro-Tomato
 
-# Para explorar a implementação desktop em Rust + Tauri + SQLite
-git checkout PomodoroTauri</code></pre>
+# Para acompanhar as branches disponíveis
+git branch -a
+
+# Na versão desktop (Rust + Node.js instalados):
+# npm install && npm run tauri dev</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Próximos passos do roadmap</summary>
+          <summary>Próximos passos</summary>
           <div class="fold-body">
             <ul>
-<li>Consolidar a experiência desktop e aprimorar a sincronização entre a janela principal e o widget.</li>
-<li>Expandir opções de personalização e recuperação de estado persistente.</li>
-<li>Ampliar a cobertura de testes automatizados e a documentação de arquitetura.</li>
-</ul>
+              <li>Empacotar instaladores prontos para Linux e Windows via GitHub Actions.</li>
+              <li>Refinar a sincronização em tempo real entre a janela principal e o widget flutuante.</li>
+            </ul>
           </div>
         </details>
       </section>
@@ -110,24 +109,23 @@ git checkout PomodoroTauri</code></pre>
         <h3>Ficha técnica</h3>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Desktop · Produtividade</b></li>
-          <li><span>Linguagem</span><b>Rust · TypeScript · Kotlin</b></li>
-          <li><span>Ambiente</span><b>Desktop &amp; Multiplataforma</b></li>
-          <li><span>Licença</span><b>GPL-3.0</b></li>
+          <li><span>Stack desktop</span><b>Rust · Tauri · TypeScript</b></li>
+          <li><span>Banco local</span><b>SQLite</b></li>
+          <li><span>Base original</span><b>Kotlin Multiplatform</b></li>
         </ul>
-        <div class="chips"><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">TypeScript</span><span class="chip">SQLite</span><span class="chip">Kotlin Multiplatform</span><span class="chip">Material Design 3</span></div>
+        <div class="chips"><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">TypeScript</span><span class="chip">SQLite</span><span class="chip">Material 3</span></div>
         <div class="side-links">
-          
           <a class="btn blue small" href="https://github.com/TyagoAlves/Pomodoro-Tomato">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
-        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
-        <a class="related-link" href="../opencode-lite/"><b>opencode-lite</b><span>Inteligência Artificial</span></a>
+        <a class="related-link" href="../opendesign-rust/"><b>OpenDesign</b><span>Design gráfico · Rust &amp; Tauri</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Editor de vídeo em C++20</span></a>
+        <a class="related-link" href="../prontuario-para-psicologos/"><b>Prontuário Psicológico</b><span>Gestão clínica e LGPD</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Xorg/Wayland</span></a>
       </div>
     </aside>
   </div>
@@ -135,7 +133,7 @@ git checkout PomodoroTauri</code></pre>
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

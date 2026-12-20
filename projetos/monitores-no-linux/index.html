@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monitores sem EDID — Tyago Alves</title>
-<meta name="description" content="Guia prático e script auxiliar para corrigir monitores travados em 1024×768 (comum em cabos VGA ou adaptadores DVI-I → VGA que não enviam EDID) e alinhar múltiplos monitores no Linux.">
+<title>Monitores sem EDID no Linux — Tyago Alves</title>
+<meta name="description" content="Seu monitor VGA ou adaptador DVI→VGA travou em 1024×768 no Linux? Guia prático e script para forçar 1368×768 e alinhar múltiplos monitores no Xorg e Wayland.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
 <script>
   (function () {
@@ -17,8 +17,8 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
@@ -29,81 +29,84 @@
   <div class="project-grid">
     <article class="article-body">
       <span class="cat-chip" style="background:var(--amber)">Guia Linux · Monitores</span>
-      <h1>🖥️ Configurando Monitores sem EDID no Linux</h1>
-      <p class="lead">Guia prático e script auxiliar para corrigir monitores travados em 1024×768 (comum em cabos VGA ou adaptadores DVI-I → VGA que não enviam EDID) e alinhar múltiplos monitores no Linux.</p>
+      <h1>Como corrigir monitores travados em 1024×768 (sem EDID) no Linux</h1>
+      <p class="lead">Seu monitor VGA ou adaptador DVI→VGA travou em 1024×768 no Linux? Este guia explica por que isso acontece e traz um script pronto para forçar a resolução certa e alinhar vários monitores.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
         <span>20/12/2026</span><span class="sep">•</span>
-        <span>3 min de leitura</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        
         <a class="btn blue" href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">Repositório no GitHub →</a>
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
-        <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#recursos">O que resolve</a>
+        <a href="#detalhes">Setup de referência</a>
         <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#notas">Solução de problemas</a>
       </div>
 
-      <div class="callout"><b>Por que isso acontece?</b> Quando o monitor não envia o arquivo <b>EDID</b> para a placa de vídeo (0 bytes em <code>/sys/class/drm/*/edid</code>), o sistema restringe a resolução para modos seguros como <code>1024×768</code>. Usar <code>1368×768</code> (múltiplo de 8 na largura via <code>cvt</code>) evita faixas pretas e artefatos comuns em <code>1366×768</code>.</div>
+      <div class="callout"><b>Por que a tela trava em 1024×768?</b> Alguns cabos VGA e adaptadores baratos DVI→VGA não enviam o sinal <b>EDID</b> (o arquivo que diz ao sistema quais resoluções o monitor aceita). Sem essa informação, o Linux cai no modo seguro de 1024×768.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>O que o script resolve<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>Criação automática de modeline</b><p>Gera e aplica o modo <code>1368x768_60</code> via <code>cvt</code> e <code>xrandr</code> na saída sem EDID.</p></div>
-        <div class="feature-card"><b>Alinhamento de 3 monitores</b><p>Posiciona os monitores lado a lado sem sobreposição e define o monitor principal corretamente.</p></div>
-        <div class="feature-card"><b>Autostart no login</b><p>Com <code>--install</code>, instala em <code>~/.local/bin/configurar-monitores</code> e aplica automaticamente a cada login no Xorg.</p></div>
-        <div class="feature-card"><b>Caminho alternativo para Wayland</b><p>Documenta o parâmetro <code>video=&lt;SAIDA&gt;:1368x768@60</code> no GRUB para sessões Wayland.</p></div>
+          <div class="feature-card"><b>Força a resolução certa</b><p>Cria e ativa um <i>modeline</i> CVT para <code>1368×768@60Hz</code> (com fallback automático para <code>1366×768@60Hz</code>) via <code>xrandr</code>.</p></div>
+          <div class="feature-card"><b>Alinha vários monitores</b><p>Posiciona até 3 telas lado a lado e define qual é o monitor principal sem perder a ordem ao reiniciar.</p></div>
+          <div class="feature-card"><b>Aplica no login</b><p>Gera um atalho em <code>~/.config/autostart</code> com atraso opcional (<code>--delay</code>) para esperar o desktop subir.</p></div>
+          <div class="feature-card"><b>Caminho para Wayland</b><p>Funciona nativamente no Xorg e traz orientação pronta para Wayland usando parâmetro de kernel no GRUB.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Setup de referência (3 monitores) <span class="dot">.</span></h2>
+        <h2>Setup de referência<span class="dot">.</span></h2>
+        <p>Os valores abaixo representam um setup real de 3 monitores usado como exemplo no script:</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Posição</th><th>Saída (Xorg)</th><th>Saída (DRM/Wayland)</th><th>Resolução</th><th>Posição (xrandr)</th></tr>
+              <tr><th>Saída</th><th>Papel</th><th>Resolução</th><th>Posição</th><th>Status EDID</th></tr>
             </thead>
             <tbody>
-            <tr><td>Esquerda</td><td><code>HDMI-1-1</code></td><td><code>HDMI-A-1</code></td><td><code>1368×768</code></td><td><code>+0+0</code></td></tr>
-            <tr><td>Meio (sem EDID)</td><td><code>DVI-I-1-1</code></td><td><code>DVI-I-1</code></td><td><code>1368×768</code></td><td><code>+1368+0</code></td></tr>
-            <tr><td>Direita (Principal)</td><td><code>DVI-D-1</code></td><td><code>DVI-D-1</code> / <code>DVI-D-2</code></td><td><code>1600×900</code></td><td><code>+2736+0</code></td></tr>
+              <tr><td><code>HDMI-0</code></td><td>Principal (centro)</td><td><code>1600×900</code></td><td><code>1368×0</code></td><td>OK</td></tr>
+              <tr><td><code>VGA-0</code></td><td>Esquerda</td><td><code>1368×768</code></td><td><code>0×0</code></td><td>Sem EDID</td></tr>
+              <tr><td><code>DVI-D-0</code></td><td>Direita (via adaptador)</td><td><code>1368×768</code></td><td><code>2968×0</code></td><td>Sem EDID</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="como-usar">
-        <h2>Como aplicar com o script <span class="dot">.</span></h2>
-        <p>Clone o repositório e rode no Xorg (Zorin Desktop on Xorg / Ubuntu on Xorg):</p>
+        <h2>Como usar<span class="dot">.</span></h2>
+        <p>O script vem configurado para o setup de 3 monitores da tabela acima. Antes de rodar <code>--apply</code>, confira o nome das suas saídas com <code>xrandr --query</code> e ajuste no arquivo se necessário:</p>
         <pre><code>git clone https://github.com/TyagoAlves/configurando-monitores-no-sistema.git
 cd configurando-monitores-no-sistema
-chmod +x configurar-monitores.sh
+chmod +x configure-monitors.sh
 
-# Aplicar imediatamente na sessão atual
-./configurar-monitores.sh --apply
+# 1. Veja os nomes reais das suas saídas de vídeo
+xrandr --query | grep " connected"
 
-# Instalar para rodar automaticamente a cada login
-./configurar-monitores.sh --install
+# 2. Verifique o diagnóstico atual (não altera nada)
+./configure-monitors.sh --diagnose
 
-# Consultar status atual das saídas
-./configurar-monitores.sh --status</code></pre>
+# 3. Aplique imediatamente na sessão Xorg
+./configure-monitors.sh --apply
+
+# 4. Ative a execução automática ao fazer login
+./configure-monitors.sh --install-autostart</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Dicas rápidas de solução de problemas</summary>
+          <summary>Dicas para Wayland e resolução de problemas</summary>
           <div class="fold-body">
             <ul>
-<li><b>Tela deslocada em cabo VGA:</b> aperte o botão <b>Auto</b> no próprio monitor para recalibrar fase e posição.</li>
-<li><b>Wayland via GRUB:</b> descubra a saída em <code>grep . /sys/class/drm/*/status</code> e adicione <code>video=DVI-I-1:1368x768@60</code> em <code>GRUB_CMDLINE_LINUX_DEFAULT</code>, rodando <code>sudo update-grub</code> em seguida.</li>
-<li><b>Trocar para Xorg no login:</b> clique no ícone de engrenagem no canto inferior direito da tela de login e selecione <b>Desktop on Xorg</b>.</li>
-</ul>
+              <li><b>Monitor sem EDID no Wayland:</b> adicione <code>video=HDMI-A-1:1368x768@60</code> (trocando pelo nome da sua saída) nos parâmetros do kernel no GRUB e rode <code>sudo update-grub</code>.</li>
+              <li><b>Tela apagou ou piscou:</b> teste com <code>1366×768@60Hz</code> em vez de <code>1368×768</code>, ou confira <code>--diagnose</code>.</li>
+              <li><b>Não salvou após reiniciar:</b> rode <code>--install-autostart</code> com <code>--delay</code> maior (ex.: 5s) para esperar o gerenciador de janelas iniciar.</li>
+            </ul>
           </div>
         </details>
       </section>
@@ -115,23 +118,22 @@ chmod +x configurar-monitores.sh
         <ul class="spec-list">
           <li><span>Categoria</span><b>Guia Linux · Monitores</b></li>
           <li><span>Linguagem</span><b>Shell (Bash)</b></li>
-          <li><span>Ambiente</span><b>Linux (Xorg / Wayland)</b></li>
-          <li><span>Licença</span><b>Open Source</b></li>
+          <li><span>Sessão</span><b>Xorg / Wayland (GRUB)</b></li>
+          <li><span>Ferramentas</span><b>xrandr · cvt · Autostart</b></li>
         </ul>
-        <div class="chips"><span class="chip">Bash</span><span class="chip">xrandr</span><span class="chip">cvt</span><span class="chip">Xorg</span><span class="chip">Wayland</span><span class="chip">GRUB</span><span class="chip">GNOME</span></div>
+        <div class="chips"><span class="chip">Linux</span><span class="chip">xrandr</span><span class="chip">EDID</span><span class="chip">Multi-monitor</span><span class="chip">Xorg</span><span class="chip">Wayland</span></div>
         <div class="side-links">
-          
           <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
         <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
-        <a class="related-link" href="../opencode-lite/"><b>opencode-lite</b><span>Inteligência Artificial</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Editor de vídeo em C++20</span></a>
+        <a class="related-link" href="../brsense/"><b>BRSense</b><span>Firewall FreeBSD PF · AWS</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro Tomato</b><span>Desktop · Rust &amp; Tauri</span></a>
       </div>
     </aside>
   </div>
@@ -139,7 +141,7 @@ chmod +x configurar-monitores.sh
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

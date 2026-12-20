@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prontuário Psicológico — Tyago Alves</title>
-<meta name="description" content="Aplicação web moderna para organização de pacientes, registros de evolução com editor rico, agendamentos, gestão de consentimentos com snapshots congelados, geração de PDF e painel administrativo personalizável.">
+<meta name="description" content="Sistema web open source para organizar pacientes, evoluções de sessão, agenda e termos LGPD, com exportação em PDF e painel personalizável.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
 <script>
   (function () {
@@ -17,8 +17,8 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
@@ -29,80 +29,83 @@
   <div class="project-grid">
     <article class="article-body">
       <span class="cat-chip" style="background:var(--blue)">Sistemas &amp; Aplicações</span>
-      <h1>🏥 Prontuário Psicológico</h1>
-      <p class="lead">Aplicação web moderna para organização de pacientes, registros de evolução com editor rico, agendamentos, gestão de consentimentos com snapshots congelados, geração de PDF e painel administrativo personalizável.</p>
+      <h1>Prontuário Psicológico: gestão de pacientes, evoluções e PDF open source</h1>
+      <p class="lead">Sistema web de código aberto para organizar pacientes, evoluções de sessão, agenda e termos de consentimento (LGPD). Exporta documentos em PDF e permite personalizar marca, cores e textos pelo painel.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>28/11/2026</span><span class="sep">•</span>
-        <span>4 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        <a class="btn blue" href="https://psipront.vercel.app/">🌐 Acessar demonstração</a>
-        <a class="btn ghost" href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">Repositório no GitHub →</a>
-        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+        <a class="btn blue" href="https://psipront.vercel.app">Abrir demonstração online →</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">Código no GitHub</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
         <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
-        <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#detalhes">Como os dados funcionam</a>
+        <a href="#como-usar">Rodar localmente</a>
+        <a href="#notas">Roteiro de teste</a>
       </div>
 
-      <div class="callout"><b>Importante sobre LGPD:</b> o projeto implementa recursos voltados a consentimento, snapshots e privacidade, mas está <b>em desenvolvimento</b> e não substitui avaliação jurídica/técnica para produção. Não insira dados reais de pacientes na demonstração.</div>
+      <figure class="cover">
+        <img src="../../assets/prints/prontuario-psicologico.png" alt="Painel principal do Prontuário Psicológico com cartões de pacientes, sessões do dia e últimos registros">
+        <figcaption>Painel principal da demonstração em funcionamento com dados fictícios (pacientes recentes, agenda do dia, evoluções e indicador LGPD).</figcaption>
+      </figure>
+
+      <div class="callout"><b>Aviso importante:</b> projeto em desenvolvimento voltado a estudo e demonstração. Na demo online, tudo fica salvo apenas no seu navegador — use exclusivamente dados fictícios.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>Principais recursos<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>Pacientes, evoluções e agenda</b><p>Cadastro de pacientes, registros de evolução com editor de texto rico, agendamentos e serviços configuráveis.</p></div>
-        <div class="feature-card"><b>Consentimentos e PDF</b><p>Fluxo de consentimento com snapshots congelados do texto assinado, revogação, modelos LGPD configuráveis e exportação em PDF.</p></div>
-        <div class="feature-card"><b>Painel administrativo completo</b><p>Personalização de marca, logotipo, cores, textos globais, equipe, backup/restauração e limpeza seletiva de dados.</p></div>
-        <div class="feature-card"><b>Integridade e testes E2E</b><p>Validações completas, tratamento de quota de armazenamento com rollback, análise com Oxlint e testes automatizados com Playwright.</p></div>
+          <div class="feature-card"><b>Pacientes e evoluções</b><p>Cadastro de pacientes, agenda de sessões, serviços configuráveis e registro de evoluções com editor com formatação.</p></div>
+          <div class="feature-card"><b>Consentimentos LGPD</b><p>Guarda uma cópia imutável do termo exatamente como foi aceito pelo paciente, além de fluxo de revogação e exportação em PDF.</p></div>
+          <div class="feature-card"><b>Painel personalizável</b><p>Troque nome da clínica, logotipo, cores, textos globais e modelos de termo sem mexer no código.</p></div>
+          <div class="feature-card"><b>Proteção contra perda</b><p>Backup, restauração e proteção contra limite de espaço no navegador — desfaz alterações se faltar armazenamento.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Stack técnica <span class="dot">.</span></h2>
+        <h2>Como os dados funcionam na demonstração<span class="dot">.</span></h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Tecnologia</th><th>Utilização no sistema</th></tr>
+              <tr><th>Aspecto</th><th>Como se comporta</th></tr>
             </thead>
             <tbody>
-            <tr><td>React 19 + TypeScript 6</td><td>Interface tipada e modular</td></tr>
-            <tr><td>Vite 8 + React Router 7</td><td>Build rápido e roteamento da aplicação</td></tr>
-            <tr><td>Zustand 5</td><td>Gerenciamento previsível de estado e rollback</td></tr>
-            <tr><td>Tailwind CSS 4 + Lucide React</td><td>Estilização e iconografia</td></tr>
-            <tr><td>Playwright + Oxlint</td><td>Testes automatizados (incluindo painel admin) e análise estática</td></tr>
+              <tr><td>Onde fica salvo</td><td>No armazenamento local do próprio navegador (nada é enviado a servidores externos).</td></tr>
+              <tr><td>Primeiro acesso</td><td>Na tela de login, clique em <b>Cadastrar-se</b> para criar um perfil fictício local e liberar o painel com dados de exemplo.</td></tr>
+              <tr><td>Backup e limpeza</td><td>Você pode exportar backup, restaurar ou limpar dados seletivamente nas configurações administrativas.</td></tr>
+              <tr><td>Qualidade e testes</td><td>Projeto validado com TypeScript, Oxlint e testes automatizados em Playwright.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="como-usar">
-        <h2>Executando localmente <span class="dot">.</span></h2>
-        <p>Requer Node.js e npm instalados:</p>
+        <h2>Rodar localmente<span class="dot">.</span></h2>
         <pre><code>git clone https://github.com/TyagoAlves/Prontuario-para-Psiclogos.git
 cd Prontuario-para-Psiclogos
-npm install
 
-# Ambiente de desenvolvimento
+npm install
 npm run dev
 
-# Pipeline local de qualidade (typecheck + lint + build)
-npm run ci
-
-# Testes automatizados com Playwright
-npm test
-npm run test:admin</code></pre>
+# Verificações e testes
+npm run typecheck
+npm run lint
+npm test</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Demonstração online</summary>
+          <summary>Roteiro rápido para testar a demo (1 minuto)</summary>
           <div class="fold-body">
-            <p>Você pode explorar a interface e os fluxos administrativos diretamente na demonstração publicada em <a href="https://psipront.vercel.app/">psipront.vercel.app</a> (utilize apenas dados fictícios).</p>
+            <ol>
+              <li>Acesse a demonstração, clique em <b>Cadastrar-se</b> e crie uma conta fictícia local.</li>
+              <li>No painel, abra um dos pacientes de exemplo ou cadastre um novo em <b>+ Novo paciente</b>.</li>
+              <li>Registre uma evolução de sessão, revise a aba <b>LGPD</b> e teste a exportação em PDF.</li>
+            </ol>
           </div>
         </details>
       </section>
@@ -113,24 +116,24 @@ npm run test:admin</code></pre>
         <h3>Ficha técnica</h3>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Sistemas &amp; Aplicações</b></li>
-          <li><span>Linguagem</span><b>TypeScript · React 19</b></li>
-          <li><span>Ambiente</span><b>Web (Vite 8 + Tailwind CSS 4)</b></li>
-          <li><span>Licença</span><b>Open Source</b></li>
+          <li><span>Stack</span><b>React 19 · TypeScript · Vite 8</b></li>
+          <li><span>Estado</span><b>Zustand 5 · Tailwind 4</b></li>
+          <li><span>Status</span><b>Em desenvolvimento</b></li>
         </ul>
-        <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript 6</span><span class="chip">Vite 8</span><span class="chip">Zustand 5</span><span class="chip">Tailwind CSS 4</span><span class="chip">Playwright</span><span class="chip">Oxlint</span></div>
+        <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">LGPD</span><span class="chip">Playwright</span></div>
         <div class="side-links">
-          <a class="btn blue small" href="https://psipront.vercel.app/">🌐 Acessar demonstração</a>
+          <a class="btn blue small" href="https://psipront.vercel.app">Abrir demo online</a>
           <a class="btn ghost small" href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
-        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+        <a class="related-link" href="../anonimizador-local-presidio-js/"><b>Anonimizador Local</b><span>Limpe dados sensíveis antes da IA</span></a>
+        <a class="related-link" href="../opendesign-rust/"><b>OpenDesign</b><span>Editor gráfico offline em .exe</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro Tomato</b><span>Foco desktop · Rust &amp; Tauri</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../opencode-lite/"><b>OpenCode Lite</b><span>IA no terminal · Ollama</span></a>
       </div>
     </aside>
   </div>
@@ -138,7 +141,7 @@ npm run test:admin</code></pre>
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

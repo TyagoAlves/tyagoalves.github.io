@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anonimizador Local — Tyago Alves</title>
-<meta name="description" content="Ferramenta independente em JavaScript puro para detecção, análise de risco e anonimização de dados sensíveis (PII) diretamente no navegador — sem backend, sem dependências externas e com validação fail-closed.">
+<meta name="description" content="Remova CPF, CNPJ, e-mails, telefones e cartões direto no navegador antes de colar textos em IAs — 100% offline e sem enviar dados para servidores.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
 <script>
   (function () {
@@ -17,8 +17,8 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
@@ -29,78 +29,77 @@
   <div class="project-grid">
     <article class="article-body">
       <span class="cat-chip" style="background:var(--green)">Segurança &amp; Privacidade</span>
-      <h1>🔐 Anonimizador Local — Presidio-JS</h1>
-      <p class="lead">Ferramenta independente em JavaScript puro para detecção, análise de risco e anonimização de dados sensíveis (PII) diretamente no navegador — sem backend, sem dependências externas e com validação fail-closed.</p>
+      <h1>Anonimizador Local: remova CPF, e-mails e dados sensíveis antes de usar IA</h1>
+      <p class="lead">Cole um texto no navegador e limpe automaticamente CPFs, CNPJs, e-mails, telefones e cartões antes de enviar para ferramentas de IA. Tudo roda 100% offline, sem backend e sem mandar nada para nenhum servidor.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>08/12/2026</span><span class="sep">•</span>
-        <span>4 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        <a class="btn blue" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">🌐 Abrir aplicação ao vivo</a>
-        <a class="btn ghost" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Repositório no GitHub →</a>
-        <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
+        <a class="btn blue" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">Abrir app no navegador →</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Código no GitHub</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
-        <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
-        <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#recursos">Como protege</a>
+        <a href="#detalhes">Antes e depois</a>
+        <a href="#como-usar">Como usar no código</a>
+        <a href="#notas">Dados detectados</a>
       </div>
 
-      <div class="callout"><b>Aviso de segurança:</b> projeto independente inspirado na arquitetura Analyzer + Anonymizer do Microsoft Presidio (sem vínculo com a Microsoft). Atua como camada auxiliar de redução de risco — revise sempre o texto antes de enviá-lo a serviços externos de IA.</div>
+      <figure class="cover">
+        <img src="../../assets/prints/anonimizador-local.png" alt="Anonimizador Local substituindo nome, CPF, e-mail e telefone fictícios por marcações seguras">
+        <figcaption>Aplicação real em execução no navegador (com dados 100% fictícios): entrada à esquerda e saída validada à direita.</figcaption>
+      </figure>
+
+      <div class="callout"><b>Uso consciente:</b> projeto independente em JavaScript inspirado na arquitetura Analyzer + Anonymizer do Microsoft Presidio (sem vínculo com a Microsoft). Por usar regras, léxico e validadores matemáticos (sem modelo NER neural), funciona como camada extra de proteção — revise o texto antes de compartilhar.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>Como protege seus textos<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>100% offline no navegador</b><p>Todo o processamento acontece localmente em JavaScript puro, sem envio de dados para servidores.</p></div>
-        <div class="feature-card"><b>Validação matemática e normalização</b><p>Checksums de CPF, CNPJ e Luhn (cartões) + normalização defensiva contra caracteres invisíveis, homóglifos e Unicode NFKC.</p></div>
-        <div class="feature-card"><b>Múltiplas estratégias + Web Crypto</b><p>Anonimização por tags, mascaramento e pseudonimização criptográfica usando <code>HMAC-SHA-256</code> via Web Crypto API.</p></div>
-        <div class="feature-card"><b>Validador fail-closed</b><p>Revarredura independente da saída antes de liberá-la: se qualquer falha interna ou vazamento for detectado, a saída é bloqueada.</p></div>
+          <div class="feature-card"><b>100% no navegador</b><p>Sem backend, sem telemetria e sem requisições externas: o texto nunca sai da sua aba.</p></div>
+          <div class="feature-card"><b>Validação real de dígitos</b><p>Confere dígitos de CPF, CNPJ e cartões (Luhn) e normaliza o texto com Unicode NFKC para barrar caracteres invisíveis ou letras parecidas.</p></div>
+          <div class="feature-card"><b>Três modos de limpeza</b><p>Substitui por etiquetas (<code>&lt;CPF&gt;</code>), mascara parte do valor ou aplica pseudonimização determinística via HMAC-SHA-256.</p></div>
+          <div class="feature-card"><b>Trava de segurança (fail-closed)</b><p>Antes de liberar a saída, uma segunda conferência independente varre o resultado. Se falhar ou sobrar dado sensível, ele bloqueia a liberação.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Pipeline modular sem dependência de DOM <span class="dot">.</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Componente</th><th>Arquivo</th><th>Responsabilidade</th></tr>
-            </thead>
-            <tbody>
-            <tr><td>Pipeline</td><td><code>js/pipeline.js</code></td><td>Orquestra as etapas e converte falhas internas em bloqueio fail-closed</td></tr>
-            <tr><td>Detector</td><td><code>js/detector.js</code></td><td>Normalização defensiva e detecção de documentos, contatos e credenciais</td></tr>
-            <tr><td>Analisador de Risco</td><td><code>js/risk-analyzer.js</code></td><td>Calcula nível de confiança e sinaliza possíveis dados não classificados</td></tr>
-            <tr><td>Anonimizador</td><td><code>js/anonymizer.js</code></td><td>Aplica tags, mascaramento ou pseudonimização</td></tr>
-            <tr><td>Criptografia</td><td><code>js/crypto.js</code></td><td>HMAC-SHA-256 nativo com Web Crypto API</td></tr>
-            <tr><td>Validador de Saída</td><td><code>js/output-validator.js</code></td><td>Revarredura independente com checksums próprios antes de liberar o texto</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>Exemplo prático: antes e depois<span class="dot">.</span></h2>
+        <p>Veja o que acontece ao colar um atendimento fictício e clicar em <b>Processar</b>:</p>
+        <pre><code># Antes (texto original)
+Relatório de atendimento: Maria Oliveira, CPF 529.982.247-25,
+e-mail maria.oliveira@exemplo.com.br, telefone (61) 99876-5432.
+
+# Depois (saída validada)
+Relatório de atendimento: &lt;PESSOA&gt;, CPF &lt;CPF&gt;,
+e-mail &lt;EMAIL&gt;, telefone &lt;TELEFONE&gt;.</code></pre>
       </section>
 
       <section id="como-usar">
-        <h2>Exemplo de uso da API do núcleo <span class="dot">.</span></h2>
-        <p>Além da interface web pronta no GitHub Pages, o pipeline pode ser reutilizado em testes ou extensões de navegador:</p>
-        <pre><code>const resultado = await PresidioLocal.Pipeline.run(texto, {
-  mode: &quot;tag&quot;,
-  enabledEntities: new Set([&quot;CPF&quot;, &quot;EMAIL&quot;]),
-  customTerms: &quot;ProjetoX&quot;
+        <h2>Usar o núcleo no seu código<span class="dot">.</span></h2>
+        <p>O pipeline não depende do DOM e pode ser reutilizado em scripts, testes ou extensões de navegador:</p>
+        <pre><code>git clone https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS.git
+cd Anonimizador-Local-Presidio-JS
+
+# Exemplo de chamada do pipeline
+const resultado = await PresidioLocal.Pipeline.run(texto, {
+  mode: "tag",
+  enabledEntities: new Set(["CPF", "EMAIL"]),
+  customTerms: "ProjetoX"
 });
 
-resultado.approved;    // true somente se a validação liberar a saída
-resultado.anonymized;  // null quando a saída é bloqueada (fail-closed)
-resultado.risk;        // nível, contagens, avisos e suspeitas
-resultado.validation;  // status e motivos de bloqueio</code></pre>
+resultado.approved;    // true apenas se a validação final aprovar
+resultado.anonymized;  // null quando bloqueado</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Testar agora no navegador</summary>
+          <summary>Tipos de dados detectados</summary>
           <div class="fold-body">
-            <p>Você pode abrir a versão hospedada diretamente em <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">tyagoalves.github.io/Anonimizador-Local-Presidio-JS</a> — ela roda integralmente no seu navegador, inclusive com suporte a tema claro e escuro.</p>
+            <p>A ferramenta inclui 15 categorias ativáveis individualmente: <b>CPF</b>, <b>CNPJ</b>, <b>E-mail</b>, <b>Telefone (BR/Intl)</b>, <b>Nome/Pessoa</b>, <b>Cartão de Crédito</b>, <b>RG/CNH/PIS/Matrícula</b>, <b>Nº de Processo (CNJ)</b>, <b>Endereço</b>, <b>CEP</b>, <b>Endereço IP</b>, <b>Placa de Veículo</b>, <b>Token/Credencial</b>, <b>Data de Nascimento</b> e <b>Termos extras</b> definidos por você.</p>
           </div>
         </details>
       </section>
@@ -111,24 +110,24 @@ resultado.validation;  // status e motivos de bloqueio</code></pre>
         <h3>Ficha técnica</h3>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Segurança &amp; Privacidade</b></li>
-          <li><span>Linguagem</span><b>JavaScript (Vanilla)</b></li>
-          <li><span>Ambiente</span><b>Navegador (100% offline / client-side)</b></li>
+          <li><span>Linguagem</span><b>JavaScript puro</b></li>
+          <li><span>Execução</span><b>100% offline (browser)</b></li>
           <li><span>Licença</span><b>MIT</b></li>
         </ul>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Web Crypto API</span><span class="chip">HMAC-SHA-256</span><span class="chip">PII / LGPD</span><span class="chip">Fail-Closed</span><span class="chip">GitHub Actions</span></div>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Web Crypto</span><span class="chip">HMAC-SHA-256</span><span class="chip">LGPD</span><span class="chip">Offline</span></div>
         <div class="side-links">
-          <a class="btn blue small" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">🌐 Abrir aplicação ao vivo</a>
+          <a class="btn blue small" href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">Abrir app ao vivo</a>
           <a class="btn ghost small" href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
-        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+        <a class="related-link" href="../prontuario-para-psicologos/"><b>Prontuário Psicológico</b><span>Gestão clínica e LGPD</span></a>
+        <a class="related-link" href="../brsense/"><b>BRSense</b><span>Firewall FreeBSD PF · AWS</span></a>
+        <a class="related-link" href="../opencode-lite/"><b>OpenCode Lite</b><span>IA local no terminal</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../opendesign-rust/"><b>OpenDesign</b><span>Editor gráfico offline</span></a>
       </div>
     </aside>
   </div>
@@ -136,7 +135,7 @@ resultado.validation;  // status e motivos de bloqueio</code></pre>
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

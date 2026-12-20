@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CineCPP-Core — Tyago Alves</title>
-<meta name="description" content="Engine modular de edição de vídeo escrita em C++20 — construída sobre Alpine Linux com gerenciamento de timeline, perfis de atalhos em JSON (Premiere, DaVinci e Affinity) e leitura de metadados via FFmpeg.">
+<meta name="description" content="Núcleo leve de editor de vídeo escrito em C++20 para rodar no Alpine Linux, com timeline, leitura nativa via FFmpeg e atalhos inspirados em editores profissionais.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <script>
   (function () {
@@ -17,8 +17,8 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
@@ -28,79 +28,74 @@
 
   <div class="project-grid">
     <article class="article-body">
-      <span class="cat-chip" style="background:var(--red)">Mídia · Engine Nativa</span>
-      <h1>🎬 CineCPP-Core</h1>
-      <p class="lead">Engine modular de edição de vídeo escrita em C++20 — construída sobre Alpine Linux com gerenciamento de timeline, perfis de atalhos em JSON (Premiere, DaVinci e Affinity) e leitura de metadados via FFmpeg.</p>
+      <span class="cat-chip" style="background:var(--red)">Mídia · Nativo</span>
+      <h1>CineCPP-Core: a base de um editor de vídeo em C++20 no Linux</h1>
+      <p class="lead">Um núcleo leve de edição de vídeo escrito do zero em C++20 para rodar no Alpine Linux — já com linha do tempo, leitura de vídeo via FFmpeg e atalhos no estilo Premiere, DaVinci e Affinity.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>21/06/2026</span><span class="sep">•</span>
-        <span>4 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        
         <a class="btn blue" href="https://github.com/TyagoAlves/CineCPP-Core">Repositório no GitHub →</a>
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
         <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
-        <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#detalhes">Testando na CLI</a>
+        <a href="#como-usar">Compilar</a>
+        <a href="#notas">Próximos passos</a>
       </div>
 
-      <div class="callout"><b>Foco de engenharia:</b> o projeto disponibiliza hoje uma <b>CLI interativa</b> para validar entrada, keymaps, timeline e FFmpeg de forma independente antes da camada gráfica completa em SDL2.</div>
+      <div class="callout"><b>Em construção:</b> hoje o projeto roda em modo terminal interativo para testar a linha do tempo, os atalhos e o FFmpeg antes de ganhar a interface gráfica com SDL2.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>O que já funciona<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>InputManager & KeybindingEngine</b><p>Carregamento dinâmico de perfis de teclado em JSON, já incluindo presets para Adobe Premiere Pro (24 bindings), DaVinci Resolve (22) e Affinity (20).</p></div>
-        <div class="feature-card"><b>TimelineEngine</b><p>Estruturas de dados em C++20 para organizar faixas e clipes com alto desempenho e controle arquitetural.</p></div>
-        <div class="feature-card"><b>FFmpegReader</b><p>Integração nativa com FFmpeg para leitura de metadados e informações de arquivos de vídeo.</p></div>
-        <div class="feature-card"><b>Base portátil em CMake</b><p>Compilação limpa com GCC 14 / CMake 3.31 validada em Alpine Linux 3.22, preparada para futura expansão com SDL2.</p></div>
+          <div class="feature-card"><b>Atalhos de editores famosos</b><p>Sistema de entrada e mapeamento de teclas em JSON inspirado em Adobe Premiere, DaVinci Resolve e Affinity.</p></div>
+          <div class="feature-card"><b>Linha do tempo em C++20</b><p>Estrutura nativa de faixas, clipes e posicionamento temporal sem depender de runtimes pesados.</p></div>
+          <div class="feature-card"><b>Leitura nativa com FFmpeg</b><p>Inspeção de metadados, codecs, resolução e duração de arquivos de vídeo diretamente pelas bibliotecas do FFmpeg.</p></div>
+          <div class="feature-card"><b>Compilação leve no Alpine</b><p>Construído sobre musl libc com CMake e GCC 14 — pensado para binários enxutos e rápidos.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Componentes e stack técnica <span class="dot">.</span></h2>
+        <h2>O que testar no modo terminal<span class="dot">.</span></h2>
+        <p>Após compilar, o binário <code>./build/cinecpp</code> permite validar os módulos do núcleo de forma independente:</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Componente / Tecnologia</th><th>Papel no CineCPP-Core</th></tr>
+              <tr><th>Área</th><th>O que você pode validar</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>InputManager</code> / <code>KeybindingEngine</code></td><td>Captura de eventos e resolução de atalhos por perfis JSON</td></tr>
-            <tr><td><code>TimelineEngine</code></td><td>Gerenciamento de faixas, clipes e operações na linha do tempo</td></tr>
-            <tr><td><code>FFmpegReader</code></td><td>Extração de metadados de arquivos de vídeo via <code>ffmpeg-dev</code></td></tr>
-            <tr><td>C++20 + CMake</td><td>Núcleo nativo compilado com foco em desempenho e modularidade</td></tr>
-            <tr><td>SDL2 (previsto)</td><td>Base planejada para a camada gráfica e reprodução</td></tr>
+              <tr><td>Teclado &amp; keymaps</td><td>Alternar presets (Premiere, DaVinci, Affinity) e resolver combinações de atalhos.</td></tr>
+              <tr><td>Timeline</td><td>Adicionar faixas, organizar clipes e consultar a linha do tempo.</td></tr>
+              <tr><td>Mídia (FFmpeg)</td><td>Abrir vídeos locais e ler duração, codec e dimensões dos quadros.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="como-usar">
-        <h2>Compilação no Alpine Linux <span class="dot">.</span></h2>
-        <p>Instale as dependências de build e compile em modo Release:</p>
-        <pre><code># Pré-requisitos no Alpine Linux
-apk add g++ cmake git make ffmpeg-dev sdl2-dev
+        <h2>Compilar localmente<span class="dot">.</span></h2>
+        <pre><code># No Alpine Linux, instale as dependências de build:
+# apk add build-base cmake ffmpeg-dev sdl2-dev
 
-# Clonar e compilar
 git clone https://github.com/TyagoAlves/CineCPP-Core.git
 cd CineCPP-Core
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j$(nproc)
 
-# Executar a CLI interativa
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
 ./build/cinecpp</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Personalizando perfis de atalhos</summary>
+          <summary>Próximos passos do projeto</summary>
           <div class="fold-body">
-            <p>Os keymaps ficam em <code>keymaps/</code> (<code>adobe_premiere.json</code>, <code>davinci_resolve.json</code> e <code>affinity.json</code>). Para criar o seu próprio perfil, basta copiar um arquivo JSON e carregá-lo dentro da CLI com <code>load keymaps/meu_perfil.json</code>.</p>
+            <p>Com o núcleo validado em linha de comando, a próxima etapa é conectar a camada gráfica em <b>SDL2</b> para pré-visualização de vídeo e interação visual com a timeline.</p>
           </div>
         </details>
       </section>
@@ -112,23 +107,22 @@ cmake --build build -j$(nproc)
         <ul class="spec-list">
           <li><span>Categoria</span><b>Mídia · Engine Nativa</b></li>
           <li><span>Linguagem</span><b>C++20</b></li>
-          <li><span>Ambiente</span><b>Linux (Alpine Linux)</b></li>
-          <li><span>Licença</span><b>Open Source</b></li>
+          <li><span>Build</span><b>CMake · GCC 14</b></li>
+          <li><span>Ambiente alvo</span><b>Alpine Linux (musl)</b></li>
         </ul>
-        <div class="chips"><span class="chip">C++20</span><span class="chip">CMake</span><span class="chip">FFmpeg</span><span class="chip">SDL2</span><span class="chip">JSON</span><span class="chip">Alpine Linux</span></div>
+        <div class="chips"><span class="chip">C++20</span><span class="chip">CMake</span><span class="chip">FFmpeg</span><span class="chip">SDL2</span><span class="chip">Alpine Linux</span></div>
         <div class="side-links">
-          
           <a class="btn blue small" href="https://github.com/TyagoAlves/CineCPP-Core">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
-        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../opencode-lite/"><b>opencode-lite</b><span>Inteligência Artificial</span></a>
+        <a class="related-link" href="../opendesign-rust/"><b>OpenDesign</b><span>Design gráfico em Rust &amp; Tauri</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro Tomato</b><span>Desktop · Rust &amp; Tauri</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Xorg/Wayland</span></a>
+        <a class="related-link" href="../brsense/"><b>BRSense</b><span>Firewall FreeBSD PF · AWS</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
       </div>
     </aside>
   </div>
@@ -136,7 +130,7 @@ cmake --build build -j$(nproc)
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

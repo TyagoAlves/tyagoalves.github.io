@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BRSense — Tyago Alves</title>
-<meta name="description" content="Laboratório prático de segurança de redes e DevSecOps reunindo firewall FreeBSD PF, automação de regras no Windows Defender Firewall, exportação de logs para AWS S3 e dashboard web de telemetria.">
+<meta name="description" content="Laboratório prático para testar regras de firewall em rede (FreeBSD PF) e estações Windows, centralizando logs no Amazon S3 com painel web leve.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <script>
   (function () {
@@ -17,8 +17,8 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
@@ -28,75 +28,76 @@
 
   <div class="project-grid">
     <article class="article-body">
-      <span class="cat-chip" style="background:var(--cyan)">Infraestrutura &amp; Redes</span>
-      <h1>🛡️ BRSense — Firewall &amp; Network Security Lab</h1>
-      <p class="lead">Laboratório prático de segurança de redes e DevSecOps reunindo firewall FreeBSD PF, automação de regras no Windows Defender Firewall, exportação de logs para AWS S3 e dashboard web de telemetria.</p>
+      <span class="cat-chip" style="background:var(--cyan);color:#062126">Infraestrutura &amp; Redes</span>
+      <h1>BRSense: laboratório de firewall FreeBSD PF, Windows e logs na AWS</h1>
+      <p class="lead">Um laboratório prático para testar regras de firewall em rede (FreeBSD PF) e estações Windows, centralizando logs no Amazon S3 e acompanhando tudo em um painel web leve.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>19/06/2026</span><span class="sep">•</span>
-        <span>4 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        
         <a class="btn blue" href="https://github.com/TyagoAlves/brsense">Repositório no GitHub →</a>
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
-        <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
-        <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#recursos">Como funciona</a>
+        <a href="#detalhes">Arquivos do lab</a>
+        <a href="#como-usar">Como explorar</a>
+        <a href="#notas">Status e segurança</a>
       </div>
 
-      <div class="callout"><b>Status da infraestrutura:</b> a instância FreeBSD PF em nuvem permanece desativada para controle de custos, mas todo o bootstrap (<code>firewall-bootstrap.sh</code>), scripts de automação e procedimentos seguem documentados no repositório (<code>v1.0.0-stable</code>).</div>
+      <div class="callout"><b>O que você aprende aqui:</b> como combinar filtragem de pacotes no FreeBSD (PF), automação de firewall no Windows via PowerShell e coleta centralizada de logs na AWS sem precisar de equipamentos caros.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>Fluxo de ponta a ponta<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>Firewall FreeBSD 14 + PF</b><p>Bootstrap documentado para regras em <code>/etc/pf.conf</code>, NAT, filtragem de portas e registro de eventos.</p></div>
-        <div class="feature-card"><b>Automação Windows Firewall</b><p>Scripts PowerShell e instalador empacotado com Python/PyInstaller para padronizar regras no Windows Defender Firewall.</p></div>
-        <div class="feature-card"><b>Centralização de logs em AWS S3</b><p>Exportador em Bash + AWS CLI enviando logs do PF para armazenamento centralizado seguindo princípio de menor privilégio IAM.</p></div>
-        <div class="feature-card"><b>Dashboard web de telemetria</b><p>Painel leve em HTML5/CSS/JS atualizado por rotinas SRE para visualizar status das instâncias e eventos.</p></div>
+          <div class="feature-card"><b>1. Filtra o tráfego na rede</b><p>Regras de filtragem e NAT no FreeBSD 14 usando Packet Filter (<code>pf.conf</code>), com registro de eventos bloqueados.</p></div>
+          <div class="feature-card"><b>2. Padroniza estações Windows</b><p>Scripts PowerShell e GUI em Python para aplicar e revisar regras no Windows Defender Firewall.</p></div>
+          <div class="feature-card"><b>3. Salva logs na nuvem</b><p>Exportação periódica dos logs do PF para um bucket Amazon S3 via Bash e AWS CLI, mantendo histórico fora do firewall.</p></div>
+          <div class="feature-card"><b>4. Acompanha no painel</b><p>Painel estático em HTML, CSS e JavaScript alimentado por <code>status.json</code> para visualizar estado e tarefas do laboratório.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Componentes da arquitetura <span class="dot">.</span></h2>
+        <h2>Mapa de arquivos do repositório<span class="dot">.</span></h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Componente</th><th>Tecnologia</th><th>Responsabilidade</th></tr>
+              <tr><th>Caminho</th><th>Função no laboratório</th></tr>
             </thead>
             <tbody>
-            <tr><td>Firewall de rede</td><td>FreeBSD 14 / PF</td><td>Filtragem de pacotes, NAT e geração de logs de rede</td></tr>
-            <tr><td>Firewall Windows</td><td>Windows Defender / PowerShell</td><td>Aplicação automatizada de regras em endpoints Windows</td></tr>
-            <tr><td>Exportador de logs</td><td>Bash / AWS CLI</td><td>Envio de registros do PF para bucket AWS S3</td></tr>
-            <tr><td>Dashboard</td><td>HTML5 / CSS / JavaScript</td><td>Visualização de telemetria, status e eventos</td></tr>
-            <tr><td>Infraestrutura de lab</td><td>AWS EC2 + Alpine Linux</td><td>Ambiente demonstrativo com SSH/SCP e práticas DevSecOps</td></tr>
+              <tr><td><code>pf.conf</code> e <code>pf-*.txt</code></td><td>Regras de filtragem, NAT e registro de referência do Packet Filter.</td></tr>
+              <tr><td><code>firewall-bootstrap.sh</code></td><td>Script de preparação inicial do ambiente FreeBSD.</td></tr>
+              <tr><td><code>export-pf-logs.sh</code></td><td>Envia os logs gerados pelo PF para o bucket S3 via AWS CLI.</td></tr>
+              <tr><td><code>dist/windows/</code></td><td>Interface Python e módulos de controle para o firewall no Windows.</td></tr>
+              <tr><td><code>dashboard/index.html</code></td><td>Painel web leve de status e telemetria.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="como-usar">
-        <h2>Referência de bootstrap FreeBSD PF <span class="dot">.</span></h2>
-        <p>Os scripts de provisionamento e bootstrap ficam no repositório para revisão e adaptação à sua VPC/conta AWS:</p>
-        <pre><code># Clonar o repositório do laboratório
-git clone https://github.com/TyagoAlves/brsense.git
+        <h2>Como explorar o código<span class="dot">.</span></h2>
+        <pre><code>git clone https://github.com/TyagoAlves/brsense.git
 cd brsense
 
-# Exemplo de envio do bootstrap para uma instância FreeBSD via SSH
-ssh -i MinhaChaveFree.pem freebsd@IP_DA_INSTANCIA \
-  &#x27;su -c &quot;sh -s&quot;&#x27; &lt; firewall-bootstrap.sh</code></pre>
+# Inspecione as regras PF e os scripts de automação
+ls -la
+cat pf.conf
+
+# Visualize o dashboard estático localmente
+python3 -m http.server 8000 --directory dashboard</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Boas práticas adotadas</summary>
+          <summary>Status atual e cuidados com custos/AWS</summary>
           <div class="fold-body">
-            <p>O projeto documenta explicitamente o uso de identidades IAM restritas ao menor privilégio, ausência de credenciais fixas em scripts e revisão prévia das regras de <code>/etc/pf.conf</code> antes de qualquer uso fora de laboratório.</p>
+            <p>A instância de laboratório na AWS permanece <b>desativada</b> para evitar custos contínuos, mas os scripts e a documentação seguem disponíveis para estudo e reaproveitamento.</p>
+            <p>Se for subir em sua própria conta AWS, use permissões mínimas (sem gravar senhas ou chaves fixas no código) e confira preços antes de provisionar recursos.</p>
           </div>
         </details>
       </section>
@@ -107,24 +108,23 @@ ssh -i MinhaChaveFree.pem freebsd@IP_DA_INSTANCIA \
         <h3>Ficha técnica</h3>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Infraestrutura &amp; Redes</b></li>
-          <li><span>Linguagem</span><b>FreeBSD PF · Shell · PowerShell</b></li>
-          <li><span>Ambiente</span><b>FreeBSD 14 / Windows / AWS</b></li>
-          <li><span>Licença</span><b>Open Source</b></li>
+          <li><span>Firewall</span><b>FreeBSD 14 · PF · Windows</b></li>
+          <li><span>Automação</span><b>Bash · PowerShell · AWS CLI</b></li>
+          <li><span>Versão</span><b>v1.0.0-stable</b></li>
         </ul>
-        <div class="chips"><span class="chip">FreeBSD 14</span><span class="chip">Packet Filter (PF)</span><span class="chip">PowerShell</span><span class="chip">AWS EC2 / S3</span><span class="chip">Bash</span><span class="chip">Python</span></div>
+        <div class="chips"><span class="chip">FreeBSD</span><span class="chip">PF</span><span class="chip">AWS S3</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Python</span></div>
         <div class="side-links">
-          
           <a class="btn blue small" href="https://github.com/TyagoAlves/brsense">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../anonimizador-local-presidio-js/"><b>Anonimizador Local</b><span>Privacidade · 100% offline</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Xorg/Wayland</span></a>
         <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · C++20</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
       </div>
     </aside>
   </div>
@@ -132,7 +132,7 @@ ssh -i MinhaChaveFree.pem freebsd@IP_DA_INSTANCIA \
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>

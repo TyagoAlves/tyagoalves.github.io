@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>opencode-lite — Tyago Alves</title>
-<meta name="description" content="Assistente de programação no terminal com IA local opcional via Ollama e fluxo completo de agente com Tool Calling — capaz de ler, editar, buscar arquivos e rodar comandos no seu ambiente de desenvolvimento.">
+<title>OpenCode Lite — Tyago Alves</title>
+<meta name="description" content="Assistente de programação no terminal em Python que lê, edita e busca arquivos com IA local via Ollama ou APIs na nuvem.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <script>
   (function () {
@@ -17,87 +17,77 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=4">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
+<link rel="stylesheet" href="../../assets/theme.css?v=5">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=2">
 </head>
 <body>
 
 <div id="site-navbar"></div>
 <div class="wrap">
-  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>opencode-lite</span></div>
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../../#projetos">Projetos</a><span>/</span><span>OpenCode Lite</span></div>
 
   <div class="project-grid">
     <article class="article-body">
       <span class="cat-chip" style="background:var(--purple)">Inteligência Artificial</span>
-      <h1>🤖 OpenCode Lite — AI Coding Assistant</h1>
-      <p class="lead">Assistente de programação no terminal com IA local opcional via Ollama e fluxo completo de agente com Tool Calling — capaz de ler, editar, buscar arquivos e rodar comandos no seu ambiente de desenvolvimento.</p>
+      <h1>OpenCode Lite: assistente de código no terminal com IA local</h1>
+      <p class="lead">Um assistente de programação que roda direto no seu terminal — capaz de ler, editar e buscar arquivos ou executar comandos, usando modelos locais no Ollama ou APIs na nuvem.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>21/06/2026</span><span class="sep">•</span>
-        <span>3 min de leitura</span>
+        <span>20/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
       </div>
 
       <div class="hero-actions">
-        
         <a class="btn blue" href="https://github.com/TyagoAlves/opencode-lite">Repositório no GitHub →</a>
         <a class="btn ghost" href="../../#projetos">← Todos os projetos</a>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
         <a href="#recursos">Recursos</a>
-        <a href="#detalhes">Detalhes técnicos</a>
+        <a href="#detalhes">Exemplo no terminal</a>
         <a href="#como-usar">Como usar</a>
-        <a href="#notas">Notas</a>
+        <a href="#notas">Provedores e Ollama</a>
       </div>
 
-      <div class="callout"><b>Privacidade opcional:</b> rodando com <b>Ollama</b>, seus prompts e código permanecem 100% na sua máquina, sem envio para APIs em nuvem. Quando quiser, também conecta a OpenRouter, Groq, GitHub Models e Together AI.</div>
+      <div class="callout"><b>Privacidade em primeiro lugar:</b> com o <b>Ollama</b> rodando localmente, o código do seu projeto não precisa sair da sua máquina. Quando quiser mais capacidade, basta trocar para uma API compatível.</div>
 
       <section id="recursos">
-        <h2>Principais recursos <span class="dot">.</span></h2>
+        <h2>O que ele faz<span class="dot">.</span></h2>
         <div class="feature-grid">
-        <div class="feature-card"><b>8 ferramentas integradas</b><p>Executar comandos no terminal, ler/criar/editar arquivos, pesquisar por regex, localizar arquivos por padrão, listar diretórios e consultar URLs.</p></div>
-        <div class="feature-card"><b>Loop real de Tool Calling</b><p>O modelo decide quais ferramentas acionar, recebe o retorno real da execução local e continua o raciocínio até concluir a tarefa.</p></div>
-        <div class="feature-card"><b>Fallback parser</b><p>Interpreta chamadas de ferramenta mesmo em modelos que retornam tool calls em formato textual.</p></div>
-        <div class="feature-card"><b>CLI rica com histórico</b><p>Interface de terminal em Python com Markdown, cores e destaque de sintaxe via Rich, além de configuração persistente.</p></div>
+          <div class="feature-card"><b>Agente de verdade (Tool Calling)</b><p>Executa 8 ferramentas integradas: ler, criar, editar e buscar arquivos, listar diretórios e rodar comandos.</p></div>
+          <div class="feature-card"><b>Compatível até com modelos simples</b><p>Inclui um leitor alternativo que entende chamadas de ferramenta mesmo quando o modelo responde em texto comum.</p></div>
+          <div class="feature-card"><b>Leve e transparente</b><p>Escrito em Python com poucos arquivos fáceis de ler, modificar e auditar — sem abstrações escondidas.</p></div>
+          <div class="feature-card"><b>Troca rápida de provedor</b><p>Funciona com Ollama local ou com provedores na nuvem configurados via variáveis de ambiente.</p></div>
         </div>
       </section>
 
       <section id="detalhes">
-        <h2>Arquitetura modular <span class="dot">.</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Módulo</th><th>Responsabilidade</th></tr>
-            </thead>
-            <tbody>
-            <tr><td><code>main.py</code> / <code>__main__.py</code></td><td>Ponto de entrada e execução via <code>python -m</code></td></tr>
-            <tr><td><code>cli.py</code></td><td>Interface interativa com Rich, comandos da CLI e ciclo de tool calling</td></tr>
-            <tr><td><code>llm.py</code></td><td>Integração com Ollama local e APIs compatíveis com OpenAI (OpenRouter, Groq, etc.)</td></tr>
-            <tr><td><code>tools.py</code></td><td>Definição, validação e execução das 8 ferramentas locais</td></tr>
-            <tr><td><code>config.py</code></td><td>Persistência de provedores, modelos e preferências do usuário</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>Como é usar no terminal<span class="dot">.</span></h2>
+        <pre><code>$ python3 opencode_lite.py
+Você: Encontre onde o tema escuro é salvo e explique o fluxo.
+Agente → grep_search("data-theme")
+Agente → read_file("index.html", 1, 25)
+Assistente: O tema é lido do localStorage logo no &lt;head&gt; e aplicado
+em data-theme antes da primeira renderização da página.</code></pre>
       </section>
 
       <section id="como-usar">
-        <h2>Clonando e rodando localmente <span class="dot">.</span></h2>
-        <p>Requer Python 3.10+ (e Ollama instalado caso queira rodar modelos 100% locais):</p>
+        <h2>Instalação rápida<span class="dot">.</span></h2>
         <pre><code>git clone https://github.com/TyagoAlves/opencode-lite.git
 cd opencode-lite
 
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-
-python3 main.py</code></pre>
+python3 opencode_lite.py</code></pre>
       </section>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Provedores suportados</summary>
+          <summary>Provedores suportados e dica para Ollama</summary>
           <div class="fold-body">
-            <p>O <b>OpenCode Lite</b> permite alternar facilmente entre inferência local (<b>Ollama</b>) e provedores em nuvem como <b>OpenRouter</b>, <b>Groq</b>, <b>GitHub Models</b> e <b>Together AI</b>, mantendo o mesmo fluxo de agente e ferramentas.</p>
+            <ul>
+              <li><b>Local (offline):</b> Ollama — modelos voltados a código como <code>qwen2.5-coder</code> costumam ter bom equilíbrio entre velocidade e chamadas de ferramenta.</li>
+              <li><b>Nuvem (API):</b> OpenRouter, Groq, GitHub Models e Together AI.</li>
+            </ul>
           </div>
         </details>
       </section>
@@ -108,24 +98,23 @@ python3 main.py</code></pre>
         <h3>Ficha técnica</h3>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Inteligência Artificial</b></li>
-          <li><span>Linguagem</span><b>Python 3.10+</b></li>
-          <li><span>Ambiente</span><b>CLI multiplataforma</b></li>
-          <li><span>Licença</span><b>Open Source</b></li>
+          <li><span>Linguagem</span><b>Python 3</b></li>
+          <li><span>Modo offline</span><b>Ollama</b></li>
+          <li><span>Ferramentas</span><b>8 ações de agente</b></li>
         </ul>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Tool Calling</span><span class="chip">OpenRouter</span><span class="chip">Groq</span><span class="chip">Rich CLI</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Tool Calling</span><span class="chip">LLM</span><span class="chip">CLI</span></div>
         <div class="side-links">
-          
           <a class="btn blue small" href="https://github.com/TyagoAlves/opencode-lite">Ver código no GitHub</a>
         </div>
       </div>
 
       <div class="side-card">
         <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux (site oficial)</span></a>
+        <a class="related-link" href="../anonimizador-local-presidio-js/"><b>Anonimizador Local</b><span>Limpe dados sensíveis antes da IA</span></a>
         <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
-        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
-        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro-Tomato</b><span>Desktop · Produtividade</span></a>
-        <a class="related-link" href="../cinecpp-core/"><b>CineCPP-Core</b><span>Mídia · Engine Nativa</span></a>
+        <a class="related-link" href="../prontuario-para-psicologos/"><b>Prontuário Psicológico</b><span>Gestão clínica e LGPD</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../pomodoro-tomato/"><b>Pomodoro Tomato</b><span>Desktop · Rust &amp; Tauri</span></a>
       </div>
     </aside>
   </div>
@@ -133,7 +122,7 @@ python3 main.py</code></pre>
 
 <div id="site-footer"></div>
 
-<script src="../../assets/theme.js?v=4"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=2" data-active="projetos"></script>
 </body>
 </html>
