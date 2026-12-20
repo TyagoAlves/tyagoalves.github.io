@@ -159,8 +159,20 @@
   .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--line-strong);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
   .sec-head h2{margin:0;font-size:1.65rem;color:var(--ink);letter-spacing:-.01em}
   .sec-head .dot{color:var(--blue)}
-  .sec-head a{margin-left:auto;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap}
-  .sec-head a:hover{text-decoration:underline}
+  .sec-head a{
+    margin-left:auto;
+    text-decoration:none;
+    font-weight:700;
+    font-size:.86rem;
+    white-space:nowrap;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .sec-head a:hover{border-color:var(--blue);color:var(--blue)}
   .sec-sub{color:var(--sub);margin:-10px 0 22px}
 
   /* filtros de projetos */
@@ -386,7 +398,7 @@
   <section id="guias">
     <div class="sec-head">
       <h2>Blog &amp; Guias compartilhados<span class="dot">.</span></h2>
-      <a href="guias/">Ver página de guias →</a>
+      <a href="guias/">Ver todos os Blogs &amp; Guias →</a>
     </div>
     <p class="sec-sub">Guias práticos e ferramentas reais que fui construindo no dia a dia e decidi compartilhar abertamente com a comunidade.</p>
     <div class="cards">

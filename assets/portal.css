@@ -13,6 +13,9 @@
   --mut:#8b95a7;
   --line:rgba(255,255,255,.10);
   --line-strong:rgba(255,255,255,.20);
+  --header-bg:rgba(15,17,21,.72);
+  --header-bg-scrolled:rgba(15,17,21,.88);
+  --header-shadow:0 8px 30px rgba(0,0,0,.38);
   --card-shadow:0 12px 28px rgba(0,0,0,.42);
   --chip-bg:#1c2230;
   --ghost-bg:rgba(255,255,255,.04);
@@ -40,6 +43,9 @@
   --mut:#64748b;
   --line:#e3e5e8;
   --line-strong:#1f2937;
+  --header-bg:rgba(255,255,255,.78);
+  --header-bg-scrolled:rgba(255,255,255,.92);
+  --header-shadow:0 8px 24px rgba(18,18,18,.08);
   --card-shadow:0 8px 24px rgba(18,18,18,.10);
   --chip-bg:#eef1f6;
   --ghost-bg:#ffffff;
