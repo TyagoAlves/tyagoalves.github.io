@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiling Window Manager do Zorin OS — Tyago Alves</title>
+<meta name="description" content="Guia sobre o Advanced Window Tiling nativo do Zorin OS 18 e 18.1: ativação, layouts predefinidos, novidades e alternativas avançadas como Forge e Pop!_OS Shell.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+</head>
+<body>
+
+<div id="site-navbar"></div>
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>Tiling no Zorin OS</span></div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
+      <span class="cat-chip" style="background:var(--blue)">Linux · Zorin OS &amp; Tiling</span>
+      <h1>Tiling Window Manager do Zorin OS</h1>
+      <p class="lead">O Zorin OS inclui um gerenciador de janelas com <b>Advanced Window Tiling</b> nativo, especialmente aprimorado no Zorin OS 18.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>26/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
+      </div>
+
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#ativacao">Como ativar</a>
+        <a href="#novidades">Zorin OS 18.1</a>
+        <a href="#avancado">Tiling avançado</a>
+      </div>
+
+      <div class="callout"><b>Resumo rápido:</b> Sem precisar instalar extensões extras, você consegue organizar janelas lado a lado com pop-up de layouts no topo da tela e configurar espaçamento (<i>gaps</i>) e atalhos diretamente no sistema.</div>
+
+      <section id="como-funciona">
+        <h2>Como funciona<span class="dot">.</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card"><b>Pop-up de layouts</b><p>Arraste qualquer janela para o topo da tela e um pop-up exibe layouts predefinidos para você escolher onde encaixá-la.</p></div>
+          <div class="feature-card"><b>Personalização integrada</b><p>Ajuste comportamento, <i>gaps</i> (espaçamento entre janelas) e atalhos de teclado direto pelo botão de engrenagem.</p></div>
+        </div>
+      </section>
+
+      <section id="ativacao">
+        <h2>Como ativar<span class="dot">.</span></h2>
+        <p>O recurso vem integrado ao painel de aparência do sistema:</p>
+        <pre><code>Zorin Appearance → Windows → ative "Advanced Window Tiling"</code></pre>
+        <p>Depois de ativar, clique no ícone de <b>engrenagem</b> ao lado da opção para personalizar comportamento, <i>gaps</i> e atalhos.</p>
+      </section>
+
+      <section id="novidades">
+        <h2>Novidades no Zorin OS 18.1 (abril/2026)<span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Recurso</th><th>Descrição</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Encaixe nas bordas</b></td><td>Encaixe em layouts customizados diretamente nas bordas da tela.</td></tr>
+              <tr><td><b>Reordenação de layouts</b></td><td>Possibilidade de reordenar os layouts conforme seu fluxo de trabalho.</td></tr>
+              <tr><td><b>Agrupamento de janelas</b></td><td>Agrupamento de janelas ao alternar entre aplicativos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="avancado">
+        <h2>Para tiling mais avançado<span class="dot">.</span></h2>
+        <p>Se você precisa de tiling mais avançado (quatro ou mais janelas simultâneas com divisão automática), vale recorrer a extensões como <b>Forge</b> ou ao shell do <b>Pop!_OS</b>.</p>
+      </section>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Linux · Zorin OS</b></li>
+          <li><span>Recurso</span><b>Advanced Window Tiling</b></li>
+          <li><span>Versão</span><b>Zorin OS 18 / 18.1</b></li>
+          <li><span>Alternativas</span><b>Forge · Pop!_OS Shell</b></li>
+        </ul>
+        <div class="chips"><span class="chip">Linux</span><span class="chip">Zorin OS</span><span class="chip">Tiling</span><span class="chip">GNOME</span><span class="chip">Produtividade</span></div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="../i3wm-personalizado/"><b>i3wm Personalizado</b><span>Linux · Rice &amp; Dotfiles</span></a>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../monitores-no-linux/"><b>Monitores sem EDID</b><span>Guia Linux · Monitores</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../../assets/theme.js?v=5"></script>
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
+</body>
+</html>
