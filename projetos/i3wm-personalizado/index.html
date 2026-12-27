@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i3wm Personalizado (Estilo Zorin) — Tyago Alves</title>
+<meta name="description" content="Ambiente i3wm no X11 com barra Polybar estilo Zorin OS, menu Rofi, terminal Kitty e pré-visualização de janelas em miniatura via GTK3 com cache por workspace.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪟</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+</head>
+<body>
+
+<div id="site-navbar"></div>
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>i3wm Personalizado</span></div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
+      <span class="cat-chip" style="background:var(--blue)">Linux · Rice &amp; Dotfiles</span>
+      <h1>i3wm Personalizado (Estilo Zorin)</h1>
+      <p class="lead">Ambiente i3wm no X11 com barra inferior Polybar inspirada no Zorin OS, menu de aplicativos Rofi, terminal Kitty e sistema próprio de pré-visualização de janelas em miniatura.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>26/12/2026</span><span class="sep">•</span>
+        <span>2 min de leitura</span>
+      </div>
+
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#recursos">Recursos</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#como-restaurar">Como restaurar</a>
+        <a href="#repositorio">Repositório</a>
+      </div>
+
+      <div class="callout"><b>Por que esse setup?</b> O i3wm é leve e produtivo com atalhos de teclado, mas pode parecer seco no dia a dia. A barra Polybar estilo Zorin adiciona cliques rápidos para focar, fechar e espiar janelas em miniatura sem perder desempenho.</div>
+
+      <section id="recursos">
+        <h2>Principais recursos<span class="dot">.</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card"><b>Barra dinâmica (Polybar)</b><p>Lista todas as janelas abertas em tempo real via <code>open-windows.py</code>, com clique esquerdo para focar e botão <code>×</code> para fechar.</p></div>
+          <div class="feature-card"><b>Miniaturas em GTK3</b><p>Clique direito abre um popup flutuante (<code>window-preview.py</code>) com captura real da janela, botão Focar e atalho para fechar.</p></div>
+          <div class="feature-card"><b>Cache por workspace</b><p>Armazena a última captura em <code>/tmp/win_cache/</code> para exibir previews mesmo quando a janela está em outra área de trabalho.</p></div>
+          <div class="feature-card"><b>Fallback para Kitty</b><p>Usa <code>WM_CLASS</code> quando o título é curto (como <code>~</code>), exibindo <code>Kitty (~)</code> na barra para fácil identificação.</p></div>
+        </div>
+      </section>
+
+      <section id="arquitetura">
+        <h2>Componentes incluídos<span class="dot">.</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Componente</th><th>Arquivo / Script</th><th>Função</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>i3wm</b></td><td><code>.config/i3/config</code></td><td>Gerenciador de janelas, atalhos e regras de inicialização</td></tr>
+              <tr><td><b>Polybar</b></td><td><code>.config/polybar/zorin.ini</code></td><td>Barra inferior no estilo Zorin OS</td></tr>
+              <tr><td><b>Lista de janelas</b></td><td><code>scripts/open-windows.py</code></td><td>Renderiza janelas abertas com ações de clique e fallback <code>WM_CLASS</code></td></tr>
+              <tr><td><b>Preview GTK3</b></td><td><code>scripts/window-preview.py</code></td><td>Exibe miniatura da janela com cache em <code>/tmp/win_cache/</code></td></tr>
+              <tr><td><b>Rofi</b></td><td><code>.config/rofi/zorin.rasi</code></td><td>Menu de aplicativos estilizado via <code>menu-zorin</code></td></tr>
+              <tr><td><b>Kitty</b></td><td><code>.config/kitty/kitty.conf</code></td><td>Terminal leve e configurável</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="como-restaurar">
+        <h2>Como restaurar em uma instalação limpa<span class="dot">.</span></h2>
+        <p>O backup inclui a lista de pacotes instalados manualmente (<code>packages-apt.txt</code>) e um script <code>install.sh</code> pronto para aplicar tudo — servindo também de base para gerar uma ISO personalizada.</p>
+        <pre><code>git clone https://github.com/TyagoAlves/i3wm-personalizado.git
+cd i3wm-personalizado
+sudo apt update &amp;&amp; xargs -a packages-apt.txt sudo apt install -y
+chmod +x install.sh &amp;&amp; ./install.sh</code></pre>
+        <p>Depois, recarregue o ambiente com <code>Mod + Shift + R</code>.</p>
+      </section>
+
+      <section id="repositorio">
+        <h2>Status do repositório<span class="dot">.</span></h2>
+        <p>O repositório de dotfiles está salvo de forma <b>privada</b> no GitHub para backup pessoal e futura geração da ISO do sistema (auditado e livre de credenciais ou chaves).</p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="https://tyagoalves.github.io/style/script.js?v=3"></script>
+</body>
+</html>
