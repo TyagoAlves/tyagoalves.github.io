@@ -111,5 +111,17 @@
 
 <script src="../../assets/theme.js?v=5"></script>
 <script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
+
+<section id="barra-de-controles" class="card" style="margin-top: 24px;">
+  <h2>Barra de Controles Integrada (<code>window-controls.py</code>)</h2>
+  <p>Overlay leve em Python + GTK3 que acompanha a janela focada via eventos do <code>i3-msg -t subscribe</code> (sem polling) e traz os botões clássicos com menu de layouts integrado no hover:</p>
+  <ul>
+    <li><strong><code>—</code></strong> &rarr; Minimiza a janela para o <em>scratchpad</em> (para trazer de volta, use <code>Mod + Shift + minus</code>).</li>
+    <li><strong><code>□</code> (clique rápido)</strong> &rarr; Alterna tela cheia / maximização da janela (<code>fullscreen toggle</code> ou maximizado mantendo a Polybar visível).</li>
+    <li><strong><code>□</code> (passar o mouse e esperar 450 ms)</strong> &rarr; Abre o <code>tiling-menu.py</code> com os layouts <strong>50/50</strong>, <strong>70/30</strong>, <strong>3 colunas</strong>, <strong>2&times;2</strong> e <strong>cheia</strong>.</li>
+    <li><strong><code>×</code></strong> &rarr; Fecha a janela focada (<code>kill</code>).</li>
+  </ul>
+</section>
+
 </body>
 </html>
