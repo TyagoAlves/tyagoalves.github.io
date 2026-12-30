@@ -1,0 +1,8 @@
+.loja-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0}
+.loja-filtros{display:flex;flex-wrap:wrap;gap:8px}
+.loja-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.loja-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.loja-grid{grid-template-columns:1fr}}
+.loja-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surface,transparent)}
+.loja-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem;opacity:.85}
+.loja-aviso{font-size:.85rem;opacity:.8;border-left:3px solid var(--blue,#2568ef);padding-left:12px;margin:12px 0}

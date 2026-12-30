@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loja — Tyago Alves</title>
+  <meta name="description" content="Ferramentas, templates, curadoria de afiliados e recursos técnicos de Tyago Alves.">
+  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+  <div id="site-navbar"></div>
+  <main class="wrap">
+    <div class="crumbs"><a href="../">Início</a> / <span>Loja</span></div>
+    <h1>Loja &amp; Curadoria</h1>
+    <p class="loja-aviso">Itens de terceiros podem conter links de afiliado. Arquivos pagos e cobranças próprias não ficam expostos no repositório estático.</p>
+    <div class="loja-head">
+      <div class="loja-filtros" id="loja-filtros">
+        <button type="button" class="btn ghost" data-tipo="todos">Todos</button>
+        <button type="button" class="btn ghost" data-tipo="proprio">Projetos &amp; Templates</button>
+        <button type="button" class="btn ghost" data-tipo="afiliado">Afiliados</button>
+      </div>
+      <input id="loja-busca" type="search" placeholder="Buscar na loja..." aria-label="Buscar na loja" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);min-width:220px">
+    </div>
+    <div class="loja-grid" id="loja-grid"></div>
+  </main>
+  <script src="js/loja.js"></script>
+</body>
+</html>
