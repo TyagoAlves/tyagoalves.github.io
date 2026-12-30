@@ -10,3 +10,6 @@
 #ta-header-loja, #ta-header-loja a, #ta-header-loja span { color: #f4f6f8 !important; }
 #ta-header-loja { background: #111317 !important; }
 #ta-header-loja a[aria-current="page"] { color: #60a5fa !important; }
+
+#loja-footer { width: 100%; box-sizing: border-box; overflow-x: clip; }
+#loja-footer > .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
