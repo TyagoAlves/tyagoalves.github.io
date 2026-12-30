@@ -367,6 +367,7 @@ window.TA_CHROME = Object.freeze({
             </nav>
             <div class="ta-actions">
               <a class="ta-cta" href="${CFG.cta.href}">${CFG.cta.label}</a>
+              <button id="ta-lang-toggle" type="button" aria-label="Switch language (PT-BR / EN)" title="Mudar idioma: PT-BR / EN"><span aria-hidden="true">🌐</span><span>PT-BR</span></button>
               <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" aria-pressed="true">Claro</button>
               <button id="ta-menu-toggle" class="ta-menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ta-nav-main">
                 <span class="ta-burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -426,6 +427,36 @@ window.TA_CHROME = Object.freeze({
     if (btn && btn.dataset.bound !== "1") {
       btn.dataset.bound = "1";
       btn.addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
+    }
+
+    const langBtn = document.getElementById("ta-lang-toggle");
+    if (langBtn && langBtn.dataset.bound !== "1") {
+      langBtn.dataset.bound = "1";
+      const label = langBtn.querySelector("span:last-child");
+      let currentLang = "pt";
+      try {
+        currentLang = localStorage.getItem("ta-lang") === "en" ? "en" : "pt";
+      } catch (_) {}
+      if (label) label.textContent = currentLang === "en" ? "EN" : "PT-BR";
+      langBtn.addEventListener("click", () => {
+        const next = currentLang === "pt" ? "en" : "pt";
+        currentLang = next;
+        try {
+          localStorage.setItem("ta-lang", next);
+        } catch (_) {}
+        if (label) label.textContent = next === "en" ? "EN" : "PT-BR";
+        document.documentElement.lang = next === "en" ? "en" : "pt-BR";
+        if (next === "en") {
+          const url = location.href;
+          if (!/^https?:\/\/(?:127\.0\.0\.1|localhost)/i.test(url)) {
+            window.open(
+              "https://translate.google.com/translate?sl=pt&tl=en&u=" + encodeURIComponent(url),
+              "_blank",
+              "noopener"
+            );
+          }
+        }
+      });
     }
 
     bindMenuEvents();
