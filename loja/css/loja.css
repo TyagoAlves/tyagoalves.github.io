@@ -438,3 +438,15 @@ body.dark .loja-card .loja-body {
   position: relative !important;
   z-index: 50 !important;
 }
+
+
+/* nav-visibility-guard-v2 */
+#site-navbar,
+#ta-header-loja,
+.ta-shared-header {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
