@@ -499,6 +499,82 @@
     transition: opacity 0.9s ease, transform 1.2s ease-in-out !important;
   }
 </style>
+<style id="hero-carousel-unified">
+  #hero-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-carousel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-carousel-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .hero-carousel-counter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--mut, #9faac0);
+    padding: 4px 10px;
+    border: 1px solid var(--line, rgba(255,255,255,.14));
+    border-radius: 999px;
+  }
+  .hero-stage {
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 440px;
+    background: var(--surface-2, #0f1623);
+    border: 1px solid var(--line, rgba(255,255,255,.14));
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transition: opacity 0.25s ease;
+  }
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--mut, #9faac0);
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  @media (max-width: 640px) {
+    .hero-stage {
+      min-height: 460px;
+    }
+    .hero-frame {
+      max-height: 260px;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -507,68 +583,28 @@
   <div class="crumbs"><span>Início</span></div>
 
   <div class="hero-grid">
-    <article id="hero-carousel">
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <button type="button" class="btn ghost" id="hero-prev">← Anterior</button>
-        <button type="button" class="btn ghost" id="hero-next">Próximo →</button>
+    <article id="hero-carousel" aria-roledescription="carousel" aria-label="Projetos em destaque">
+      <div class="hero-carousel-bar">
+        <div class="hero-carousel-controls">
+          <button type="button" class="btn ghost" id="hero-prev" aria-label="Projeto anterior">← Anterior</button>
+          <button type="button" class="btn ghost" id="hero-next" aria-label="Próximo projeto">Próximo →</button>
+        </div>
+        <span class="hero-carousel-counter" id="hero-counter" aria-live="polite">01 / 05</span>
       </div>
-      <div class="hero-slide" style='display:block'>
-        <a class="cat-chip" href="projetos/dashboard-financeiro/">Projeto em destaque</a>
-        <h1>Dashboard Financeiro</h1>
-        <p class="lead">Saldo, contas do mês, cartões e margem para gastar direto no navegador.</p>
-        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Web · localStorage</span></div>
-        <figure id="hero-cover-figure" class="cover" style="margin:14px 0 18px;">
-  <picture id="hero-cover-picture">
-    <source id="hero-cover-source" media="(max-width: 640px)" srcset="assets/dashboard-financeiro-print-mobile.png">
-    <img id="hero-cover-img" src="assets/dashboard-financeiro-print.png" alt="Pré-visualização do projeto em destaque" width="1280" height="800" loading="eager" style="width:100%;max-height:440px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;">
-  </picture>
-  <figcaption id="hero-cover-caption" style="font-size:.84rem;color:var(--mut);padding-top:8px;">Captura de exemplo — Dashboard Financeiro.</figcaption>
-</figure>
-      <div class="hero-actions">
-          <a class="btn blue" href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">📊 Abrir app ao vivo</a>
-          <a class="btn ghost" href="projetos/dashboard-financeiro/">Ficha técnica</a>
-          <a class="btn ghost" href="https://github.com/TyagoAlves/dashboard-financeiro" target="_blank" rel="noopener">GitHub</a>
+
+      <div class="hero-stage" id="hero-stage">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a class="cat-chip" id="hero-chip" href="projetos/dashboard-financeiro/">Projeto em destaque</a>
+          <span class="badge" id="hero-version">v1.0.0</span>
         </div>
-      </div>      <div class="hero-slide" style='display:none'><img src="assets/planos-para-2027-print-dark.png" alt="Captura de tela de planos-para-2027" loading="lazy">
-        <a class="cat-chip" href="projetos/planos-para-2027/">Projeto em destaque</a>
-        <h1>Planos para 2027</h1>
-        <p class="lead">Checklist trimestral, guia de concursos, isenção e treino de questões.</p>
-        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Planejamento · Web</span></div>
-        <div class="hero-actions">
-          <a class="btn blue" href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">🎯 Abrir app ao vivo</a>
-          <a class="btn ghost" href="projetos/planos-para-2027/">Ficha técnica</a>
-          <a class="btn ghost" href="https://github.com/TyagoAlves/planos-para-2027" target="_blank" rel="noopener">GitHub</a>
+        <h2 id="hero-title" style="margin:0;">Dashboard Financeiro</h2>
+        <div class="hero-frame">
+          <img id="hero-cover-img" src="assets/dashboard-financeiro-print.png" alt="Pré-visualização do projeto em destaque" width="1280" height="720" loading="eager">
         </div>
-      </div>      <div class="hero-slide" style='display:none'><img src="assets/quadro-kanban-de-atividades-print-dark.png" alt="Captura de tela de quadro-kanban" loading="lazy">
-        <a class="cat-chip" href="projetos/quadro-kanban-de-atividades/">Projeto em destaque</a>
-        <h1>Quadro Kanban de Atividades</h1>
-        <p class="lead">Organize tarefas em A fazer, Fazendo e Feito com cartões movíveis.</p>
-        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Produtividade · Web</span></div>
-        <div class="hero-actions">
-          <a class="btn blue" href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">🗂️ Abrir app ao vivo</a>
-          <a class="btn ghost" href="projetos/quadro-kanban-de-atividades/">Ficha técnica</a>
-          <a class="btn ghost" href="https://github.com/TyagoAlves/quadro-kanban-de-atividades" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>      <div class="hero-slide" style='display:none'><img src="assets/aplicativo-do-pet-print-dark.png" alt="Captura de tela de aplicativo-do-pet" loading="lazy">
-        <a class="cat-chip" href="projetos/aplicativo-do-pet/">Projeto em destaque</a>
-        <h1>Aplicativo do Pet</h1>
-        <p class="lead">Perfil, remédios e doses, gastos, exames e linha do tempo no navegador.</p>
-        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Utilidades · Web</span></div>
-        <div class="hero-actions">
-          <a class="btn blue" href="https://tyagoalves.github.io/aplicativo-do-pet/" target="_blank" rel="noopener">🐾 Abrir app ao vivo</a>
-          <a class="btn ghost" href="projetos/aplicativo-do-pet/">Ficha técnica</a>
-          <a class="btn ghost" href="https://github.com/TyagoAlves/aplicativo-do-pet" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>      <div class="hero-slide" style='display:none'><img src="assets/wintools-painel.png" alt="Captura de tela de wintools" loading="lazy">
-        <a class="cat-chip" href="https://tyagoalves.github.io/wintools/">Projeto em destaque</a>
-        <h1>WinTools v2.0.0</h1>
-        <p class="lead">Win+H, Win+Shift+S, Win+Shift+T e Win+V nativos no Linux com GTK3 + Cairo.</p>
-        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>22/12/2026 · v2.0.0 · Linux · Python</span></div>
-        <div class="hero-actions">
-          <a class="btn blue" href="https://tyagoalves.github.io/wintools/" target="_blank" rel="noopener">🪟 Abrir app ao vivo</a>
-          <a class="btn ghost" href="https://tyagoalves.github.io/wintools/">Ficha técnica</a>
-          <a class="btn ghost" href="https://github.com/TyagoAlves/wintools" target="_blank" rel="noopener">GitHub</a>
-        </div>
+        <p id="hero-desc" style="margin:0;">Painel financeiro pessoal no navegador para acompanhar saldo, contas do mês e cartões sem depender de servidor.</p>
+        <div class="hero-meta-row" id="hero-meta">Por Tyago Alves · 30/12/2026</div>
+        <div class="hero-tags" id="hero-tags"></div>
+        <div class="hero-actions" id="hero-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
       </div>
     </article>
 
@@ -621,19 +657,154 @@
   </div>
   <script>
     (function(){
-      const slides = Array.from(document.querySelectorAll('#hero-carousel .hero-slide'));
-      if (!slides.length) return;
-      let i = 0;
-      const show = (idx) => {
-        i = (idx + slides.length) % slides.length;
-        slides.forEach((el, k) => el.style.display = k === i ? 'block' : 'none');
+      const HERO_PROJECTS = [
+        {
+          titulo: "Dashboard Financeiro",
+          descricao: "Painel financeiro pessoal no navegador para acompanhar saldo, contas do mês e cartões sem depender de servidor.",
+          imagem: "assets/dashboard-financeiro-print.png",
+          data: "30/12/2026",
+          versao: "v1.0.0",
+          tecnologias: ["HTML", "CSS", "JavaScript", "localStorage"],
+          destaque: true,
+          links: {
+            demo: "https://tyagoalves.github.io/dashboard-financeiro/",
+            fichaTecnica: "projetos/dashboard-financeiro/",
+            github: "https://github.com/TyagoAlves/dashboard-financeiro"
+          }
+        },
+        {
+          titulo: "Planos para 2027",
+          descricao: "Planejador anual com metas trimestrais, guia de concursos, controle de isenção e treino de questões.",
+          imagem: "assets/planos-para-2027-print-dark.png",
+          data: "30/12/2026",
+          versao: "v1.0.0",
+          tecnologias: ["HTML", "JS", "localStorage"],
+          destaque: true,
+          links: {
+            demo: "https://tyagoalves.github.io/planos-para-2027/",
+            fichaTecnica: "projetos/planos-para-2027/",
+            github: "https://github.com/TyagoAlves/planos-para-2027"
+          }
+        },
+        {
+          titulo: "Quadro Kanban de Atividades",
+          descricao: "Organização visual de tarefas, prioridades e fluxo diário direto no navegador.",
+          imagem: "assets/quadro-kanban-de-atividades-print-dark.png",
+          data: "30/12/2026",
+          versao: "v1.0.0",
+          tecnologias: ["HTML", "CSS", "JS"],
+          destaque: true,
+          links: {
+            demo: "https://tyagoalves.github.io/quadro-kanban-de-atividades/",
+            fichaTecnica: "projetos/quadro-kanban-de-atividades/",
+            github: "https://github.com/TyagoAlves/quadro-kanban-de-atividades"
+          }
+        },
+        {
+          titulo: "Aplicativo do Pet",
+          descricao: "Controle prático de cuidados, rotina e registros do pet sem depender de backend.",
+          imagem: "assets/aplicativo-do-pet-print-dark.png",
+          data: "30/12/2026",
+          versao: "v1.0.0",
+          tecnologias: ["Web", "HTML", "JS"],
+          destaque: true,
+          links: {
+            demo: "https://tyagoalves.github.io/aplicativo-do-pet/",
+            fichaTecnica: "projetos/aplicativo-do-pet/",
+            github: "https://github.com/TyagoAlves/aplicativo-do-pet"
+          }
+        },
+        {
+          titulo: "WinTools v2.0.0",
+          descricao: "Atalhos e painéis nativos no Linux inspirados no Windows 11 (ditado, captura, OCR e histórico).",
+          imagem: "assets/wintools-painel.png",
+          data: "22/12/2026",
+          versao: "v2.0.0",
+          tecnologias: ["Linux", "Python", "GTK3"],
+          destaque: true,
+          links: {
+            demo: "https://tyagoalves.github.io/wintools/",
+            fichaTecnica: "https://tyagoalves.github.io/wintools/",
+            github: "https://github.com/TyagoAlves/wintools"
+          }
+        }
+      ];
+
+      const box = document.getElementById("hero-carousel");
+      const img = document.getElementById("hero-cover-img");
+      const titleEl = document.getElementById("hero-title");
+      const descEl = document.getElementById("hero-desc");
+      const metaEl = document.getElementById("hero-meta");
+      const verEl = document.getElementById("hero-version");
+      const chipEl = document.getElementById("hero-chip");
+      const tagsEl = document.getElementById("hero-tags");
+      const actionsEl = document.getElementById("hero-actions");
+      const counterEl = document.getElementById("hero-counter");
+      if (!box || !img || !HERO_PROJECTS.length) return;
+
+      let idx = 0;
+      const fmt = (n) => String(n + 1).padStart(2, "0") + " / " + String(HERO_PROJECTS.length).padStart(2, "0");
+
+      const render = (nextIdx) => {
+        idx = (nextIdx + HERO_PROJECTS.length) % HERO_PROJECTS.length;
+        const item = HERO_PROJECTS[idx];
+        img.style.opacity = "0.35";
+        const pre = new Image();
+        pre.onload = () => {
+          img.src = item.imagem;
+          img.alt = "Pré-visualização de " + item.titulo;
+          img.style.opacity = "1";
+        };
+        pre.onerror = () => {
+          img.src = item.imagem;
+          img.style.opacity = "1";
+        };
+        pre.src = item.imagem;
+
+        if (titleEl) titleEl.textContent = item.titulo;
+        if (descEl) descEl.textContent = item.descricao;
+        if (verEl) verEl.textContent = item.versao;
+        if (chipEl) {
+          chipEl.textContent = item.destaque ? "Projeto em destaque" : "Projeto";
+          chipEl.href = item.links.fichaTecnica;
+        }
+        if (metaEl) metaEl.textContent = "Por Tyago Alves · " + item.data + " · " + item.tecnologias.join(" · ");
+        if (counterEl) counterEl.textContent = fmt(idx);
+        if (tagsEl) {
+          tagsEl.innerHTML = item.tecnologias.map((t) => '<span class="badge">' + t + '</span>').join("");
+        }
+        if (actionsEl) {
+          actionsEl.innerHTML =
+            '<a class="btn blue" href="' + item.links.demo + '" target="_blank" rel="noopener">Abrir aplicação</a>' +
+            '<a class="btn ghost" href="' + item.links.fichaTecnica + '">Ficha técnica</a>' +
+            '<a class="btn ghost" href="' + item.links.github + '" target="_blank" rel="noopener">GitHub</a>';
+        }
       };
-      document.getElementById('hero-prev')?.addEventListener('click', () => show(i - 1));
-      document.getElementById('hero-next')?.addEventListener('click', () => show(i + 1));
-      let timer = setInterval(() => show(i + 1), 7000);
-      const box = document.getElementById('hero-carousel');
-      box?.addEventListener('mouseenter', () => clearInterval(timer));
-      box?.addEventListener('mouseleave', () => timer = setInterval(() => show(i + 1), 7000));
+
+      render(0);
+
+      document.getElementById("hero-prev")?.addEventListener("click", () => render(idx - 1));
+      document.getElementById("hero-next")?.addEventListener("click", () => render(idx + 1));
+
+      box.tabIndex = 0;
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); render(idx - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); render(idx + 1); }
+      });
+
+      let touchStartX = 0;
+      box.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      box.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) render(dx < 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
+
+      setInterval(() => {
+        if (box.dataset.paused === "1" || document.hidden) return;
+        render(idx + 1);
+      }, 7000);
     })();
   </script>
 
