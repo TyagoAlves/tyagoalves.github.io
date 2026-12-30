@@ -729,3 +729,95 @@ body.dark #loja-categorias-chips .loja-chip span {
   border-radius: 10px !important;
   min-height: 40px !important;
 }
+
+
+/* loja-chips-unified: categorias e filtros no mesmo padrao */
+#loja-categorias-chips.loja-chips,
+#loja-filtros.loja-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#loja-categorias-chips .loja-chip,
+#loja-filtros .btn,
+#loja-filtros button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#loja-categorias-chips .loja-chip span {
+  opacity: 1 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+#loja-categorias-chips .loja-chip:hover,
+#loja-categorias-chips .loja-chip[aria-current="page"],
+#loja-categorias-chips .loja-chip.is-active,
+#loja-filtros .btn:hover,
+#loja-filtros .btn.active,
+#loja-filtros .btn[aria-pressed="true"],
+#loja-filtros button:hover,
+#loja-filtros button.active,
+#loja-filtros button[aria-pressed="true"] {
+  background: #2568ef;
+  border-color: #2568ef;
+  color: #ffffff;
+}
+
+#loja-categorias-chips .loja-chip:hover span,
+#loja-categorias-chips .loja-chip[aria-current="page"] span,
+#loja-categorias-chips .loja-chip.is-active span {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] #loja-categorias-chips .loja-chip,
+body.dark #loja-categorias-chips .loja-chip,
+html[data-theme="dark"] #loja-filtros .btn,
+body.dark #loja-filtros .btn,
+html[data-theme="dark"] #loja-filtros button,
+body.dark #loja-filtros button {
+  background: #141a26;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] #loja-categorias-chips .loja-chip span,
+body.dark #loja-categorias-chips .loja-chip span {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] #loja-categorias-chips .loja-chip:hover,
+body.dark #loja-categorias-chips .loja-chip:hover,
+html[data-theme="dark"] #loja-filtros .btn.active,
+body.dark #loja-filtros .btn.active,
+html[data-theme="dark"] #loja-filtros button.active,
+body.dark #loja-filtros button.active {
+  background: #2568ef;
+  border-color: #2568ef;
+  color: #ffffff;
+}
