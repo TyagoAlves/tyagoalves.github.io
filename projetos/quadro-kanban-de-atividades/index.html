@@ -96,6 +96,31 @@
     border-color: var(--line, rgba(255,255,255,.20)) !important;
   }
 </style>
+<style id="proj-btn-palette-fix">
+  .sidebar .side-links a[href*="github.com"],
+  .project-grid a.btn[href*="github.com"]:not(.primary) {
+    background: var(--surface, #ffffff) !important;
+    color: var(--ink, #121212) !important;
+    border: 1px solid var(--line, #cbd5e1) !important;
+  }
+  .sidebar .side-links a[href*="github.com"]:hover,
+  .project-grid a.btn[href*="github.com"]:hover {
+    border-color: var(--blue, #2568ef) !important;
+    color: var(--blue, #2568ef) !important;
+  }
+  html[data-theme="dark"] .sidebar .side-links a[href*="github.com"],
+  html[data-theme="dark"] .project-grid a.btn[href*="github.com"]:not(.primary) {
+    background: rgba(255,255,255,.04) !important;
+    color: #f2f5fa !important;
+    border-color: rgba(255,255,255,.18) !important;
+  }
+  .project-grid a.btn.blue,
+  .sidebar .side-links a.btn.blue {
+    background: var(--blue, #2568ef) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+</style>
 </head>
 <body>
 <div id="site-navbar"></div>
