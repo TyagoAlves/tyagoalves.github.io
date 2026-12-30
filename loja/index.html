@@ -147,67 +147,8 @@
 </footer>
   <script src="js/loja.js"></script>
   <script src="../assets/theme.js"></script>
-<script id="loja-theme-sync">
-(() => {
-  const btn = document.getElementById("loja-theme-toggle");
-  const icon = document.getElementById("loja-theme-icon");
-  const label = document.getElementById("loja-theme-label");
-  if (!btn) return;
 
-  const isDark = () => {
-    const attr = document.documentElement.getAttribute("data-theme") || document.body.getAttribute("data-theme") || "";
-    return attr === "dark" || document.documentElement.classList.contains("dark") || document.body.classList.contains("dark");
-  };
 
-  const syncLabel = () => {
-    const dark = isDark();
-    btn.setAttribute("aria-pressed", String(dark));
-    if (icon) icon.textContent = dark ? "☀️" : "🌙";
-    if (label) label.textContent = dark ? "Claro" : "Escuro";
-  };
-
-  const setTheme = (dark) => {
-    const mode = dark ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", mode);
-    document.body.setAttribute("data-theme", mode);
-    document.documentElement.classList.toggle("dark", dark);
-    document.body.classList.toggle("dark", dark);
-    try { localStorage.setItem("theme", mode); } catch (_) {}
-    syncLabel();
-  };
-
-  btn.addEventListener("click", () => {
-    const existing = document.querySelector('[data-theme-toggle], #theme-toggle, .theme-toggle');
-    if (existing && existing !== btn) {
-      existing.click();
-      setTimeout(syncLabel, 0);
-      return;
-    }
-    setTheme(!isDark());
-  });
-
-  new MutationObserver(syncLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
-  syncLabel();
-})();
-</script>
-<script id="loja-nav-sync">
-(() => {
-  const sync = () => {
-    const host = document.getElementById("site-navbar");
-    const fallbackHeader = document.getElementById("ta-header-loja");
-    if (host) {
-      const hasRealNav = Boolean(host.querySelector("nav a, header a"));
-      host.style.display = "";
-    }
-    if (fallbackHeader && host && host.querySelector("nav a, header a")) {
-      fallbackHeader.style.display = "none";
-    }
-  };
-  new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
-  for (const d of [0, 200, 800]) setTimeout(sync, d);
-  window.addEventListener("load", sync);
-})();
-</script>
 <script>
   (() => {
     const syncHdr = () => {
