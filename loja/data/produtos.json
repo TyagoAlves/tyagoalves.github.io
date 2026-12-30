@@ -5,7 +5,12 @@
     "categoria": "Curadoria",
     "imagem": "assets/produtos-fisicos.svg",
     "url": "produtos-fisicos/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Seleção de periféricos, setups e acessórios testados na prática.",
+    "marketplace": "Curadoria / Externo",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "setups-e-automacao-linux",
@@ -14,7 +19,12 @@
     "imagem": "../assets/prints/i3wm-personalizado.webp",
     "fallback": "../assets/prints/i3wm-personalizado.png",
     "url": "setups-e-automacao-linux/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Dotfiles, ajustes de tiling/Xorg/Wayland e hardening base para estações Linux.",
+    "marketplace": "Tyago Store",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "ferramentas-e-templates-web",
@@ -23,7 +33,12 @@
     "imagem": "../assets/prints/anonimizador-local.webp",
     "fallback": "../assets/prints/anonimizador-local.png",
     "url": "ferramentas-e-templates-web/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Bases estáticas, painéis leves e utilitários web prontos para publicar.",
+    "marketplace": "Tyago Store",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "softwares",
@@ -31,7 +46,12 @@
     "categoria": "Aplicações",
     "imagem": "assets/softwares.svg",
     "url": "softwares/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Utilitários e aplicações locais focadas em produtividade e privacidade.",
+    "marketplace": "Tyago Store",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "cursos",
@@ -39,7 +59,12 @@
     "categoria": "Formação",
     "imagem": "assets/cursos.svg",
     "url": "cursos/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "afiliado",
+    "preco": "Afiliado",
+    "descricao": "Trilhas práticas e guias estruturados de Linux, redes e automação.",
+    "marketplace": "Parceiros",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "e-books",
@@ -47,7 +72,12 @@
     "categoria": "Leitura técnica",
     "imagem": "assets/e-books.svg",
     "url": "e-books/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Playbooks técnicos diretos ao ponto para consulta no dia a dia.",
+    "marketplace": "Tyago Store",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "scripts",
@@ -55,7 +85,12 @@
     "categoria": "Automação",
     "imagem": "assets/scripts.svg",
     "url": "scripts/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "proprio",
+    "preco": "Sob consulta",
+    "descricao": "Rotinas em Shell, PowerShell e Python para provisionamento e suporte.",
+    "marketplace": "Tyago Store",
+    "cta_label": "Solicitar / Ver detalhes"
   },
   {
     "slug": "outros",
@@ -63,6 +98,11 @@
     "categoria": "Extras",
     "imagem": "assets/outros.svg",
     "url": "outros/",
-    "cta": "../../#contato"
+    "cta": "../../#contato",
+    "tipo": "afiliado",
+    "preco": "Curadoria",
+    "descricao": "Pacotes complementares, templates e recomendações externas.",
+    "marketplace": "Externo",
+    "cta_label": "Solicitar / Ver detalhes"
   }
 ]
