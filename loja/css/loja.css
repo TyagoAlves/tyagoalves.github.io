@@ -255,3 +255,12 @@ footer#loja-footer .loja-footer-copy {
   .loja-filtros button { flex: 1 1 calc(50% - 8px); }
   .loja-grid { grid-template-columns: 1fr !important; }
 }
+
+
+/* loja-header-spacing-v4 */
+#ta-header-loja .ta-nav { gap: 10px !important; }
+#ta-header-loja .ta-nav a,
+#loja-theme-toggle { white-space: nowrap; }
+@media (max-width: 900px) {
+  #ta-header-loja .ta-wrap > div:last-child { width: 100%; justify-content: space-between; margin-left: 0 !important; }
+}
