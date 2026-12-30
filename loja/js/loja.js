@@ -48,7 +48,15 @@
     const tipo = String(item.tipo || "").toLowerCase();
     const badge = badgeModelo(item).toLowerCase();
     if (state.tipo !== "todos" && tipo !== state.tipo) return false;
-    if (state.modelo && badge !== state.modelo) return false;
+    if (state.modelo) {
+      const rawModelo = String(item.modelo || item.preco || item.status || "").toLowerCase();
+      if (state.modelo === "pago") {
+        const isPaid = badge === "pago" || rawModelo.includes("pago") || rawModelo.includes("consulta");
+        if (!isPaid) return false;
+      } else if (badge !== state.modelo) {
+        return false;
+      }
+    }
     if (state.busca) {
       const hay = `${item.nome || ""} ${item.titulo || ""} ${item.categoria || ""} ${item.resumo || ""} ${item.descricao || ""}`.toLowerCase();
       if (!hay.includes(state.busca)) return false;
