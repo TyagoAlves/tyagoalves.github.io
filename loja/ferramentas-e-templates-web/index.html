@@ -19,11 +19,27 @@
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../../">Início</a> / <a href="../">Loja</a> / <span>Ferramentas & Templates Web</span>
     </nav>
-    <header style="margin:16px 0 20px;">
-      <span class="badge">Licença / Código</span>
-      <h1 style="margin:8px 0;">Ferramentas & Templates Web</h1>
-      <p>Bases estáticas e utilitários web leves (anonimização local, painéis e portfólios).</p>
-    </header>
+    <header class="ta-site" id="ta-header-loja" style="background:#111317;color:#f4f6f8;border-bottom:1px solid rgba(255,255,255,.12);">
+  <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 16px;">
+    <a class="ta-logo" href="../../" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#f4f6f8;">
+      <img class="ta-avatar" width="36" height="36" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves" style="width:36px;height:36px;border-radius:999px;object-fit:cover;flex:0 0 auto;">
+      <span>Tyago<strong>Alves</strong></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto;">
+      <nav class="ta-nav" aria-label="Navegação da Loja" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <a href="../" aria-current="page" style="color:#60a5fa;text-decoration:none;font-weight:600;">Loja</a>
+        <a href="../../projetos/" style="color:inherit;text-decoration:none;">Projetos</a>
+        <a href="../#loja-catalogo" style="color:inherit;text-decoration:none;">Downloads</a>
+        <a href="../../sobre/" style="color:inherit;text-decoration:none;">Sobre</a>
+        <a href="../#loja-grid" class="btn blue" style="padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.875rem;">Explorar produtos</a>
+      </nav>
+      <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">
+        <span id="loja-theme-icon" aria-hidden="true">🌙</span>
+        <span id="loja-theme-label">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
     <section style="display:grid;gap:20px;">
       <picture><source srcset="../../assets/prints/anonimizador-local.webp" type="image/webp"><img src="../../assets/prints/anonimizador-local.png" alt="Ferramentas & Templates Web" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;"></picture>
       <div class="loja-card" style="padding:18px;border-radius:10px;">
@@ -41,5 +57,68 @@
     </section>
   </main>
   <script src="../../assets/theme.js"></script>
+
+  <script src="../../assets/theme.js"></script>
+<script id="loja-theme-sync">
+(() => {
+  const btn = document.getElementById("loja-theme-toggle");
+  const icon = document.getElementById("loja-theme-icon");
+  const label = document.getElementById("loja-theme-label");
+  if (!btn) return;
+
+  const isDark = () => {
+    const attr = document.documentElement.getAttribute("data-theme") || document.body.getAttribute("data-theme") || "";
+    return attr === "dark" || document.documentElement.classList.contains("dark") || document.body.classList.contains("dark");
+  };
+
+  const syncLabel = () => {
+    const dark = isDark();
+    btn.setAttribute("aria-pressed", String(dark));
+    if (icon) icon.textContent = dark ? "☀️" : "🌙";
+    if (label) label.textContent = dark ? "Claro" : "Escuro";
+  };
+
+  const setTheme = (dark) => {
+    const mode = dark ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", mode);
+    document.body.setAttribute("data-theme", mode);
+    document.documentElement.classList.toggle("dark", dark);
+    document.body.classList.toggle("dark", dark);
+    try { localStorage.setItem("theme", mode); } catch (_) {}
+    syncLabel();
+  };
+
+  btn.addEventListener("click", () => {
+    const existing = document.querySelector('[data-theme-toggle], #theme-toggle, .theme-toggle');
+    if (existing && existing !== btn) {
+      existing.click();
+      setTimeout(syncLabel, 0);
+      return;
+    }
+    setTheme(!isDark());
+  });
+
+  new MutationObserver(syncLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  syncLabel();
+})();
+</script>
+<script id="loja-nav-sync">
+(() => {
+  const sync = () => {
+    const host = document.getElementById("site-navbar");
+    const fallbackHeader = document.getElementById("ta-header-loja");
+    if (host) {
+      const hasRealNav = Boolean(host.querySelector("nav a, header a"));
+      host.style.display = hasRealNav ? "" : "none";
+    }
+    if (fallbackHeader && host && host.querySelector("nav a, header a")) {
+      fallbackHeader.style.display = "none";
+    }
+  };
+  new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
+  for (const d of [0, 200, 800]) setTimeout(sync, d);
+  window.addEventListener("load", sync);
+})();
+</script>
 </body>
 </html>
