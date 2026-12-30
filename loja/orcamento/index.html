@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicite seu orçamento — Loja Tyago Alves</title>
+  <meta name="description" content="Monte seu pedido de orçamento em segundos: Setup Linux, Sites Estáticos, Câmeras Wi-Fi/CFTV, Limpeza de PC e Elétrica Básica em Brasília-DF ou remoto.">
+  <link rel="canonical" href="https://tyagoalves.github.io/loja/orcamento/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solicite seu orçamento — Loja Tyago Alves">
+  <meta property="og:description" content="Escolha o serviço, modalidade, prazo e envie seu resumo preenchido por e-mail ou copie em 1 clique. Resposta em até 1 dia útil.">
+  <meta property="og:url" content="https://tyagoalves.github.io/loja/orcamento/">
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/servico-setup-linux.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../css/loja.css">
+  <link rel="stylesheet" href="../../assets/css/chrome.css" data-ta-chrome="1">
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Início</a><span>/</span><a href="../">Loja</a><span>/</span><span>Solicite seu orçamento</span>
+    </nav>
+
+    <div class="project-grid">
+      <article class="article-body">
+        <div class="back-row"><a class="back-link" href="../">← Voltar para a Loja</a></div>
+        <span class="cat-chip">Orçamento Transparente · Até 1 dia útil</span>
+        <h1>Solicite seu orçamento</h1>
+        <p class="lead">Escolha o tipo de serviço, informe a modalidade e descreva brevemente o que precisa. O resumo com estimativa inicial é montado automaticamente para você enviar por e-mail ou copiar em 1 clique.</p>
+
+        <section id="passo-1" aria-labelledby="orc-step1-title">
+          <h2 id="orc-step1-title">1. Escolha o tipo de serviço<span class="dot">.</span></h2>
+          <div class="orc-grid" id="orc-service-grid" role="radiogroup" aria-label="Tipo de serviço">
+            <button type="button" class="orc-card is-selected" role="radio" aria-checked="true"
+              data-slug="setups-e-automacao-linux"
+              data-name="Setup Linux &amp; Automação"
+              data-price="a partir de R$ 249,00"
+              data-mode-default="Remoto (todo o Brasil)"
+              data-presencial-only="0"
+              data-detail="../setups-e-automacao-linux/">
+              <span class="orc-card-tag">Remoto ou Brasília-DF</span>
+              <strong>Setup Linux &amp; Automação</strong>
+              <span class="orc-card-desc">Tiling (i3wm/GNOME), múltiplos monitores, dotfiles, backup e hardening.</span>
+              <b class="orc-card-price">a partir de R$ 249,00</b>
+            </button>
+
+            <button type="button" class="orc-card" role="radio" aria-checked="false"
+              data-slug="ferramentas-e-templates-web"
+              data-name="Site / Portal Estático"
+              data-price="a partir de R$ 149,00"
+              data-mode-default="Remoto (todo o Brasil)"
+              data-presencial-only="0"
+              data-detail="../ferramentas-e-templates-web/">
+              <span class="orc-card-tag">Remoto · Brasil</span>
+              <strong>Site / Portal Estático</strong>
+              <span class="orc-card-desc">Template ou site rápido em HTML/CSS/JS com tema claro/escuro e GitHub Pages.</span>
+              <b class="orc-card-price">a partir de R$ 149,00</b>
+            </button>
+
+            <button type="button" class="orc-card" role="radio" aria-checked="false"
+              data-slug="instalacao-de-cameras"
+              data-name="Instalação de Câmeras (Wi-Fi / CFTV)"
+              data-price="a partir de R$ 199,00"
+              data-mode-default="Presencial em Brasília, DF"
+              data-presencial-only="1"
+              data-detail="../instalacao-de-cameras/">
+              <span class="orc-card-tag">Presencial · Brasília-DF</span>
+              <strong>Instalação de Câmeras</strong>
+              <span class="orc-card-desc">Câmeras Wi-Fi ou CFTV/DVR, cabeamento limpo e acesso ao vivo no celular.</span>
+              <b class="orc-card-price">a partir de R$ 199,00</b>
+            </button>
+
+            <button type="button" class="orc-card" role="radio" aria-checked="false"
+              data-slug="limpeza-de-computador"
+              data-name="Limpeza &amp; Manutenção de PC/Notebook"
+              data-price="a partir de R$ 149,00"
+              data-mode-default="Presencial em Brasília, DF"
+              data-presencial-only="1"
+              data-detail="../limpeza-de-computador/">
+              <span class="orc-card-tag">Presencial · Brasília-DF</span>
+              <strong>Limpeza &amp; Manutenção de PC/Notebook</strong>
+              <span class="orc-card-desc">Limpeza interna, troca de pasta térmica, testes térmicos e upgrade SSD/RAM.</span>
+              <b class="orc-card-price">a partir de R$ 149,00</b>
+            </button>
+
+            <button type="button" class="orc-card" role="radio" aria-checked="false"
+              data-slug="eletrica-basica"
+              data-name="Elétrica Básica Residencial"
+              data-price="a partir de R$ 120,00"
+              data-mode-default="Presencial em Brasília, DF"
+              data-presencial-only="1"
+              data-detail="../eletrica-basica/">
+              <span class="orc-card-tag">Presencial · Brasília-DF</span>
+              <strong>Elétrica Básica Residencial</strong>
+              <span class="orc-card-desc">Tomadas, interruptores, luminárias, plafons e pequenos reparos com multímetro.</span>
+              <b class="orc-card-price">a partir de R$ 120,00</b>
+            </button>
+
+            <button type="button" class="orc-card" role="radio" aria-checked="false"
+              data-slug="outro"
+              data-name="Outro serviço sob consulta"
+              data-price="Sob consulta"
+              data-mode-default="Remoto (todo o Brasil)"
+              data-presencial-only="0"
+              data-detail="../">
+              <span class="orc-card-tag">Sob medida</span>
+              <strong>Outro serviço sob consulta</strong>
+              <span class="orc-card-desc">Automação específica, pacote combinado ou demanda técnica personalizada.</span>
+              <b class="orc-card-price">Sob consulta</b>
+            </button>
+          </div>
+        </section>
+
+        <section id="passo-2" aria-labelledby="orc-step2-title">
+          <h2 id="orc-step2-title">2. Modalidade, prazo e detalhes<span class="dot">.</span></h2>
+          <form class="orc-form" id="orc-form" novalidate>
+            <div class="orc-field">
+              <span class="orc-label">Modalidade de atendimento</span>
+              <div class="orc-seg" id="orc-mode-group" role="radiogroup" aria-label="Modalidade de atendimento">
+                <button type="button" class="orc-seg-btn is-active" role="radio" aria-checked="true" data-mode="Remoto (todo o Brasil)">Remoto (todo o Brasil)</button>
+                <button type="button" class="orc-seg-btn" role="radio" aria-checked="false" data-mode="Presencial em Brasília, DF">Presencial em Brasília, DF</button>
+              </div>
+              <small class="orc-hint" id="orc-mode-hint" hidden>Este serviço é realizado presencialmente em Brasília, DF.</small>
+            </div>
+
+            <div class="orc-field">
+              <span class="orc-label">Urgência / prazo desejado</span>
+              <div class="orc-seg" id="orc-urgency-group" role="radiogroup" aria-label="Urgência ou prazo desejado">
+                <button type="button" class="orc-seg-btn is-active" role="radio" aria-checked="true" data-urgency="Flexível (sem pressa)">Flexível (sem pressa)</button>
+                <button type="button" class="orc-seg-btn" role="radio" aria-checked="false" data-urgency="Esta semana (2 a 5 dias)">Esta semana (2 a 5 dias)</button>
+                <button type="button" class="orc-seg-btn" role="radio" aria-checked="false" data-urgency="Urgente (próximos 1–2 dias)">Urgente (1–2 dias)</button>
+              </div>
+            </div>
+
+            <div class="orc-row-2">
+              <div class="orc-field">
+                <label class="orc-label" for="orc-nome">Seu nome</label>
+                <input id="orc-nome" class="orc-input" type="text" autocomplete="name" placeholder="Ex.: João Silva">
+              </div>
+              <div class="orc-field">
+                <label class="orc-label" for="orc-local">Cidade / Bairro (opcional)</label>
+                <input id="orc-local" class="orc-input" type="text" placeholder="Ex.: Águas Claras, Brasília-DF">
+              </div>
+            </div>
+
+            <div class="orc-field">
+              <label class="orc-label" for="orc-desc">Descreva o que você precisa</label>
+              <textarea id="orc-desc" class="orc-textarea" rows="5" placeholder="Conte os detalhes principais: modelo do PC/notebook, distro Linux, quantidade de câmeras ou pontos elétricos, link de referência, etc."></textarea>
+            </div>
+          </form>
+        </section>
+
+        <div class="callout">
+          <b>Sem compromisso nem cobrança automática:</b> Enviar ou copiar este resumo serve apenas para alinharmos escopo, disponibilidade e valor fechado. Pagamento (Pix ou cartão) só ocorre depois que você aprovar a proposta.
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card orc-summary-card">
+          <h3>Resumo ao vivo</h3>
+          <div class="orc-summary-service" id="orc-sum-service">Setup Linux &amp; Automação</div>
+          <div class="loja-side-price" id="orc-sum-price">a partir de R$ 249,00</div>
+          <p class="loja-side-installment">Estimativa base · valor fechado antes de iniciar</p>
+
+          <ul class="spec-list">
+            <li><span>Modalidade</span><b id="orc-sum-mode">Remoto (todo o Brasil)</b></li>
+            <li><span>Prazo desejado</span><b id="orc-sum-urgency">Flexível (sem pressa)</b></li>
+            <li><span>Resposta</span><b>Até 1 dia útil</b></li>
+          </ul>
+
+          <div class="orc-preview-wrap">
+            <span class="orc-label">Mensagem gerada</span>
+            <pre class="orc-preview" id="orc-preview-text"></pre>
+          </div>
+
+          <div class="side-links">
+            <a class="btn blue small" id="orc-mailto-btn" href="mailto:tyagoalvesds@outlook.com.br">Enviar pedido por e-mail</a>
+            <button type="button" class="btn ghost small" id="orc-copy-btn">Copiar resumo</button>
+            <a class="btn ghost small" id="orc-detail-link" href="../setups-e-automacao-linux/">Ver detalhes deste serviço</a>
+            <a class="btn ghost small" href="../../contato/">Abrir página Contato</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="loja-footer"></footer>
+
+  <script src="../js/orcamento.js" defer></script>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/nav.js" defer></script>
+</body>
+</html>
