@@ -111,5 +111,28 @@
   })();
 </script>
 <script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="contato"></script>
+<script id="loja-nav-sync">
+(() => {
+  const href = "/loja/";
+  const inject = () => {
+    const host = document.getElementById("site-navbar");
+    if (!host) return;
+    const nav = host.querySelector("nav") || host;
+    if (nav.querySelector('a[href*="/loja/"], a[href="loja/"], a[href="../loja/"], a[href="../../loja/"]')) return;
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = "Loja";
+    a.dataset.key = "loja";
+    if (location.pathname.startsWith("/loja")) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  };
+  const host = document.getElementById("site-navbar");
+  if (host) {
+    new MutationObserver(inject).observe(host, { childList: true, subtree: true });
+  }
+  document.addEventListener("DOMContentLoaded", inject);
+  setTimeout(inject, 300);
+})();
+</script>
 </body>
 </html>
