@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada — Tyago Alves</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+  <style>
+    .not-found{max-width:720px;margin:72px auto;padding:36px 24px;text-align:center}
+    .not-found h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 12px}
+    .not-found p{opacity:.85;margin:0 0 24px}
+    .not-found .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <h1>404</h1>
+    <p>Essa página não foi encontrada ou mudou de endereço no portal.</p>
+    <div class="actions">
+      <a class="btn blue" href="https://tyagoalves.github.io/">Voltar ao início</a>
+      <a class="btn ghost" href="https://tyagoalves.github.io/projetos/">Ver projetos</a>
+    </div>
+  </main>
+  <script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
+</body>
+</html>
