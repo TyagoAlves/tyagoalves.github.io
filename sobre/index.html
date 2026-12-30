@@ -34,9 +34,55 @@
     object-fit: contain;
     display: inline-block;
   }
+  [data-theme="light"] .about-box .chip img[src*="simpleicons.org/expo"] {
+    filter: invert(1);
+  }
   .about-box .chip .chip-emoji {
     font-size: 13px;
     line-height: 1;
+  }
+  .whoami-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(37, 104, 239, 0.14);
+    border: 1px solid rgba(37, 104, 239, 0.35);
+    color: var(--blue, #3b82f6);
+    margin-bottom: 10px;
+  }
+  .sobre-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 22px 0 26px;
+  }
+  .sobre-stat {
+    background: var(--card, rgba(255,255,255,0.03));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .sobre-stat strong {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .sobre-stat span {
+    font-size: 0.82rem;
+    opacity: 0.78;
+  }
+  .sobre-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
   }
 </style>
 <link rel="stylesheet" href="../assets/css/chrome.css" data-ta-chrome="1">
@@ -49,9 +95,16 @@
   <div class="crumbs"><a href="../">Início</a><span>/</span><span>Sobre</span></div>
 
   <div class="page-hero">
-    <span class="cat-chip">Sobre mim</span>
+    <span class="whoami-pill">$ tyago@linux:~ whoami</span>
     <h1>Olá, eu sou o Tyago Alves</h1>
     <p class="lead">Estudante de Análise e Desenvolvimento de Sistemas e Analista de Processos (Ticket Manager) em Brasília, DF — transformando problemas reais em software aberto e ferramentas úteis para Linux.</p>
+  </div>
+
+  <div class="sobre-stats" aria-label="Resumo em números">
+    <div class="sobre-stat"><strong>20+</strong><span>Projetos &amp; guias publicados</span></div>
+    <div class="sobre-stat"><strong>ITIL 4</strong><span>Certificação Foundation</span></div>
+    <div class="sobre-stat"><strong>Local-first</strong><span>Foco em privacidade &amp; offline</span></div>
+    <div class="sobre-stat"><strong>Brasília, DF</strong><span>Atuação presencial &amp; remota</span></div>
   </div>
 
   <div class="about-grid">
@@ -70,6 +123,13 @@
         <li><b>Foco atual:</b> aplicações desktop (Rust/Tauri), ferramentas para Linux, IA local e privacidade de dados.</li>
         <li><b>No YouTube:</b> projetos, tutoriais e experimentos em vídeo no canal <a href="https://www.youtube.com/@TyagoASouza" target="_blank" rel="noopener">Tyago A. Souza</a>.</li>
       </ul>
+      <div class="sobre-socials">
+        <a class="btn blue small" href="../projetos/">Ver projetos</a>
+        <a class="btn ghost small" href="https://github.com/TyagoAlves" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost small" href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost small" href="https://www.youtube.com/@TyagoASouza" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn ghost small" href="../contato/">Contato →</a>
+      </div>
     </section>
 
     <aside class="about-box">
