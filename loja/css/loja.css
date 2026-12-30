@@ -395,3 +395,34 @@ footer#loja-footer .loja-footer-copy {
     font-size: .9375rem !important;
   }
 }
+
+
+/* loja-cards-v8: acabamento uniforme entre capas */
+.loja-card {
+  background: #141923;
+  border: 1px solid rgba(148, 163, 184, .18);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, .14);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.loja-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, .45);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, .22);
+}
+.loja-card img,
+.loja-card .loja-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  border-bottom: 1px solid rgba(148, 163, 184, .14);
+}
+.loja-card .loja-body {
+  background: #ffffff;
+  color: #0f172a;
+}
+html[data-theme="dark"] .loja-card .loja-body,
+body.dark .loja-card .loja-body {
+  background: #111622;
+  color: #f1f5f9;
+}
