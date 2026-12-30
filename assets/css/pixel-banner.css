@@ -156,10 +156,17 @@
   letter-spacing: 0.01em;
   line-height: 1.2;
   pointer-events: auto;
-  max-width: calc(100% - 104px);
+  max-width: calc(100% - 92px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .ta-pixel-banner__prompt {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
 }
 
 .ta-pixel-banner__prompt .px-user {
