@@ -158,6 +158,13 @@
 
 
 <style id="project-standard-layout">.project-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}aside.sidebar{grid-column:2;align-self:start;position:sticky;top:82px;max-height:none!important;overflow-y:visible!important}@media (max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}aside.sidebar{grid-column:auto;position:static}}</style>
+<style id="outros-projetos-layout-fix">
+  .sidebar .outros-blog-card{display:block;position:relative;z-index:1;margin-top:16px}
+  .sidebar .outros-blog-card .related-link{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08));text-decoration:none}
+  .sidebar .outros-blog-card .related-link:last-child{border-bottom:none;padding-bottom:0}
+  .sidebar .outros-blog-card .related-link b{display:block;color:var(--ink,#f2f5fa);font-size:.91rem;line-height:1.35}
+  .sidebar .outros-blog-card .related-link span{display:block;color:var(--mut,#9faac0)!important;font-size:.79rem;margin-top:2px;position:static}
+</style>
 </head>
 <body>
 <header class="ta-site" id="ta-header"><div class="ta-wrap"><a class="ta-logo" href="https://tyagoalves.github.io/"><img class="ta-avatar" width="36" height="36" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves"><span><span class="ta-word">Tyago<b>Alves</b></span><span class="ta-tagline">Linux, código aberto e guias</span></span></a><nav class="ta-nav" id="ta-nav" aria-label="Navegação principal"><a href="https://tyagoalves.github.io/" data-key="inicio">Início</a><a href="https://tyagoalves.github.io/guias/" data-key="guias">Blog &amp; Guias</a><a href="https://tyagoalves.github.io/projetos/" data-key="projetos" aria-current="page">Projetos</a><a href="https://tyagoalves.github.io/sobre/" data-key="sobre">Sobre</a><a href="https://tyagoalves.github.io/contato/" data-key="contato">Contato</a></nav><div class="ta-tools"><button type="button" class="ta-theme-btn" id="ta-theme-toggle" aria-label="Alternar tema claro e escuro" title="Mudar para tema claro" aria-pressed="true"><span class="ta-theme-label" id="ta-theme-label">Claro</span></button><button type="button" class="ta-menu-btn" id="ta-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="ta-nav">☰</button></div></div></header>
