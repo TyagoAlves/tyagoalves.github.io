@@ -178,7 +178,7 @@
     const fallbackHeader = document.getElementById("ta-header-loja");
     if (host) {
       const hasRealNav = Boolean(host.querySelector("nav a, header a"));
-      host.style.display = hasRealNav ? "" : "none";
+      host.style.display = "";
     }
     if (fallbackHeader && host && host.querySelector("nav a, header a")) {
       fallbackHeader.style.display = "none";

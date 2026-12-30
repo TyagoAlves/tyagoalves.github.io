@@ -19,7 +19,7 @@ window.__taRenderNav = (() => {
   const navItems = [
     { label: "Loja", href: `${prefix}loja/`, active: isLoja },
     { label: "Projetos", href: `${prefix}projetos/`, active: isProjetos },
-    { label: "Downloads", href: `${prefix}wintools/`, active: false },
+    { label: "Guias", href: `${prefix}guias/`, active: cleanPath.includes("/guias") },
     { label: "Sobre", href: `${prefix}sobre/`, active: cleanPath.includes("/sobre") },
   ];
 
