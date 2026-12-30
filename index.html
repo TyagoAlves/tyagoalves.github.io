@@ -40,7 +40,8 @@
     --mut:#8b95a7;
     --line:rgba(255,255,255,.10);
     --line-strong:rgba(255,255,255,.20);
-    --card-shadow:0 12px 28px rgba(0,0,0,.42);
+    --card-shadow-rest:0 6px 20px rgba(0,0,0,.32);
+    --card-shadow:0 14px 32px rgba(0,0,0,.48);
     --hl-num:#343e50;
     --chip-bg:#1c2230;
     --ghost-bg:rgba(255,255,255,.04);
@@ -66,7 +67,8 @@
     --mut:#64748b;
     --line:#dde2ea;
     --line-strong:#1f2937;
-    --card-shadow:0 8px 24px rgba(18,18,18,.10);
+    --card-shadow-rest:0 4px 16px rgba(15,23,42,.07);
+    --card-shadow:0 10px 28px rgba(15,23,42,.12);
     --hl-num:#cbd5e1;
     --chip-bg:#edf1f7;
     --ghost-bg:#ffffff;
@@ -386,6 +388,7 @@
     color:var(--body);
     display:flex;
     flex-direction:column;
+    box-shadow:var(--card-shadow-rest);
     transition:box-shadow .2s ease, transform .18s ease, border-color .2s ease;
   }
   .post:hover{box-shadow:var(--card-shadow);border-color:rgba(59,130,246,.42);transform:translateY(-2px)}
@@ -461,10 +464,11 @@
     color:var(--body);
     display:flex;
     flex-direction:column;
-    transition:border-color .16s ease, box-shadow .16s ease;
+    box-shadow:var(--card-shadow-rest);
+    transition:border-color .16s ease, box-shadow .16s ease, transform .18s ease;
   }
   .mini-item.hidden{display:none}
-  .mini-item:hover{border-color:var(--blue);box-shadow:var(--card-shadow)}
+  .mini-item:hover{border-color:var(--blue);box-shadow:var(--card-shadow);transform:translateY(-2px)}
   .mini-item img{
     width:100%;
     aspect-ratio:16 / 9;
@@ -515,6 +519,7 @@
     border-radius:var(--radius);
     padding:22px 24px;
     background:var(--surface);
+    box-shadow:var(--card-shadow-rest);
   }
   .about-box h3{margin:0 0 10px;color:var(--ink);font-size:1.12rem}
   .about-box p{margin:0 0 12px;color:var(--sub);font-size:.95rem}
@@ -547,14 +552,18 @@
     background:var(--surface);
     text-decoration:none;
     color:var(--body);
-    transition:border-color .16s ease, box-shadow .16s ease;
+    box-shadow:var(--card-shadow-rest);
+    transition:border-color .16s ease, box-shadow .16s ease, transform .18s ease;
   }
-  .recent-card:hover{border-color:var(--blue);box-shadow:var(--card-shadow)}
+  .recent-card:hover{border-color:var(--blue);box-shadow:var(--card-shadow);transform:translateY(-2px)}
   .recent-card strong{display:block;margin-bottom:6px;color:var(--ink);font-size:1rem}
   .recent-card span{color:var(--sub);font-size:.9rem;display:block}
 
   .hero-grid > *, .about-grid > *, .cards > *, .mini-list > *, .recent-grid > *{min-width:0}
 
+  @media (min-width:1600px){
+    .wrap{max-width:1180px}
+  }
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
     .about-grid{grid-template-columns:1fr}
@@ -620,10 +629,11 @@
             width="1280"
             height="720"
             loading="eager"
+            fetchpriority="high"
           >
         </div>
         <p class="hero-desc" id="hero-desc">Painel financeiro pessoal no navegador para acompanhar saldo, contas do mês e cartões sem depender de servidor.</p>
-        <div class="hero-meta-row" id="hero-meta">Por Tyago Alves · 30/12/2026 · HTML · CSS · JavaScript · localStorage</div>
+        <div class="hero-meta-row" id="hero-meta">Por Tyago Alves · 30/12/2026</div>
         <div class="hero-tags" id="hero-tags"></div>
         <div class="hero-actions" id="hero-actions"></div>
       </div>
@@ -1395,7 +1405,7 @@
           chipEl.textContent = item.destaque ? "Projeto em destaque" : "Projeto";
           chipEl.href = item.links.fichaTecnica;
         }
-        if (metaEl) metaEl.textContent = "Por Tyago Alves · " + item.data + " · " + item.tecnologias.join(" · ");
+        if (metaEl) metaEl.textContent = "Por Tyago Alves · " + item.data;
         if (counterEl) counterEl.textContent = fmt(idx);
         if (dotsEl) {
           dotsEl.querySelectorAll(".hero-dot").forEach(function (dot, i) {
