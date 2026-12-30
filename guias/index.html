@@ -18,15 +18,40 @@
 </script>
 <link rel="stylesheet" href="../assets/portal.css?v=2">
 <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-<style id="guias-card-standard-fix">
-  .guides-grid .card, .guides-grid .post, .cards .post, .cards .card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+<style id="guias-grid-3col-fix">
+  .guides-grid,
+  .guias-grid,
+  main .grid,
+  main .cards {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
   }
-  .guides-grid :is(.card, .post) > :last-child,
-  .cards :is(.post, .card) > :last-child {
-    margin-top: auto;
+  @media (max-width: 900px) {
+    .guides-grid, .guias-grid, main .grid, main .cards {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  .guides-grid > :is(article, a, div),
+  .guias-grid > :is(article, a, div),
+  main .grid > :is(article, a, div),
+  main .cards > :is(article, a, div) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .guides-grid img,
+  .guias-grid img,
+  main .grid img,
+  main .cards img {
+    width: 100% !important;
+    height: 175px !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 10px 10px 0 0 !important;
+    order: -1 !important;
   }
 </style>
 </head>
@@ -44,8 +69,8 @@
   </div>
 
   <div class="cards">
-  <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools no Linux" style="width:100%;height:175px;object-fit:cover;display:block;border-bottom:1px solid var(--line);">
   <article class="post">
+  <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools no Linux" style="width:100%;height:175px;object-fit:cover;display:block;border-bottom:1px solid var(--line);">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Tutorial · Atalhos Linux</span>
