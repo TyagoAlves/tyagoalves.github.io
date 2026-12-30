@@ -124,5 +124,29 @@
     }
     render();
   };
-  loadCatalog();
+  const updateCategoryCounts = () => {
+    const chips = document.querySelectorAll("#loja-categorias-chips .loja-chip");
+    if (!chips.length || !state.items.length) return;
+    chips.forEach((chip) => {
+      const href = (chip.getAttribute("href") || "").replace(/\/$/, "");
+      if (!href || chip.dataset.counted) return;
+      const count = state.items.filter((i) => String(i.url || "").replace(/\/$/, "") === href).length;
+      if (count > 0) {
+        const badge = document.createElement("span");
+        badge.textContent = ` (${count})`;
+        badge.style.opacity = ".65";
+        badge.style.fontSize = ".82em";
+        chip.appendChild(badge);
+        chip.dataset.counted = "1";
+      }
+    });
+  };
+
+  const origRender = render;
+  const wrappedLoad = async () => {
+    await loadCatalog();
+    updateCategoryCounts();
+    origRender();
+  };
+  wrappedLoad();
 })();
