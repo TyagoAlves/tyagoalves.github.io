@@ -95,3 +95,58 @@
   color: #fff !important;
   border-color: var(--blue, #2568ef);
 }
+
+
+/* loja-footer-dark-ref */
+#loja-footer {
+  width: 100%;
+  margin-top: 56px;
+  background: #181a1d;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+.loja-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px 28px;
+  box-sizing: border-box;
+}
+.loja-footer-grid {
+  display: grid;
+  gap: 28px 36px;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr));
+}
+.loja-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f8fafc !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.loja-footer-logo strong { color: #3b82f6; }
+.loja-footer-logo img { width: 24px; height: 24px; border-radius: 999px; object-fit: cover; }
+.loja-footer-brand p { margin: 10px 0 0; font-size: .88rem; line-height: 1.55; color: #94a3b8; max-width: 30ch; }
+#loja-footer strong { color: #f8fafc; font-size: .92rem; }
+#loja-footer ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; }
+#loja-footer a { color: #94a3b8; text-decoration: none; font-size: .88rem; }
+#loja-footer a:hover { color: #f8fafc; }
+.loja-footer-copy {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: .82rem;
+  color: #94a3b8;
+}
+@media (max-width: 820px) {
+  .loja-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .loja-footer-grid { grid-template-columns: 1fr; }
+}
