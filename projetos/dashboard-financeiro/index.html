@@ -144,6 +144,17 @@
 <style id="proj-badge-fix">
   .sidebar .tags .badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#2b3548);background:rgba(148,163,184,.12);font-size:.78rem;font-weight:600;line-height:1.2}
 </style>
+<style id="wintools-cta-band">
+  .cta-band{background:linear-gradient(135deg,#17253b,#0e1b2d);color:#dbe6f7;margin:48px 0 0;padding:44px 0;text-align:center;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+  .cta-band h2{color:#fff;margin:0 0 8px;font-size:1.55rem}
+  .cta-band p{max-width:560px;margin:0 auto 22px;color:#cfd6e2}
+  .cta-band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cta-band small{display:block;margin-top:14px;color:#9db4d4}
+  .related-link{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08));text-decoration:none}
+  .related-link:last-child{border-bottom:none;padding-bottom:0}
+  .related-link b{display:block;color:var(--ink,#f2f5fa);font-size:.91rem;line-height:1.35}
+  .related-link span{display:block;color:var(--mut,#838ea3);font-size:.79rem;margin-top:2px}
+</style>
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -230,6 +241,14 @@
 
       
       </div>
+    
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="../dashboard-financeiro-app/"><b>Dashboard Financeiro App</b><span>Finanças & Web · HTML · JS</span></a>
+        <a class="related-link" href="../planos-para-2027/"><b>Planos para 2027</b><span>Planejamento · HTML · JS</span></a>
+        <a class="related-link" href="../quadro-kanban-de-atividades/"><b>Quadro Kanban de Atividades</b><span>Produtividade · HTML · JS</span></a>
+        <a class="related-link" href="../"><b>Ver todos os projetos →</b><span>Catálogo completo no portal</span></a>
+      </div>
     </aside>
   </div>
 <script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
@@ -237,4 +256,15 @@
 
 </html>
 
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Código aberto, local-first e direto no navegador.</h2>
+    <p>Explore o aplicativo ao vivo, inspecione o código-fonte no GitHub ou volte ao catálogo completo de projetos.</p>
+    <div class="row">
+      <a class="btn blue" href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">Abrir app ao vivo</a>
+      <a class="btn ghost" href="https://github.com/TyagoAlves/dashboard-financeiro" target="_blank" rel="noopener">Ver no GitHub</a>
+    </div>
+    <small>Grátis e open source (MIT) · Sem telemetria · Dados salvos localmente no navegador</small>
+  </div>
+</div>
 <footer class="ta-footer" id="contato"><div class="ta-wrap"><div class="ta-bottom"><span>© 2026 Tyago Alves · Projetos Open Source</span><span>·</span><a href="https://tyagoalves.github.io/">tyagoalves.github.io</a></div></div></footer>
