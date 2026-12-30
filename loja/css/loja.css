@@ -264,3 +264,34 @@ footer#loja-footer .loja-footer-copy {
 @media (max-width: 900px) {
   #ta-header-loja .ta-wrap > div:last-child { width: 100%; justify-content: space-between; margin-left: 0 !important; }
 }
+
+
+/* loja-cta-polish */
+.loja-card a.btn,
+.loja-card .btn.blue {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 9px 14px !important;
+  border-radius: 10px !important;
+  background: #2568ef !important;
+  color: #fff !important;
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.loja-card a.btn:hover,
+.loja-card .btn.blue:hover {
+  background: #1d56cc !important;
+  text-decoration: none !important;
+}
+.loja-card a.btn:focus-visible,
+.loja-card .btn.blue:focus-visible {
+  outline: 2px solid #93c5fd !important;
+  outline-offset: 2px !important;
+}
