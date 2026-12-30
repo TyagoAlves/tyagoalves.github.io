@@ -1,49 +1,116 @@
-(async function () {
-  const grid = document.getElementById("loja-grid");
-  const busca = document.getElementById("loja-busca");
-  const filtros = document.getElementById("loja-filtros");
-  if (!grid) return;
+(() => {
+  const state = { items: [], tipo: "todos", modelo: "", busca: "" };
 
-  let tipoAtivo = "todos";
-  const res = await fetch("data/produtos.json", { cache: "no-store" });
-  const itens = await res.json();
+  const els = {
+    grid: document.getElementById("loja-grid"),
+    destaques: document.getElementById("loja-destaques"),
+    recomendados: document.getElementById("loja-recomendados"),
+    afiliados: document.getElementById("loja-afiliados"),
+    filtros: document.getElementById("loja-filtros"),
+    busca: document.getElementById("loja-busca"),
+  };
 
-  function render() {
-    const q = (busca?.value || "").trim().toLowerCase();
-    const filtrados = itens.filter((item) => {
-      const okTipo = tipoAtivo === "todos" || item.tipo === tipoAtivo;
-      const texto = `${item.nome} ${item.categoria} ${item.resumo} ${item.marketplace || ""}`.toLowerCase();
-      return okTipo && (!q || texto.includes(q));
+  const isExternal = (url = "") => /^https?:/i.test(url);
+
+  const badgeModelo = (item) => {
+    const tipo = String(item.tipo || "").toLowerCase();
+    const raw = String(item.modelo || item.preco || item.status || "").toLowerCase();
+    if (tipo === "afiliado" || raw.includes("afiliad")) return "Afiliado";
+    if (raw.includes("grat") || raw.includes("free") || raw === "0") return "Gratuito";
+    return "Pago";
+  };
+
+  const cardHtml = (item) => {
+    const url = item.url || "./";
+    const cta = item.cta || "Ver detalhes";
+    const badge = badgeModelo(item);
+    const attrs = isExternal(url)
+      ? ' target="_blank" rel="noopener sponsored"'
+      : "";
+    return `
+      <article class="loja-card">
+        <div class="loja-meta">
+          <span>${item.categoria || "Recurso"}</span>
+          <span>·</span>
+          <span class="loja-badge">${badge}</span>
+        </div>
+        <h3 style="margin:0;font-size:1.08rem">${item.nome || item.titulo || "Item"}</h3>
+        <p style="margin:0;font-size:.92rem">${item.resumo || item.descricao || ""}</p>
+        <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn blue" href="${url}"${attrs}>${cta}</a>
+        </div>
+      </article>
+    `;
+  };
+
+  const matches = (item) => {
+    const tipo = String(item.tipo || "").toLowerCase();
+    const badge = badgeModelo(item).toLowerCase();
+    if (state.tipo !== "todos" && tipo !== state.tipo) return false;
+    if (state.modelo && badge !== state.modelo) return false;
+    if (state.busca) {
+      const hay = `${item.nome || ""} ${item.titulo || ""} ${item.categoria || ""} ${item.resumo || ""} ${item.descricao || ""}`.toLowerCase();
+      if (!hay.includes(state.busca)) return false;
+    }
+    return true;
+  };
+
+  const renderGrid = (container, list, emptyMsg) => {
+    if (!container) return;
+    container.innerHTML = list.length
+      ? list.map(cardHtml).join("")
+      : `<p class="loja-meta">${emptyMsg}</p>`;
+  };
+
+  const syncButtons = () => {
+    if (!els.filtros) return;
+    els.filtros.querySelectorAll("button").forEach((btn) => {
+      const activeTipo = btn.dataset.tipo && btn.dataset.tipo === state.tipo && !state.modelo;
+      const activeModelo = btn.dataset.modelo && btn.dataset.modelo === state.modelo;
+      btn.classList.toggle("active", Boolean(activeTipo || activeModelo));
+      btn.setAttribute("aria-pressed", String(Boolean(activeTipo || activeModelo)));
     });
+  };
 
-    grid.innerHTML = filtrados.map((item) => {
-      const preco = typeof item.preco_brl === "number"
-        ? (item.preco_brl === 0 ? "Gratuito / Base" : `R$ ${item.preco_brl.toFixed(2).replace(".", ",")}`)
-        : `Marketplace: ${item.marketplace || "Externo"}`;
-      return `
-        <article class="loja-card">
-          <div class="loja-meta">
-            <span>${item.categoria}</span>
-            <span>·</span>
-            <span>${item.status}</span>
-          </div>
-          <h2 style="margin:0;font-size:1.1rem">${item.nome}</h2>
-          <p style="margin:0;font-size:.92rem">${item.resumo}</p>
-          <div class="loja-meta"><strong>${preco}</strong></div>
-          <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
-            ${/^https?:/i.test(item.url || "") ? `<a class="btn blue" href="${item.url}" target="_blank" rel="noopener sponsored">${item.cta || "Abrir"}</a>` : `<a class="btn blue" href="${item.url}">${item.cta || "Abrir"}</a>`}
-          </div>
-        </article>
-      `;
-    }).join("") || "<div class=\"loja-card\" style=\"grid-column:1/-1;text-align:center;padding:32px 16px\"><h2 style=\"margin:0 0 8px\">Em breve, novidades!</h2><p style=\"margin:0;opacity:.85\">O catálogo da loja está sendo preparado. Volte em breve para conferir ferramentas, templates e curadoria selecionada.</p></div>";
+  const render = () => {
+    const filtered = state.items.filter(matches);
+    const destaques = state.items.filter((i) => i.destaque).slice(0, 2);
+    const recomendados = state.items.filter((i) => i.recomendado).slice(0, 3);
+    const afiliados = state.items.filter((i) => String(i.tipo || "").toLowerCase() === "afiliado");
+
+    renderGrid(els.destaques, destaques.length ? destaques : state.items.slice(0, 2), "Sem destaques no momento.");
+    renderGrid(els.recomendados, recomendados.length ? recomendados : state.items.slice(0, 3), "Sem recomendações no momento.");
+    renderGrid(els.afiliados, afiliados, "Nenhum item de afiliado cadastrado.");
+    renderGrid(els.grid, filtered, "Nenhum item encontrado para o filtro atual.");
+    syncButtons();
+  };
+
+  if (els.filtros) {
+    els.filtros.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button");
+      if (!btn) return;
+      if (btn.dataset.tipo) {
+        state.tipo = btn.dataset.tipo;
+        state.modelo = "";
+      } else if (btn.dataset.modelo) {
+        state.modelo = state.modelo === btn.dataset.modelo ? "" : btn.dataset.modelo;
+      }
+      render();
+    });
   }
 
-  filtros?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-tipo]");
-    if (!btn) return;
-    tipoAtivo = btn.dataset.tipo;
-    render();
-  });
-  busca?.addEventListener("input", render);
-  render();
+  if (els.busca) {
+    els.busca.addEventListener("input", () => {
+      state.busca = els.busca.value.trim().toLowerCase();
+      render();
+    });
+  }
+
+  fetch("data/produtos.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((data) => {
+      state.items = Array.isArray(data) ? data : (data.items || []);
+      render();
+    })
+    .catch(() => render());
 })();
