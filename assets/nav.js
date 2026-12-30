@@ -1,4 +1,4 @@
-(() => {
+window.__taRenderNav = (() => {
   const host = document.getElementById("site-navbar") || document.querySelector("[data-shared-nav]");
   if (!host) return;
 
@@ -66,4 +66,5 @@
       setTimeout(syncLabel, 0);
     });
   }
-})();
+});
+window.__taRenderNav();

@@ -1396,5 +1396,19 @@
 })();
 </script>
   <script src="./assets/nav.js" defer></script>
+
+<script>
+(() => {
+  const host = document.getElementById("site-navbar");
+  if (!host) return;
+  const obs = new MutationObserver(() => {
+    if (!host.querySelector("#ta-header-loja") && typeof window.__taRenderNav === "function") {
+      window.__taRenderNav();
+    }
+  });
+  obs.observe(host, { childList: true });
+})();
+</script>
+
 </body>
 </html>
