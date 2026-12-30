@@ -426,3 +426,15 @@ body.dark .loja-card .loja-body {
   background: #111622;
   color: #f1f5f9;
 }
+
+
+/* nav-visibility-guard */
+#site-navbar,
+#ta-header-loja,
+.ta-shared-header {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
