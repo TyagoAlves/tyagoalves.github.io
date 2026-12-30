@@ -471,6 +471,26 @@
     font-size: .8rem !important;
   }
 </style>
+<style id="rodada6-theme-contrast-fix">
+  a.btn.blue,
+  a.btn.primary,
+  .cta-live,
+  .hero-actions a[href*="app"],
+  .hero-actions a[href*="/quadro-kanban"],
+  .hero-actions a[href*="/dashboard-financeiro"],
+  .hero-actions a[href*="/planos-para-2027"],
+  .hero-actions a[href*="/tiktok-gadgets"],
+  .hero-actions a[href*="/youtube-postagem"],
+  .hero-actions a[href*="/aplicativo-do-pet"] {
+    background: #2568ef !important;
+    color: #ffffff !important;
+    border: 1px solid #1d4ed8 !important;
+  }
+  html[data-theme="light"] .cover img:not([src*="-light."]),
+  html[data-theme="light"] .proj-card img:not([src*="-light."]) {
+    filter: saturate(0.96) contrast(1.02);
+  }
+</style>
 </head>
 <body>
 
@@ -1094,6 +1114,35 @@
       syncHero(next);
     }
   });
+})();
+</script>
+<script id="rodada6-theme-img-sync">
+(function () {
+  function currentTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    try {
+      var saved = localStorage.getItem("ta-theme") || localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (e) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyThemeMedia() {
+    var mode = currentTheme();
+    document.querySelectorAll("img[src*='-print']").forEach(function (img) {
+      var src = img.getAttribute("src") || "";
+      if (mode === "light" && src.indexOf("-print-dark.png") !== -1) {
+        img.dataset.origSrc = img.dataset.origSrc || src;
+        img.setAttribute("src", src.replace("-print-dark.png", "-print-light.png"));
+      } else if (mode === "dark" && src.indexOf("-print-light.png") !== -1) {
+        img.dataset.origSrc = img.dataset.origSrc || src;
+        img.setAttribute("src", src.replace("-print-light.png", "-print-dark.png"));
+      }
+    });
+  }
+  applyThemeMedia();
+  var obs = new MutationObserver(applyThemeMedia);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 })();
 </script>
 </body>
