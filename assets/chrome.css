@@ -1,26 +1,24 @@
-/* Local único de espaçamento e visual do Menu (#ta-header-loja) e Footer (#loja-footer) */
+/* Local único de espaçamento e visual: Menu (#ta-header-loja) e Footer (#loja-footer) */
 :root {
-  --ta-header-bg: #111317;
-  --ta-header-fg: #f4f6f8;
-  --ta-header-border: rgba(255, 255, 255, 0.08);
-  --ta-header-max: 1200px;
-  --ta-header-min-h: 58px;
-  --ta-header-pad: 10px 20px;
-  --ta-header-gap: 24px;
-  --ta-nav-gap: 18px;
+  --ta-chrome-bg: #121418;
+  --ta-chrome-fg: #f4f6f8;
+  --ta-chrome-muted: #94a3b8;
+  --ta-chrome-link: #cbd5e1;
+  --ta-chrome-border: rgba(255, 255, 255, 0.08);
+  --ta-chrome-max: 1120px;
+
+  --ta-header-h: 56px;
+  --ta-header-pad: 10px 24px;
+  --ta-header-gap: 20px;
+  --ta-nav-gap: 16px;
   --ta-actions-gap: 10px;
 
-  --ta-footer-bg: #14161a;
-  --ta-footer-fg: #cbd5e1;
-  --ta-footer-border: rgba(255, 255, 255, 0.08);
-  --ta-footer-max: 1120px;
-  --ta-footer-pad: 40px 20px 28px;
-  --ta-footer-mt: 56px;
-  --ta-footer-cols: 1.35fr 1fr 1.25fr 1.25fr;
-  --ta-footer-gap: 32px;
+  --ta-footer-mt: 48px;
+  --ta-footer-pad: 36px 24px 24px;
+  --ta-footer-cols: 1.45fr 1fr 1.25fr 1.25fr;
+  --ta-footer-gap: 28px;
 }
 
-/* Oculta headers/footers legados fora do chrome unificado */
 #ta-header,
 footer.ta-footer,
 body > header:not(#ta-header-loja),
@@ -43,9 +41,9 @@ body > header:not(#ta-header-loja),
 
 #ta-header-loja {
   width: 100% !important;
-  background: var(--ta-header-bg) !important;
-  color: var(--ta-header-fg) !important;
-  border-bottom: 1px solid var(--ta-header-border) !important;
+  background: var(--ta-chrome-bg) !important;
+  color: var(--ta-chrome-fg) !important;
+  border-bottom: 1px solid var(--ta-chrome-border) !important;
   position: sticky;
   top: 0;
   z-index: 9999;
@@ -53,8 +51,8 @@ body > header:not(#ta-header-loja),
 }
 
 #ta-header-loja .ta-wrap {
-  max-width: var(--ta-header-max);
-  min-height: var(--ta-header-min-h);
+  max-width: var(--ta-chrome-max);
+  min-height: var(--ta-header-h);
   margin: 0 auto;
   padding: var(--ta-header-pad);
   display: flex;
@@ -67,16 +65,17 @@ body > header:not(#ta-header-loja),
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ta-header-fg) !important;
+  color: var(--ta-chrome-fg) !important;
   text-decoration: none !important;
   white-space: nowrap;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
   line-height: 1;
 }
 
 #ta-header-loja .ta-brand img {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   object-fit: cover;
   display: block;
@@ -91,10 +90,10 @@ body > header:not(#ta-header-loja),
 }
 
 #ta-header-loja .ta-nav a {
-  color: var(--ta-header-fg) !important;
+  color: var(--ta-chrome-link) !important;
   text-decoration: none !important;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   line-height: 1.2;
 }
 
@@ -114,25 +113,25 @@ body > header:not(#ta-header-loja),
 #ta-header-loja .ta-cta {
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: #2568ef !important;
   color: #ffffff !important;
   text-decoration: none !important;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   line-height: 1.1;
 }
 
 #ta-header-loja #loja-theme-toggle {
   display: inline-flex;
   align-items: center;
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
-  color: var(--ta-header-fg);
-  font-size: 0.875rem;
+  color: var(--ta-chrome-fg);
+  font-size: 0.82rem;
   line-height: 1.1;
   cursor: pointer;
 }
@@ -144,16 +143,16 @@ body > header:not(#ta-header-loja),
 
 #loja-footer {
   width: 100% !important;
-  background: var(--ta-footer-bg) !important;
-  color: var(--ta-footer-fg) !important;
-  border-top: 1px solid var(--ta-footer-border) !important;
+  background: var(--ta-chrome-bg) !important;
+  color: var(--ta-chrome-link) !important;
+  border-top: 1px solid var(--ta-chrome-border) !important;
   margin-top: var(--ta-footer-mt) !important;
   padding: var(--ta-footer-pad) !important;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 #loja-footer .loja-footer-inner {
-  max-width: var(--ta-footer-max);
+  max-width: var(--ta-chrome-max);
   margin: 0 auto;
 }
 
@@ -179,15 +178,15 @@ body > header:not(#ta-header-loja),
   color: #f8fafc !important;
   text-decoration: none;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1rem;
   margin-bottom: 10px;
 }
 
 #loja-footer .loja-footer-logo strong { color: #3b82f6; }
 
 #loja-footer .ta-avatar {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   object-fit: cover;
   display: block;
@@ -195,15 +194,16 @@ body > header:not(#ta-header-loja),
 
 #loja-footer .loja-footer-brand p {
   margin: 0;
-  color: #94a3b8;
-  line-height: 1.55;
-  max-width: 300px;
+  color: var(--ta-chrome-muted);
+  line-height: 1.5;
+  max-width: 280px;
+  font-size: 0.84rem;
 }
 
 #loja-footer strong {
   display: block;
   color: #f8fafc;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   margin-bottom: 10px;
 }
 
@@ -214,20 +214,20 @@ body > header:not(#ta-header-loja),
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 
-#loja-footer a { color: #cbd5e1; text-decoration: none; }
+#loja-footer a { color: var(--ta-chrome-link); text-decoration: none; }
 #loja-footer a:hover { color: #60a5fa; }
 
 #loja-footer .loja-footer-copy {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ta-chrome-border);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  color: #94a3b8;
-  font-size: 0.85rem;
+  color: var(--ta-chrome-muted);
+  font-size: 0.8rem;
 }
