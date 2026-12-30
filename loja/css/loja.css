@@ -6,3 +6,7 @@
 .loja-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surface,transparent)}
 .loja-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem;opacity:.85}
 .loja-aviso{font-size:.85rem;opacity:.8;border-left:3px solid var(--blue,#2568ef);padding-left:12px;margin:12px 0}
+
+#ta-header-loja, #ta-header-loja a, #ta-header-loja span { color: #f4f6f8 !important; }
+#ta-header-loja { background: #111317 !important; }
+#ta-header-loja a[aria-current="page"] { color: #60a5fa !important; }
