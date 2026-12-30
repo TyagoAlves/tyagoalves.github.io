@@ -295,3 +295,33 @@ footer#loja-footer .loja-footer-copy {
   outline: 2px solid #93c5fd !important;
   outline-offset: 2px !important;
 }
+
+
+/* loja-cta-fix-v5 */
+.loja-card a.btn,
+.loja-card a.btn:link,
+.loja-card a.btn:visited,
+.loja-card a.btn:hover,
+.loja-card a.btn:active,
+.loja-card .btn.blue {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  background: #2568ef !important;
+  color: #ffffff !important;
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+.loja-card a.btn:hover,
+.loja-card .btn.blue:hover {
+  background: #1d56cc !important;
+}
