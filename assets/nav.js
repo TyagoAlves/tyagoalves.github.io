@@ -70,12 +70,13 @@
       }
       #ta-header-loja .ta-wrap {
         max-width: 1200px;
+        min-height: 58px;
         margin: 0 auto;
-        padding: 12px 20px;
+        padding: 10px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 18px;
+        gap: 24px;
       }
       #ta-header-loja .ta-brand {
         display: inline-flex;
@@ -108,7 +109,7 @@
         font-size: 0.95rem;
         line-height: 1.2;
       }
-      #ta-header-loja .ta-nav a[aria-current="page"] { color: #60a5fa !important; }
+      #ta-header-loja .ta-nav a[aria-current="page"] { color: #ffffff !important; text-decoration: underline !important; text-underline-offset: 6px; }
       #ta-header-loja .ta-actions {
         display: inline-flex;
         align-items: center;
