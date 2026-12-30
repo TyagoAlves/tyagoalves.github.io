@@ -628,3 +628,61 @@ body.dark .loja-card p {
   text-decoration: none !important;
   font-weight: 600 !important;
 }
+
+
+/* loja-chips-v2: pills limpos, contador discreto e estado ativo */
+#loja-categorias-chips.loja-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#loja-categorias-chips .loja-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#loja-categorias-chips .loja-chip span {
+  opacity: 1 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.07);
+  color: #475569;
+}
+#loja-categorias-chips .loja-chip:hover,
+#loja-categorias-chips .loja-chip[aria-current="page"],
+#loja-categorias-chips .loja-chip.is-active {
+  background: #2568ef;
+  border-color: #2568ef;
+  color: #ffffff;
+}
+#loja-categorias-chips .loja-chip:hover span,
+#loja-categorias-chips .loja-chip[aria-current="page"] span,
+#loja-categorias-chips .loja-chip.is-active span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+html[data-theme="dark"] #loja-categorias-chips .loja-chip,
+body.dark #loja-categorias-chips .loja-chip {
+  background: #141a26;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+html[data-theme="dark"] #loja-categorias-chips .loja-chip span,
+body.dark #loja-categorias-chips .loja-chip span {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
