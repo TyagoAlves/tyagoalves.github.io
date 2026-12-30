@@ -34,4 +34,9 @@
   <url><loc>https://tyagoalves.github.io/loja/e-books/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/loja/scripts/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/loja/outros/</loc><lastmod>2026-12-30</lastmod></url>
+  <url>
+    <loc>https://tyagoalves.github.io/wintools/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
