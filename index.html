@@ -349,6 +349,9 @@
             loading="eager"
             fetchpriority="high"
           >
+          <div class="hero-progress" aria-hidden="true">
+            <div class="hero-progress-bar" id="hero-progress-bar"></div>
+          </div>
         </div>
         <p class="hero-desc" id="hero-desc">Painel financeiro pessoal no navegador para acompanhar saldo, contas do mês e cartões sem depender de servidor.</p>
         <div class="hero-meta-row" id="hero-meta">Por Tyago Alves · 30/12/2026</div>
@@ -1110,8 +1113,11 @@
     var actionsEl = document.getElementById("hero-actions");
     var counterEl = document.getElementById("hero-counter");
     var dotsEl = document.getElementById("hero-dots");
+    var progressBar = document.getElementById("hero-progress-bar");
 
     if (box && img && HERO_PROJECTS.length) {
+      var AUTOPLAY_MS = 5500;
+      var MANUAL_PAUSE_MS = 10000;
       var idx = 0;
       var renderSeq = 0;
       var isHovered = false;
@@ -1119,34 +1125,88 @@
       var isTouched = false;
       var touchTimer = null;
       var manualPauseUntil = 0;
+      var manualResumeTimer = null;
       var autoplayTimer = null;
+      var remainingMs = AUTOPLAY_MS;
+      var cycleStartedAt = 0;
+      var wasPaused = false;
 
       function fmt(n) {
         return String(n + 1).padStart(2, "0") + " / " + String(HERO_PROJECTS.length).padStart(2, "0");
       }
 
-      function updatePauseAttr() {
-        var paused = isHovered || isFocused || isTouched || Date.now() < manualPauseUntil || document.hidden;
+      function isCurrentlyPaused() {
+        return isHovered || isFocused || isTouched || Date.now() < manualPauseUntil || document.hidden;
+      }
+
+      function restartProgressBar() {
+        if (!progressBar) return;
+        progressBar.classList.remove("is-running");
+        void progressBar.offsetWidth;
+        progressBar.classList.add("is-running");
+      }
+
+      function startTimer(ms) {
+        if (autoplayTimer) clearTimeout(autoplayTimer);
+        cycleStartedAt = Date.now();
+        autoplayTimer = setTimeout(function () {
+          autoplayTimer = null;
+          if (isCurrentlyPaused()) {
+            syncPauseState();
+            return;
+          }
+          render(idx + 1, true);
+          resetCycle();
+        }, Math.max(50, ms));
+      }
+
+      function resetCycle() {
+        remainingMs = AUTOPLAY_MS;
+        restartProgressBar();
+        var paused = isCurrentlyPaused();
         box.dataset.paused = paused ? "1" : "0";
-        return paused;
+        wasPaused = paused;
+        if (paused) {
+          if (autoplayTimer) {
+            clearTimeout(autoplayTimer);
+            autoplayTimer = null;
+          }
+        } else {
+          startTimer(remainingMs);
+        }
+      }
+
+      function syncPauseState() {
+        var paused = isCurrentlyPaused();
+        box.dataset.paused = paused ? "1" : "0";
+        if (paused && !wasPaused) {
+          if (autoplayTimer) {
+            clearTimeout(autoplayTimer);
+            autoplayTimer = null;
+          }
+          if (cycleStartedAt > 0) {
+            remainingMs = Math.max(0, remainingMs - (Date.now() - cycleStartedAt));
+          }
+        } else if (!paused && wasPaused) {
+          if (remainingMs <= 50) {
+            render(idx + 1, true);
+            resetCycle();
+            return;
+          }
+          startTimer(remainingMs);
+        }
+        wasPaused = paused;
       }
 
       function pauseAfterManual() {
-        manualPauseUntil = Date.now() + 15000;
-        updatePauseAttr();
-        scheduleAutoplay();
-      }
-
-      function scheduleAutoplay() {
-        if (autoplayTimer) clearTimeout(autoplayTimer);
-        autoplayTimer = setTimeout(function tick() {
-          if (updatePauseAttr()) {
-            autoplayTimer = setTimeout(tick, 1000);
-            return;
-          }
-          render(idx + 1, false);
-          scheduleAutoplay();
-        }, 8500);
+        manualPauseUntil = Date.now() + MANUAL_PAUSE_MS;
+        if (manualResumeTimer) clearTimeout(manualResumeTimer);
+        resetCycle();
+        manualResumeTimer = setTimeout(function () {
+          manualResumeTimer = null;
+          manualPauseUntil = 0;
+          syncPauseState();
+        }, MANUAL_PAUSE_MS + 20);
       }
 
       if (dotsEl) {
@@ -1228,7 +1288,7 @@
       }
 
       render(0, false);
-      scheduleAutoplay();
+      resetCycle();
 
       var prevBtn = document.getElementById("hero-prev");
       var nextBtn = document.getElementById("hero-next");
@@ -1259,20 +1319,20 @@
 
       box.addEventListener("mouseenter", function () {
         isHovered = true;
-        updatePauseAttr();
+        syncPauseState();
       });
       box.addEventListener("mouseleave", function () {
         isHovered = false;
-        updatePauseAttr();
+        syncPauseState();
       });
       box.addEventListener("focusin", function () {
         isFocused = true;
-        updatePauseAttr();
+        syncPauseState();
       });
       box.addEventListener("focusout", function (e) {
         if (!box.contains(e.relatedTarget)) {
           isFocused = false;
-          updatePauseAttr();
+          syncPauseState();
         }
       });
 
@@ -1280,7 +1340,7 @@
       box.addEventListener("touchstart", function (e) {
         if (touchTimer) clearTimeout(touchTimer);
         isTouched = true;
-        updatePauseAttr();
+        syncPauseState();
         if (e.changedTouches && e.changedTouches[0]) {
           touchStartX = e.changedTouches[0].clientX;
         }
@@ -1296,14 +1356,15 @@
         if (touchTimer) clearTimeout(touchTimer);
         touchTimer = setTimeout(function () {
           isTouched = false;
-          updatePauseAttr();
+          syncPauseState();
         }, 3000);
       }, { passive: true });
       box.addEventListener("touchcancel", function () {
         if (touchTimer) clearTimeout(touchTimer);
         isTouched = false;
-        updatePauseAttr();
+        syncPauseState();
       }, { passive: true });
+      document.addEventListener("visibilitychange", syncPauseState);
     }
 
     /* 2. Busca no topo + Filtro único unificado (Itens 6 e 7) */

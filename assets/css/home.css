@@ -293,6 +293,34 @@
     transition:opacity 0.65s ease;
   }
   .hero-frame img.is-fading{opacity:0}
+  .hero-progress{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:2px;
+    background:rgba(148,163,184,.22);
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .hero-progress-bar{
+    height:100%;
+    width:100%;
+    background:var(--blue);
+    transform-origin:left center;
+    transform:scaleX(0);
+    will-change:transform;
+  }
+  .hero-progress-bar.is-running{
+    animation:heroProgressFill 5500ms linear forwards;
+  }
+  #hero-carousel[data-paused="1"] .hero-progress-bar{
+    animation-play-state:paused;
+  }
+  @keyframes heroProgressFill{
+    from{transform:scaleX(0)}
+    to{transform:scaleX(1)}
+  }
   .hero-desc{margin:0;font-size:1.02rem;color:var(--sub)}
   .hero-meta-row{
     display:flex;
