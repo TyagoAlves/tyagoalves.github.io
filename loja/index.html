@@ -40,24 +40,45 @@
 <script id="loja-nav-sync">
 (() => {
   const href = "/loja/";
-  const inject = () => {
-    const host = document.getElementById("site-navbar");
-    if (!host) return;
-    const nav = host.querySelector("nav") || host;
-    if (nav.querySelector('a[href*="/loja/"], a[href="loja/"], a[href="../loja/"], a[href="../../loja/"]')) return;
+  const ensureLink = (container, isFooter = false) => {
+    if (!container) return;
+    if (container.querySelector('a[href*="/loja/"], a[href="loja/"], a[href="../loja/"], a[href="../../loja/"]')) return;
     const a = document.createElement("a");
     a.href = href;
     a.textContent = "Loja";
-    a.dataset.key = "loja";
-    if (location.pathname.startsWith("/loja")) a.setAttribute("aria-current", "page");
-    nav.appendChild(a);
+    if (!isFooter) {
+      a.dataset.key = "loja";
+      if (location.pathname.startsWith("/loja")) a.setAttribute("aria-current", "page");
+    }
+    container.appendChild(a);
   };
-  const host = document.getElementById("site-navbar");
-  if (host) {
-    new MutationObserver(inject).observe(host, { childList: true, subtree: true });
-  }
-  document.addEventListener("DOMContentLoaded", inject);
-  setTimeout(inject, 300);
+
+  const sync = () => {
+    const host = document.getElementById("site-navbar");
+    const nav = (host && (host.querySelector("nav") || host)) || document.querySelector("header nav, .ta-nav");
+    ensureLink(nav, false);
+
+    const footerNavCol = Array.from(document.querySelectorAll("footer h2, footer h3, footer h4"))
+      .find((el) => /navega/i.test(el.textContent || ""))?.parentElement;
+    const footerList = footerNavCol && (footerNavCol.querySelector("ul, nav") || footerNavCol);
+    if (footerList && footerList.tagName === "UL") {
+      if (!footerList.querySelector('a[href*="/loja/"]')) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = "Loja";
+        li.appendChild(a);
+        footerList.appendChild(li);
+      }
+    } else {
+      ensureLink(footerList, true);
+    }
+  };
+
+  const obs = new MutationObserver(sync);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  for (const d of [0, 120, 400, 1000, 2000]) setTimeout(sync, d);
+  window.addEventListener("load", sync);
 })();
 </script>
 </body>
