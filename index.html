@@ -885,5 +885,49 @@
 
 
 
+
+<script id="global-proj-search">
+(function () {
+  function norm(v) {
+    return (v || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function initSearch() {
+    var input = document.querySelector("#proj-search, input[type='search'], [data-proj-search]");
+    var section = document.querySelector("#projetos") || document.body;
+    var cards = Array.from(document.querySelectorAll(".proj-card, #projetos article, .project-card"));
+    if (!input || !cards.length) return;
+
+    var emptyEl = document.getElementById("proj-search-empty");
+    if (!emptyEl) {
+      emptyEl = document.createElement("p");
+      emptyEl.id = "proj-search-empty";
+      emptyEl.textContent = "Nenhum projeto encontrado";
+      emptyEl.style.display = "none";
+      emptyEl.style.padding = "16px 0";
+      input.insertAdjacentElement("afterend", emptyEl);
+    }
+
+    function applyFilter() {
+      var q = norm(input.value);
+      var visible = 0;
+      cards.forEach(function (card) {
+        var match = !q || norm(card.textContent).indexOf(q) !== -1;
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      emptyEl.style.display = visible === 0 ? "" : "none";
+    }
+
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("search", applyFilter);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSearch);
+  } else {
+    initSearch();
+  }
+})();
+</script>
+
 </body>
 </html>
