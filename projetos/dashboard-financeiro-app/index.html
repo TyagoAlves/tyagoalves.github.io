@@ -20,12 +20,6 @@
 <link rel="stylesheet" href="../../assets/theme.css?v=7">
 <link rel="stylesheet" href="../../assets/portal.css?v=1">
 <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-<style>
-  .ventoy-spec { width:100%; border-collapse:collapse; margin:16px 0 24px; }
-  .ventoy-spec th, .ventoy-spec td { border:1px solid var(--border, #334155); padding:10px 12px; text-align:left; }
-  .ventoy-spec th { width:200px; opacity:.85; }
-  .ventoy-note { padding:14px 16px; border-left:3px solid var(--accent, #2563eb); background:rgba(37,99,235,.08); border-radius:6px; margin:16px 0; }
-</style>
 </head>
 <body>
 
@@ -42,33 +36,54 @@
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
         <span>30/12/2026</span><span class="sep">•</span>
-        <span>HTML · CSS · JS · localStorage</span>
+        <span>v1.0.0</span><span class="sep">•</span>
+        <span>Web · localStorage</span>
       </div>
 
-      <div class="hero-actions" style="margin:18px 0 22px;">
-        <a class="btn blue" href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">💳 Abrir app ao vivo</a>
-        <a class="btn ghost" href="https://github.com/TyagoAlves/dashboard-financeiro-app" target="_blank" rel="noopener">Ver código no GitHub</a>
-      </div>
-
-      <div class="ventoy-note">
-        <strong>Resumo rápido:</strong> aplicação web estática pronta para uso imediato no navegador, sem cadastro, sem backend e com persistência em <code>localStorage</code>.
-      </div>
-
-      <h2>Ficha técnica</h2>
-      <table class="ventoy-spec">
-        <tr><th>Projeto</th><td>Dashboard Financeiro App</td></tr>
-        <tr><th>Stack</th><td>HTML · CSS · JS · localStorage</td></tr>
-        <tr><th>Armazenamento</th><td>Local no navegador (<code>localStorage</code>)</td></tr>
-        <tr><th>Demo / Pages</th><td><a href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">tyagoalves.github.io/dashboard-financeiro-app/</a></td></tr>
-        <tr><th>Repositório</th><td><a href="https://github.com/TyagoAlves/dashboard-financeiro-app" target="_blank" rel="noopener">github.com/TyagoAlves/dashboard-financeiro-app</a></td></tr>
-      </table>
-
-      <h2>Como usar e cuidados</h2>
+      <h2>O que o projeto resolve</h2>
+      <p>Aplicativo financeiro pessoal para lançar entradas e saídas, acompanhar totais recalculados na hora e manter tudo salvo localmente no navegador.</p>
       <ul>
-        <li>Abra o app ao vivo para começar a registrar dados no perfil atual do navegador.</li>
-        <li>Como não há banco remoto, evite limpar os dados do site sem exportar ou anotar registros importantes.</li>
+        <li>Cadastro rápido de receitas e despesas com atualização imediata dos totais.</li>
+        <li>Interface leve voltada ao uso diário direto no desktop ou mobile.</li>
+        <li>Dados isolados no navegador sem envio para servidores externos.</li>
       </ul>
+
+      <h2>Armazenamento e privacidade</h2>
+      <p>Todo o estado fica salvo em <code>localStorage</code> no navegador atual, sem servidor intermediário. Antes de limpar os dados do site em definitivo, exporte ou anote registros importantes.</p>
     </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <dl class="spec-list">
+          <div><dt>Categoria</dt><dd>Finanças & Web</dd></div>
+          <div><dt>Linguagem</dt><dd>HTML · JS</dd></div>
+          <div><dt>Dados</dt><dd>localStorage</dd></div>
+          <div><dt>Versão</dt><dd>v1.0.0</dd></div>
+          <div><dt>Licença</dt><dd>MIT (Open Source)</dd></div>
+        </dl>
+        <div class="tags" style="margin:12px 0 14px;display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge">Entradas/Saídas</span>
+          <span class="badge">localStorage</span>
+          <span class="badge">Web App</span>
+          <span class="badge">Sem backend</span>
+        </div>
+        <div class="hero-actions" style="display:flex;flex-direction:column;gap:8px;">
+          <a class="btn blue" href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">Abrir app ao vivo</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/dashboard-financeiro-app" target="_blank" rel="noopener">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <div class="side-links">
+          <a href="../dashboard-financeiro/"><strong>Dashboard Financeiro</strong><span>Finanças & Web · HTML · JS</span></a>
+          <a href="../planos-para-2027/"><strong>Planos para 2027</strong><span>Planejamento & Estudos · HTML · JS</span></a>
+          <a href="../quadro-kanban-de-atividades/"><strong>Quadro Kanban de Atividades</strong><span>Produtividade & Web · HTML · JS</span></a>
+          <a href="../tiktok-gadgets-conteudo/"><strong>TikTok Gadgets Conteúdo</strong><span>Conteúdo & Social · HTML · JS</span></a>
+        </div>
+      </div>
+    </aside>
   </div>
 </div>
 
