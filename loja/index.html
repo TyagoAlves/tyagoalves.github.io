@@ -2,128 +2,322 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Loja — Tyago Alves</title>
-  <meta name="description" content="Ferramentas, templates, curadoria de afiliados e recursos técnicos de Tyago Alves.">
-  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-  <link rel="stylesheet" href="css/loja.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja — Tyago Alves | Cursos, Templates, Utilitários, Curadoria e Serviços</title>
+  <meta name="description" content="Loja oficial de Tyago Alves: cursos, e-books, templates estáticos, scripts, softwares offline, curadoria de setup dev e serviços sob medida em Linux.">
+  <link rel="canonical" href="https://tyagoalves.github.io/loja/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Loja — Tyago Alves">
+  <meta property="og:description" content="Cursos, templates web local-first, pacotes de scripts, utilitários offline, curadoria de setup dev e serviço de setup Linux sob medida.">
+  <meta property="og:url" content="https://tyagoalves.github.io/loja/">
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/servico-setup-linux.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
+  <link rel="stylesheet" href="css/loja.css">
 </head>
-<body>
-  <div id="site-navbar" data-shared-nav="1">
-  <header class="ta-site ta-loja-header" id="ta-header-loja">
-    <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
-      <a class="ta-brand" href="../" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
-        <span>Tyago<strong>Alves</strong></span>
-      </a>
-      <nav class="ta-nav" aria-label="Navegação principal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="../loja/">Loja</a>
-        <a href="../projetos/">Projetos</a>
-        <a href="../guias/">Guias</a>
-        <a href="../sobre/">Sobre</a>
-      </nav>
-      <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <a class="btn blue" href="../loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
-        <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
+<body class="loja-page">
+  <div id="site-navbar"></div>
+
+  <!-- 1. Barra de busca da loja + atalhos rápidos por frente -->
+  <section class="loja-topbar" aria-label="Busca e frentes da loja">
+    <div class="loja-wrap">
+      <div class="loja-search-shell">
+        <form class="loja-search-form" id="loja-search-form" role="search" aria-label="Buscar na loja">
+          <span class="loja-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            id="loja-busca"
+            class="loja-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Buscar cursos, e-book, templates, scripts, periféricos ou serviços Linux..."
+            aria-label="Buscar itens na loja">
+          <button type="button" id="loja-busca-limpar" class="loja-search-clear" hidden aria-label="Limpar busca">Limpar</button>
+          <button type="submit" class="loja-btn loja-btn--primary loja-search-submit">Buscar</button>
+        </form>
+
+        <div class="loja-quick-fronts" id="loja-quick-fronts" role="group" aria-label="Atalhos rápidos de frente">
+          <button type="button" class="loja-pill is-active" data-front="Todos" aria-pressed="true">Todos</button>
+          <button type="button" class="loja-pill" data-front="Cursos" aria-pressed="false">Cursos</button>
+          <button type="button" class="loja-pill" data-front="Sites" aria-pressed="false">Sites</button>
+          <button type="button" class="loja-pill" data-front="Produtos" aria-pressed="false">Produtos</button>
+          <button type="button" class="loja-pill" data-front="Objetos" aria-pressed="false">Objetos</button>
+          <button type="button" class="loja-pill" data-front="Serviços" aria-pressed="false">Serviços</button>
+        </div>
       </div>
     </div>
-  </header>
-</div>
-  <main class="wrap loja-vitrine">
-    <section class="loja-hero" aria-labelledby="loja-hero-title">
-      <div>
-        <p class="loja-kicker">Tyago Store · Curadoria &amp; Ferramentas</p>
-        <h1 id="loja-hero-title">Ferramentas e recursos para criar melhor</h1>
-        <p class="loja-lead">Templates, utilitários, guias técnicos e indicações testadas na prática — sem expor arquivos pagos ou cobranças no repositório.</p>
-      </div>
-      <div class="loja-hero-busca">
-        <input id="loja-busca" type="search" placeholder="Buscar templates, scripts, cursos ou afiliados..." aria-label="Buscar na loja">
-      </div>
-    </section>
+  </section>
 
-    <section class="loja-sec" aria-label="Destaques">
-      <div class="loja-sec-head">
-        <h2>Em destaque</h2>
-      </div>
-      <div class="loja-grid loja-grid--destaque" id="loja-destaques"></div>
-    </section>
-
-    <section class="loja-sec" aria-label="Categorias">
-      <div class="loja-sec-head">
-        <h2>Categorias</h2>
-      </div>
-      <div class="loja-chips" id="loja-categorias-chips">
-        <a class="loja-chip" href="ferramentas-e-templates-web/">Templates</a>
-        <a class="loja-chip" href="softwares/">Ferramentas</a>
-        <a class="loja-chip" href="cursos/">Cursos</a>
-        <a class="loja-chip" href="e-books/">E-books</a>
-        <a class="loja-chip" href="scripts/">Scripts</a>
-        <a class="loja-chip" href="produtos-fisicos/">Setups</a>
-      </div>
-    </section>
-
-    <section class="loja-sec" aria-label="Produtos recomendados">
-      <div class="loja-sec-head">
-        <h2>Recomendados</h2>
-      </div>
-      <div class="loja-grid" id="loja-recomendados"></div>
-    </section>
-
-    <section class="loja-sec" id="loja-catalogo" aria-label="Catálogo completo">
-      <div class="loja-sec-head">
-        <h2>Catálogo completo</h2>
-      </div>
-      <details class="loja-filtros-box" open>
-        <summary class="loja-filtros-toggle">Filtros e origem</summary>
-        <div class="loja-head">
-          <div class="loja-filtros" id="loja-filtros">
-            <button type="button" class="btn ghost" data-tipo="todos">Todos</button>
-            <button type="button" class="btn ghost" data-tipo="proprio">Projetos &amp; Templates</button>
-            <button type="button" class="btn ghost" data-tipo="afiliado">Afiliados</button>
-            
-            <button type="button" class="btn ghost" data-modelo="pago">Pago</button>
+  <main class="loja-wrap loja-main">
+    <!-- 2. Carrossel gigantesco (5 slides — uma frente por slide) -->
+    <section class="loja-section" aria-label="Destaques em carrossel">
+      <div class="loja-carousel" id="loja-carrossel" aria-roledescription="carousel" aria-label="Vitrine principal das 5 frentes da loja">
+        <div class="loja-carousel-viewport">
+          <div class="loja-carousel-track" id="loja-carousel-track" aria-live="polite">
+            <article class="loja-slide">
+              <div class="loja-slide-media">
+                <img src="assets/curso-linux-automacao.png" alt="Capa do Curso Prático de Linux, Terminal e Automação no Dia a Dia" width="1280" height="720" loading="eager">
+              </div>
+              <div class="loja-slide-body">
+                <div class="loja-slide-badges">
+                  <span class="loja-badge loja-badge--feat">Cursos</span>
+                  <span class="loja-badge loja-badge--aff">Curadoria · Afiliado</span>
+                </div>
+                <h1 class="loja-slide-title">Curso Prático: Linux, Terminal &amp; Automação no Dia a Dia</h1>
+                <p class="loja-slide-desc">Trilha mão na massa para dominar terminal Linux, shell scripting, SSH e automação de rotinas reais.</p>
+                <div class="loja-slide-price-wrap">
+                  <span class="loja-slide-price">a partir de R$ 97,00</span>
+                  <span class="loja-slide-installment">em até 6x sem juros na plataforma parceira</span>
+                </div>
+                <div class="loja-slide-actions">
+                  <a class="loja-btn loja-btn--primary" href="cursos/">Ver detalhes</a>
+                  <a class="loja-btn loja-btn--secondary" href="#catalogo">Explorar catálogo</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </details>
+        <button type="button" class="loja-carousel-arrow loja-carousel-arrow--prev" id="loja-carousel-prev" aria-label="Slide anterior">&#8249;</button>
+        <button type="button" class="loja-carousel-arrow loja-carousel-arrow--next" id="loja-carousel-next" aria-label="Próximo slide">&#8250;</button>
+        <div class="loja-carousel-footer">
+          <div class="loja-carousel-dots" id="loja-carousel-dots" role="tablist" aria-label="Selecionar destaque do carrossel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Faixa de confiança -->
+    <section class="loja-section" id="confianca" aria-label="Compromissos da loja">
+      <div class="loja-trust-grid">
+        <div class="loja-trust-card">
+          <span class="loja-trust-icon" aria-hidden="true">R$</span>
+          <div>
+            <h3>Pagamento transparente</h3>
+            <p>Pix e cartão sob combinação nos itens próprios; nos afiliados, checkout oficial na loja parceira.</p>
+          </div>
+        </div>
+        <div class="loja-trust-card">
+          <span class="loja-trust-icon" aria-hidden="true">⚡</span>
+          <div>
+            <h3>Entrega combinada</h3>
+            <p>Download digital após confirmação do pagamento ou prazo fechado previamente em serviços.</p>
+          </div>
+        </div>
+        <div class="loja-trust-card">
+          <span class="loja-trust-icon" aria-hidden="true">✓</span>
+          <div>
+            <h3>Garantia e reembolso</h3>
+            <p>Condições de garantia, suporte inicial e reembolso combinados com clareza antes de fechar.</p>
+          </div>
+        </div>
+        <div class="loja-trust-card">
+          <span class="loja-trust-icon" aria-hidden="true">@</span>
+          <div>
+            <h3>Atendimento direto</h3>
+            <p>Fale direto com Tyago por e-mail ou página Contato · resposta em até 1 dia útil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Categorias em cartões (5 frentes) -->
+    <section class="loja-section" id="categorias" aria-labelledby="cat-heading">
+      <div class="loja-sec-head">
+        <div>
+          <h2 class="loja-sec-title" id="cat-heading">Explore por frente</h2>
+          <p class="loja-sec-sub">Clique em uma categoria para filtrar o catálogo completo logo abaixo.</p>
+        </div>
+      </div>
+      <div class="loja-cat-grid" id="loja-cat-grid"></div>
+    </section>
+
+    <!-- 5. Ofertas em destaque -->
+    <section class="loja-section" id="destaques" aria-labelledby="destaques-heading">
+      <div class="loja-sec-head">
+        <div>
+          <h2 class="loja-sec-title" id="destaques-heading">Ofertas em destaque</h2>
+          <p class="loja-sec-sub">Os itens mais procurados da loja, com preço claro e página detalhada.</p>
+        </div>
+      </div>
+      <div class="loja-featured-grid" id="loja-destaques-grid"></div>
+    </section>
+
+    <!-- 6. Grade única do catálogo completo -->
+    <section class="loja-section" id="catalogo" aria-labelledby="catalogo-heading">
+      <div class="loja-sec-head">
+        <div>
+          <h2 class="loja-sec-title" id="catalogo-heading">Catálogo completo</h2>
+          <p class="loja-sec-sub">Todos os cursos, templates, produtos digitais, curadorias e serviços em um único lugar.</p>
+        </div>
+      </div>
+
+      <div class="loja-catalog-bar">
+        <div class="loja-filter-row">
+          <div class="loja-filter-group" id="loja-front-filters" role="group" aria-label="Filtrar por frente">
+            <span class="loja-filter-label">Frente:</span>
+            <button type="button" class="loja-pill is-active" data-front="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="loja-pill" data-front="Cursos" aria-pressed="false">Cursos</button>
+            <button type="button" class="loja-pill" data-front="Sites" aria-pressed="false">Sites</button>
+            <button type="button" class="loja-pill" data-front="Produtos" aria-pressed="false">Produtos</button>
+            <button type="button" class="loja-pill" data-front="Objetos" aria-pressed="false">Objetos</button>
+            <button type="button" class="loja-pill" data-front="Serviços" aria-pressed="false">Serviços</button>
+          </div>
+        </div>
+
+        <div class="loja-filter-row">
+          <div class="loja-filter-group" id="loja-origin-filters" role="group" aria-label="Filtrar por origem">
+            <span class="loja-filter-label">Origem:</span>
+            <button type="button" class="loja-pill is-active" data-origin="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="loja-pill" data-origin="proprio" aria-pressed="false">Próprios</button>
+            <button type="button" class="loja-pill" data-origin="afiliado" aria-pressed="false">Afiliados</button>
+          </div>
+
+          <div class="loja-sort-wrap">
+            <label for="loja-ordenar" class="loja-filter-label">Ordenar:</label>
+            <select id="loja-ordenar" class="loja-select" aria-label="Ordenar catálogo">
+              <option value="relevancia">Relevância</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="loja-results-bar">
+          <span id="loja-contador" aria-live="polite">Carregando catálogo...</span>
+          <button type="button" id="loja-limpar-filtros" class="loja-btn loja-btn--ghost loja-btn--sm" hidden>Limpar filtros</button>
+        </div>
+      </div>
+
       <div class="loja-grid" id="loja-grid"></div>
     </section>
 
-    <section class="loja-sec" aria-label="Curadoria de afiliados">
-      <div class="loja-sec-head">
-        <h2>Curadoria de afiliados</h2>
+    <!-- 7. Bloco de serviços -->
+    <section class="loja-section" id="servicos" aria-labelledby="servicos-heading">
+      <div class="loja-service-box">
+        <div>
+          <span class="loja-badge loja-badge--own">Serviço sob medida</span>
+          <h2 id="servicos-heading">Setup Linux, Tiling &amp; Automação para sua estação</h2>
+          <p class="loja-lead">Quer sua máquina Linux configurada com desempenho, múltiplos monitores calibrados, backups automáticos e fluxo de desenvolvimento pronto sem perder semanas testando ajustes?</p>
+          <ul class="loja-service-list">
+            <li><strong>Diagnóstico completo:</strong> avaliação de hardware, distro (Ubuntu, Zorin, Debian, Fedora ou Arch) e rotina de trabalho.</li>
+            <li><strong>Ambiente otimizado:</strong> configuração de tiling (i3wm ou GNOME), atalhos produtivos, vídeo/EDID e drivers.</li>
+            <li><strong>Automação e backup:</strong> dotfiles versionados, rotinas de backup local-first e scripts de suporte.</li>
+            <li><strong>Entrega documentada:</strong> guia do que foi configurado e suporte inicial pós-entrega.</li>
+          </ul>
+          <p class="loja-card-sla">Canal oficial: <strong>E-mail / página Contato · resposta em até 1 dia útil</strong>.</p>
+        </div>
+
+        <div class="loja-service-side">
+          <div>
+            <span class="loja-filter-label">Investimento inicial</span>
+            <div class="loja-service-price">a partir de R$ 249,00</div>
+            <span class="loja-card-installment">Pix ou cartão · orçamento fechado antes de iniciar</span>
+          </div>
+          <ul class="loja-service-facts">
+            <li><span>Atendimento presencial</span><strong>Brasília, DF</strong></li>
+            <li><span>Atendimento remoto</span><strong>Todo o Brasil</strong></li>
+            <li><span>Prazo estimado</span><strong>2 a 7 dias úteis</strong></li>
+            <li><span>Canal e SLA</span><strong>Contato · até 1 dia útil</strong></li>
+          </ul>
+          <a class="loja-btn loja-btn--primary" href="../contato/?item=setups-e-automacao-linux">Pedir orçamento</a>
+          <a class="loja-btn loja-btn--secondary" href="setups-e-automacao-linux/">Ver detalhes do serviço</a>
+        </div>
       </div>
-      <p class="loja-aviso">Itens de terceiros podem conter links de afiliado. Arquivos pagos e cobranças próprias não ficam expostos no repositório estático.</p>
-      <div class="loja-grid" id="loja-afiliados"></div>
+    </section>
+
+    <!-- 8. Como funciona em 3 passos -->
+    <section class="loja-section" id="como-funciona" aria-labelledby="passos-heading">
+      <div class="loja-sec-head">
+        <div>
+          <h2 class="loja-sec-title" id="passos-heading">Como funciona</h2>
+          <p class="loja-sec-sub">Processo simples, direto e sem surpresas — do primeiro contato à entrega.</p>
+        </div>
+      </div>
+      <div class="loja-steps-grid">
+        <article class="loja-step-card">
+          <span class="loja-step-num">1</span>
+          <h3>Escolha e alinhamento</h3>
+          <p>Explore o catálogo, confira o escopo na página de detalhes e envie sua solicitação pelo canal oficial (página Contato ou e-mail). Respondemos em até 1 dia útil.</p>
+        </article>
+        <article class="loja-step-card">
+          <span class="loja-step-num">2</span>
+          <h3>Pagamento via Pix ou cartão</h3>
+          <p>Nos itens próprios e serviços, valor, prazo e forma de pagamento (Pix ou cartão) são confirmados antes de iniciar. Nos itens afiliados, a compra é concluída diretamente na loja parceira.</p>
+        </article>
+        <article class="loja-step-card">
+          <span class="loja-step-num">3</span>
+          <h3>Entrega, garantia e reembolso</h3>
+          <p>Produtos digitais são entregues após confirmação do pagamento; serviços seguem o prazo alinhado (2 a 7 dias úteis). Regras de garantia e reembolso ficam combinadas antes de fechar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. FAQ e contato direto -->
+    <section class="loja-section" id="faq-contato" aria-labelledby="faq-heading">
+      <div class="loja-sec-head">
+        <div>
+          <h2 class="loja-sec-title" id="faq-heading">Perguntas frequentes e contato direto</h2>
+          <p class="loja-sec-sub">Transparência total sobre pagamentos, entregas, afiliados e atendimento.</p>
+        </div>
+      </div>
+
+      <div class="loja-faq-grid">
+        <div class="loja-faq-list">
+          <details class="faq-item">
+            <summary>Como funciona o pagamento nos produtos próprios e serviços?</summary>
+            <p>O pagamento é combinado diretamente após a solicitação via página Contato ou e-mail, aceitando Pix ou cartão de acordo com as condições informadas em cada item. Nenhuma cobrança é feita sem confirmação prévia do escopo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como recebo os arquivos digitais depois de confirmar?</summary>
+            <p>Como este portal é estático e não expõe arquivos pagos no repositório público, o link privado de acesso/download (PDF, Markdown, código-fonte ou pacote ZIP) é enviado diretamente por e-mail assim que o pagamento é confirmado.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O que significa o selo “Curadoria · Afiliado”?</summary>
+            <p>Significa que o item (curso parceiro ou produto físico) é vendido e entregue por uma loja parceira externa. Se você comprar pela indicação, podemos receber uma pequena comissão sem nenhum acréscimo no valor pago por você.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais são as regras de garantia e reembolso?</summary>
+            <p>Nos itens próprios e serviços sob medida, o prazo de suporte, garantia e política de reembolso são confirmados por escrito antes do pagamento. Nos itens afiliados, valem integralmente a garantia e o prazo de devolução da plataforma ou loja parceira.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O serviço de Setup Linux atende fora de Brasília?</summary>
+            <p>Sim! O atendimento é presencial em Brasília, DF (sob agendamento) e remoto para todo o Brasil via chamada e acesso acompanhado, com prazo típico de 2 a 7 dias úteis.</p>
+          </details>
+        </div>
+
+        <aside class="loja-contact-card" aria-label="Contato direto da loja">
+          <h3>Precisa tirar uma dúvida antes de escolher?</h3>
+          <p>Fale direto com Tyago Alves para confirmar compatibilidade, pedir link da curadoria ou solicitar orçamento sob medida.</p>
+          <div class="loja-contact-meta">
+            <div><strong>Canal oficial:</strong> Página Contato ou E-mail</div>
+            <div><strong>E-mail:</strong> tyagoalvesds@outlook.com.br</div>
+            <div><strong>Prazo de resposta:</strong> em até 1 dia útil</div>
+            <div><strong>Atendimento:</strong> Brasília-DF e remoto (Brasil)</div>
+          </div>
+          <a class="loja-btn loja-btn--primary" href="../contato/">Abrir página Contato</a>
+          <a class="loja-btn loja-btn--secondary" href="mailto:tyagoalvesds@outlook.com.br?subject=D%C3%BAvida%20sobre%20a%20Loja%20Tyago%20Alves">Enviar e-mail direto</a>
+        </aside>
+      </div>
     </section>
   </main>
+
   <footer id="loja-footer"></footer>
-  <script src="js/loja.js"></script>
-  <script src="../assets/theme.js"></script>
 
-
-<script>
-  (() => {
-    const syncHdr = () => {
-      const host = document.getElementById("site-navbar");
-      if (!host) return;
-      if (typeof window.__taRenderNav === "function") {
-        try { window.__taRenderNav(); } catch (_) {}
-      }
-      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
-      if (hdr) {
-        hdr.style.setProperty("display", "block", "important");
-        hdr.style.setProperty("visibility", "visible", "important");
-        hdr.style.setProperty("opacity", "1", "important");
-      }
-    };
-    document.addEventListener("DOMContentLoaded", syncHdr);
-    window.addEventListener("load", syncHdr);
-    setTimeout(syncHdr, 250);
-  })();
-  </script>
-  <script src="../assets/nav.js"></script>
-  <script defer src="../assets/theme-prints.js"></script>
+  <script src="js/loja.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
 </body>
 </html>

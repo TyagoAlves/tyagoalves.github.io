@@ -9,7 +9,7 @@
 <script>
   (function () {
     try {
-      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
       var theme = (saved === "light" || saved === "dark") ? saved : "dark";
       document.documentElement.setAttribute("data-theme", theme);
     } catch (e) {
@@ -18,8 +18,6 @@
   })();
 </script>
 <link rel="stylesheet" href="../../assets/theme.css?v=7">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-
 <style id="portal-local-fix">
   .hero-carousel-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -237,12 +235,7 @@ xrandr --query | grep " connected"
   </div>
 </div>
 
-<div id="site-footer"></div>
-
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
-
-<div class="wrap" style="margin:18px auto 28px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn ghost" href="https://github.com/TyagoAlves/monitores-no-linux" target="_blank" rel="noopener">Ver no GitHub</a></div>
 <footer id="loja-footer"></footer>
   <script src="../../assets/nav.js" defer></script>
   <script defer src="../../assets/theme-prints.js"></script>

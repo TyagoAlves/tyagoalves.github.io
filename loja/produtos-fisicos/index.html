@@ -3,112 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Produtos físicos — Curadoria & Seleção</title>
-  <meta name="description" content="Seleção de itens físicos, periféricos e acessórios testados em rotina técnica e de escritório.">
+  <title>Curadoria Setup Dev &amp; Home Office: Periféricos Testados — Loja Tyago Alves</title>
+  <meta name="description" content="Curadoria honesta de periféricos ergonômicos e acessórios testados para programação, estudo e home office, com notas de compatibilidade no Linux.">
   <link rel="canonical" href="https://tyagoalves.github.io/loja/produtos-fisicos/">
-  <meta property="og:title" content="Produtos físicos — Curadoria & Seleção">
-  <meta property="og:description" content="Seleção de itens físicos, periféricos e acessórios testados em rotina técnica e de escritório.">
   <meta property="og:type" content="product">
+  <meta property="og:title" content="Curadoria Setup Dev &amp; Home Office: Periféricos Testados">
+  <meta property="og:description" content="Teclados mecânicos, mouses ergonômicos, suportes VESA e lightbars avaliados em rotina técnica real.">
   <meta property="og:url" content="https://tyagoalves.github.io/loja/produtos-fisicos/">
-  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-  <link rel="stylesheet" href="../css/loja.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Produtos físicos", "description": "Seleção de itens físicos, periféricos e acessórios testados em rotina técnica e de escritório.", "category": "Curadoria", "url": "https://tyagoalves.github.io/loja/produtos-fisicos/", "brand": {"@type": "Brand", "name": "Tyago Store"}}</script>
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/curadoria-setup-dev.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
-
-<style id="loja-detail-final">
-  main.loja-detail-wrap { max-width: 960px; margin: 24px auto 56px; padding: 0 20px; }
-  .loja-detail-breadcrumb { display: flex; gap: 6px; font-size: 0.875rem; margin-bottom: 16px; opacity: 0.8; }
-  .loja-detail-hero { margin-bottom: 20px; }
-  .loja-detail-hero h1 { margin: 0 0 6px; font-size: clamp(1.75rem, 3vw, 2.25rem); }
-  .loja-detail-media { margin: 0 0 22px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.22); max-height: 320px; background: #0f172a; }
-  .loja-detail-media img, .loja-detail-media svg { width: 100%; max-height: 320px; object-fit: cover; display: block; }
-  .loja-detail-card { border-radius: 14px; padding: 22px 24px; border: 1px solid rgba(148,163,184,.22); background: #ffffff; color: #0f172a; }
-  html[data-theme="dark"] .loja-detail-card { background: #141a26; color: #f8fafc; }
-  .loja-detail-card ul, .loja-detail-card ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; }
-  .loja-detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-  .loja-detail-actions .btn { width: auto; min-width: 160px; justify-content: center; border-radius: 10px; }
-</style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../css/loja.css">
   <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Curadoria Setup Dev & Home Office: Periféricos Testados","description":"Lista curada de teclados, mouses ergonômicos, suportes VESA e lightbars testados em rotina dev e Linux.","category":"Objetos","image":"https://tyagoalves.github.io/loja/assets/curadoria-setup-dev.png","url":"https://tyagoalves.github.io/loja/produtos-fisicos/","brand":{"@type":"Brand","name":"Tyago Store"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"79.90","availability":"https://schema.org/InStock"}}</script>
 </head>
 <body>
-  <main class="wrap" style="max-width:920px;margin:0 auto;padding:24px 16px;">
+  <div id="site-navbar"></div>
+
+  <main class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="../../">Início</a> / <a href="../">Loja</a> / <span>Produtos físicos</span>
+      <a href="../../">Início</a><span>/</span><a href="../">Loja</a><span>/</span><span>Curadoria Setup Dev &amp; Home Office</span>
     </nav>
-    <div id="site-navbar" data-shared-nav="1">
-  <header class="ta-site ta-loja-header" id="ta-header-loja">
-    <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
-      <a class="ta-brand" href="../../" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
-        <span>Tyago<strong>Alves</strong></span>
-      </a>
-      <nav class="ta-nav" aria-label="Navegação principal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="../../loja/">Loja</a>
-        <a href="../../projetos/">Projetos</a>
-        <a href="../../guias/">Guias</a>
-        <a href="../../sobre/">Sobre</a>
-      </nav>
-      <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <a class="btn blue" href="../../loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
-        <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
-      </div>
-    </div>
-  </header>
-</div>
-    
-  <main class="loja-detail-wrap">
-<section style="display:grid;gap:20px;">
-      <img src="../assets/produtos-fisicos.svg" alt="Produtos físicos" loading="lazy" class="loja-detail-cta">
-      <div class="loja-card" style="padding:18px;border-radius:10px;">
-        <h2 style="margin-top:0;">Benefícios e escopo</h2>
-        <ul>
-        <li>Curadoria focada em durabilidade, ergonomia e custo-benefício.</li>
-        <li>Orientação pré-compra para setups de trabalho, estudo ou casa.</li>
-        <li>Atendimento direto para confirmar disponibilidade e envio.</li>
-        </ul>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
-          <a class="btn" href="../../#contato">Solicitar / Contato</a>
-          <a class="btn secondary" href="../">Voltar para a Loja</a>
+
+    <div class="project-grid">
+      <article class="article-body">
+        <div class="back-row"><a class="back-link" href="../">← Voltar para a Loja</a></div>
+        <span class="cat-chip">Objetos · Curadoria Afiliada</span>
+        <h1>Curadoria Setup Dev &amp; Home Office: Periféricos Testados</h1>
+        <p class="lead">Seleção prática de teclados, mouses ergonômicos, braços articulados e iluminação de mesa avaliados por conforto, durabilidade real e funcionamento plug-and-play no Linux e Windows.</p>
+
+        <div class="meta">
+          <span>Curadoria <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+          <span>Frente: Objetos</span><span class="sep">•</span>
+          <span>Compra e envio via loja parceira</span>
         </div>
-      </div>
-    </section>
+
+        <div class="loja-detail-offer">
+          <div class="loja-detail-price-group">
+            <span class="loja-detail-price">a partir de R$ 79,90</span>
+            <span class="loja-detail-installment">condições da loja parceira</span>
+          </div>
+          <div class="loja-detail-cta-group">
+            <a class="btn blue" href="../../contato/?item=produtos-fisicos">Solicitar lista e orientação</a>
+            <a class="btn ghost" href="../">Voltar para a Loja</a>
+          </div>
+          <p class="loja-detail-sla"><strong>Canal &amp; SLA:</strong> E-mail / página Contato · resposta em até 1 dia útil com os links atualizados por faixa de preço e compatibilidade.</p>
+        </div>
+
+        <div class="toc-pills" aria-label="Atalhos da página">
+          <a href="#beneficios">Critérios da curadoria</a>
+          <a href="#o-que-inclui">Itens selecionados</a>
+          <a href="#como-adquirir">Como comprar</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </div>
+
+        <figure class="cover">
+          <img src="../assets/curadoria-setup-dev.png" alt="Curadoria Setup Dev e Home Office com teclado mecânico, mouse ergonômico, lightbar e braço VESA" width="1280" height="720" loading="eager">
+          <figcaption>Quatro pilares de uma estação de trabalho confortável: digitação, ergonomia do punho, iluminação sem reflexo e postura.</figcaption>
+        </figure>
+
+        <div class="callout loja-affiliate-callout">
+          <b>Aviso de transparência (Afiliado):</b> A Tyago Store não mantém estoque físico próprio. Os links da curadoria levam a lojas parceiras confiáveis (como Amazon e Mercado Livre), onde ocorrem o pagamento, o frete, a nota fiscal e a garantia. Podemos receber uma comissão de afiliado sem qualquer custo adicional no preço pago por você.
+        </div>
+
+        <section id="beneficios">
+          <h2>Por que confiar nesta curadoria<span class="dot">.</span></h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <b>Compatibilidade real no Linux</b>
+              <p>Priorizamos periféricos que funcionam bem via USB/Bluetooth sem depender de software proprietário obrigatório no Windows.</p>
+            </div>
+            <div class="feature-card">
+              <b>Ergonomia para longas jornadas</b>
+              <p>Escolhas pensadas para reduzir fadiga no punho, pescoço e olhos em rotinas de 8+ horas no computador.</p>
+            </div>
+            <div class="feature-card">
+              <b>Opções por faixa de orçamento</b>
+              <p>Indicamos desde o melhor custo-benefício de entrada até opções intermediárias mais duráveis.</p>
+            </div>
+            <div class="feature-card">
+              <b>Orientação antes da compra</b>
+              <p>Mande o tamanho da sua mesa e seu orçamento pelo Contato para evitar comprar algo incompatível com seu monitor ou notebook.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="o-que-inclui">
+          <h2>Categorias da curadoria Setup Dev<span class="dot">.</span></h2>
+          <ul>
+            <li><b>Teclados mecânicos e compactos (75% / TKL):</b> opções silenciosas, boa construção e teclas legíveis para programação.</li>
+            <li><b>Mouses ergonômicos e verticais:</b> pegada confortável, boa bateria e rolagem precisa sem exigir driver fechado.</li>
+            <li><b>Braços articulados VESA e suportes de notebook:</b> elevação correta da tela na altura dos olhos liberando espaço na mesa.</li>
+            <li><b>Lightbars e iluminação de mesa:</b> foco no teclado e caderno sem gerar reflexo no monitor durante a noite.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Detalhe</th><th>Especificação</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Faixa de valores</td><td>A partir de R$ 79,90 conforme o item escolhido</td></tr>
+                <tr><td>Pagamento e frete</td><td>Diretamente na loja parceira selecionada</td></tr>
+                <tr><td>Garantia e devolução</td><td>Política oficial da loja parceira e fabricante (CDC)</td></tr>
+                <tr><td>Orientação pré-compra</td><td>Gratuita via Contato · resposta em até 1 dia útil</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="como-adquirir">
+          <h2>Como funciona a indicação<span class="dot">.</span></h2>
+          <ol>
+            <li>Clique em <b>Solicitar lista e orientação</b> informando qual periférico busca e sua faixa de orçamento.</li>
+            <li>Em até 1 dia útil, enviamos os links atualizados nas lojas parceiras com notas práticas de uso e compatibilidade.</li>
+            <li>Você conclui a compra diretamente na loja parceira com seu frete, pagamento e garantia habituais.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Perguntas frequentes<span class="dot">.</span></h2>
+          <details class="faq-item">
+            <summary>Eu pago mais caro por comprar através do link de curadoria?</summary>
+            <p>Não. O preço, o frete e as promoções são exatamente os mesmos da loja parceira; a comissão de afiliado sai da margem da própria loja.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quem entrega o produto e emite a nota fiscal?</summary>
+            <p>A venda, nota fiscal, entrega pelos Correios/transportadora e garantia são de responsabilidade integral da loja parceira onde você concluir o pedido.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Posso pedir indicação combinando periféricos e organização de cabos?</summary>
+            <p>Sim! Inclusive você pode combinar esta curadoria com o <a href="../outros/">Kit Organização de Mesa &amp; Cabos</a> para montar a lista completa do seu setup.</p>
+          </details>
+        </section>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>Resumo da oferta</h3>
+          <div class="loja-side-price">a partir de R$ 79,90</div>
+          <p class="loja-side-installment">condições da loja parceira</p>
+          <ul class="spec-list">
+            <li><span>Frente</span><b>Objetos</b></li>
+            <li><span>Origem</span><b>Curadoria · Afiliado</b></li>
+            <li><span>Entrega</span><b>Via loja parceira</b></li>
+            <li><span>Canal</span><b>E-mail / Contato</b></li>
+            <li><span>Prazo resposta</span><b>Até 1 dia útil</b></li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Home Office</span>
+            <span class="chip">Periféricos</span>
+            <span class="chip">Ergonomia</span>
+            <span class="chip">Linux-ready</span>
+            <span class="chip">Afiliado</span>
+          </div>
+          <div class="side-links">
+            <a class="btn blue small" href="../../contato/?item=produtos-fisicos">Solicitar lista</a>
+            <a class="btn ghost small" href="mailto:tyagoalvesds@outlook.com.br?subject=Curadoria%20Setup%20Dev%20Perif%C3%A9ricos">Enviar e-mail</a>
+            <a class="btn ghost small" href="../">Voltar para a Loja</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Outros itens na Loja</h3>
+          <a class="related-link" href="../outros/"><b>Kit Organização de Mesa &amp; Cabos</b><span>Objetos · a partir de R$ 49,90</span></a>
+          <a class="related-link" href="../setups-e-automacao-linux/"><b>Serviço de Setup Linux</b><span>Serviços · a partir de R$ 249,00</span></a>
+          <a class="related-link" href="../softwares/"><b>Kit Utilitários Web Offline</b><span>Produtos · R$ 89,00</span></a>
+          <a class="related-link" href="../cursos/"><b>Curso Prático: Linux &amp; Automação</b><span>Cursos · a partir de R$ 97,00</span></a>
+        </div>
+      </aside>
+    </div>
   </main>
-  <script src="../../assets/theme.js"></script>
 
-  <script src="../../assets/theme.js"></script>
+  <footer id="loja-footer"></footer>
 
-
-<section class="loja-detail-wrap loja-detail-card" aria-label="Como funciona e FAQ">
-    <h2>Como funciona</h2>
-    <ol>
-      <li>Escolha o item ou setup desejado e confirme o escopo.</li>
-      <li>Alinhamos entrega, formato e condições diretamente pelo canal oficial.</li>
-      <li>Recebimento com orientação inicial e garantia de transparência.</li>
-    </ol>
-    <p><strong>Pagamento e garantia:</strong> condições combinadas antes do envio; itens de terceiros seguem aviso de afiliado.</p>
-    <p><a href="../">Voltar para a Loja</a> · <a href="../../contato/">Contato</a></p>
-  </section>
-<script>
-  (() => {
-    const syncHdr = () => {
-      const host = document.getElementById("site-navbar");
-      if (!host) return;
-      if (typeof window.__taRenderNav === "function") {
-        try { window.__taRenderNav(); } catch (_) {}
-      }
-      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
-      if (hdr) {
-        hdr.style.setProperty("display", "block", "important");
-        hdr.style.setProperty("visibility", "visible", "important");
-        hdr.style.setProperty("opacity", "1", "important");
-      }
-    };
-    document.addEventListener("DOMContentLoaded", syncHdr);
-    window.addEventListener("load", syncHdr);
-    setTimeout(syncHdr, 250);
-  })();
-  </script>
-  <script src="../../assets/nav.js"></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+  <script src="../../assets/theme.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </body>
 </html>

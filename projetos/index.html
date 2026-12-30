@@ -6,101 +6,138 @@
 <title>Projetos — Tyago Alves</title>
 <meta name="description" content="Catálogo completo dos projetos open source de Tyago Alves: Linux, Rust/Tauri, C++20, Python, IA local, privacidade, redes e sistemas web.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
-      document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
-    } catch (e) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-  })();
-</script>
-<link rel="stylesheet" href="../assets/portal.css?v=2">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-
-<style id="portal-local-fix">
-  .hero-carousel-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-  @media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:600px){.proj-grid{grid-template-columns:1fr}}
-  .proj-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-  .proj-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
-  .proj-card h3{margin:0;font-size:1.05rem}
-  .proj-card p{margin:0;opacity:.88;font-size:.92rem;line-height:1.45}
-  .card-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:.88rem}
-  .project-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-  @media (max-width:960px){.project-grid{grid-template-columns:1fr}}
-  .sidebar .side-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;margin-bottom:16px}
-  .spec-list{margin:0;display:grid;gap:8px}
-  .spec-list>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,.15);padding-bottom:6px;font-size:.9rem}
-  .spec-list dt{opacity:.75}.spec-list dd{margin:0;font-weight:600;text-align:right}
-  .side-links{display:flex;flex-direction:column;gap:8px}
-  .side-links a{display:flex;flex-direction:column;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.18);text-decoration:none}
-  .side-links a span{font-size:.82rem;opacity:.75}
-</style>
-
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projetos — Tyago Alves">
 <meta property="og:description" content="Catálogo completo dos projetos open source de Tyago Alves: Linux, Rust/Tauri, C++20, Python, IA local, privacidade, redes e sistemas web.">
 <meta property="og:image" content="https://tyagoalves.github.io/assets/wintools-painel.png">
 <meta property="og:url" content="https://tyagoalves.github.io/projetos/">
 <meta name="twitter:card" content="summary_large_image">
-<style id="sidebar-related-contrast-fix">
-  html:not([data-theme="light"]) aside a span,
-  html:not([data-theme="light"]) aside a small,
-  html:not([data-theme="light"]) [class*="related"] a span,
-  html:not([data-theme="light"]) [class*="related"] a small,
-  html:not([data-theme="light"]) [class*="outros"] a span,
-  html:not([data-theme="light"]) [class*="outros"] a small {
-    color: #cbd5e1 !important;
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/portal.css?v=2">
+<link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
+<style>
+  .top-search-bar{
+    margin:0 0 18px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:var(--surface);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 14px;
   }
+  .search-input-wrap{
+    position:relative;
+    flex:1 1 280px;
+    display:flex;
+    align-items:center;
+  }
+  .search-icon{
+    position:absolute;
+    left:14px;
+    color:var(--mut);
+    pointer-events:none;
+    display:inline-flex;
+    align-items:center;
+  }
+  #proj-search{
+    width:100%;
+    min-height:44px;
+    padding:10px 42px 10px 42px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  #proj-search::placeholder{color:var(--mut)}
+  #proj-search:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(59,130,246,.22);
+  }
+  #proj-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear-btn{
+    position:absolute;
+    right:10px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--ink);
+    font-size:.9rem;
+    line-height:1;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .search-clear-btn[hidden]{display:none}
+  .search-clear-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .search-count{
+    font-size:.86rem;
+    font-weight:600;
+    color:var(--sub);
+    white-space:nowrap;
+  }
+
+  .post img.thumb{
+    width:100%;
+    aspect-ratio:16 / 9;
+    height:175px;
+    object-fit:cover;
+    object-position:top center;
+    display:block;
+    border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+  }
+
+  .search-empty{
+    margin:18px 0 8px;
+    padding:28px 20px;
+    border-radius:var(--radius);
+    border:1px dashed var(--line-strong);
+    background:var(--surface);
+    text-align:center;
+    color:var(--sub);
+  }
+  .search-empty[hidden]{display:none}
+  .search-empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+  .search-empty p{margin:0 0 14px;font-size:.92rem}
+
+  .sec-subhead[hidden], .mini-list[hidden]{display:none}
+  .mini-item{
+    padding:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .mini-item.hidden{display:none}
+  .mini-item img{
+    width:100%;
+    aspect-ratio:16 / 9;
+    height:165px;
+    object-fit:cover;
+    display:block;
+    border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .mini-item .mini-body{padding:14px 16px}
 </style>
-<style id="adendo6-sidebar-all-fix">
-  html[data-theme="light"] .sidebar .side-card,
-  html[data-theme="light"] aside .side-card,
-  body.light-theme .sidebar .side-card {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border-color: var(--line, #e3e5e8) !important;
-  }
-  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li,strong) {
-    color: var(--ink, #121212) !important;
-  }
-  html[data-theme="dark"] .btn.ghost,
-  html[data-theme="dark"] .btn.secondary {
-    background: var(--ghost-bg, rgba(255,255,255,.06)) !important;
-    color: var(--ink, #f2f5fa) !important;
-    border-color: var(--line, rgba(255,255,255,.20)) !important;
-  }
-</style>
-<style id="proj-btn-palette-fix">
-  .sidebar .side-links a[href*="github.com"],
-  .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border: 1px solid var(--line, #cbd5e1) !important;
-  }
-  .sidebar .side-links a[href*="github.com"]:hover,
-  .project-grid a.btn[href*="github.com"]:hover {
-    border-color: var(--blue, #2568ef) !important;
-    color: var(--blue, #2568ef) !important;
-  }
-  html[data-theme="dark"] .sidebar .side-links a[href*="github.com"],
-  html[data-theme="dark"] .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: rgba(255,255,255,.04) !important;
-    color: #f2f5fa !important;
-    border-color: rgba(255,255,255,.18) !important;
-  }
-  .project-grid a.btn.blue,
-  .sidebar .side-links a.btn.blue {
-    background: var(--blue, #2568ef) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-</style>
-  <link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
 </head>
 <body>
 
@@ -112,7 +149,18 @@
   <div class="page-hero">
     <span class="cat-chip">Projetos Open Source</span>
     <h1>Todos os projetos</h1>
-    <p class="lead">Filtre por área para explorar ferramentas Linux, aplicações desktop, inteligência artificial local, privacidade, redes e sistemas web.</p>
+    <p class="lead">Busque por nome ou filtre por área para explorar ferramentas Linux, aplicações desktop, inteligência artificial local, privacidade, redes e sistemas web.</p>
+  </div>
+
+  <div class="top-search-bar" role="search" aria-label="Buscar projetos">
+    <div class="search-input-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input id="proj-search" type="search" placeholder="Buscar projeto..." aria-label="Buscar projeto" autocomplete="off">
+      <button type="button" class="search-clear-btn" id="proj-search-clear" aria-label="Limpar busca" hidden>×</button>
+    </div>
+    <span class="search-count" id="proj-search-count" aria-live="polite">Mostrando 22 de 22 projetos</span>
   </div>
 
   <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
@@ -126,7 +174,7 @@
 
   <div class="cards" id="projects-grid">
     <article class="post" data-cat="linux software">
-      <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools">
+      <img class="thumb" src="../assets/wintools-painel.png" alt="Painel do WinTools" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Linux · Produtividade</span>
@@ -136,13 +184,13 @@
         <p>Instalador gráfico GTK3 (v2.0.0) com janelas flutuantes estilo Windows 11: Win+H (ditado faster-whisper offline), Win+Shift+S (barra de captura), Win+Shift+T (OCR interativo) e Win+V (histórico nativo e emojis, sem CopyQ).</p>
         <div class="card-links">
           <a href="https://tyagoalves.github.io/wintools/">Abrir página →</a>
-          <a href="https://github.com/TyagoAlves/wintools">GitHub</a>
+          <a href="https://github.com/TyagoAlves/wintools" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="web software">
-      <picture><source srcset="../assets/prints/opendesign-rust.webp" type="image/webp"><img loading="lazy" class="thumb" src="../assets/prints/opendesign-rust.png" alt="Interface do OpenDesign"></picture>
+      <img class="thumb" src="../assets/prints/opendesign-rust.png" alt="Interface do OpenDesign" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--purple)">Design &amp; Desktop</span>
@@ -152,13 +200,13 @@
         <p>Editor gráfico offline e open source (alternativa ao Canva) para posts e carrosséis, empacotado em um único .exe para Windows via Tauri.</p>
         <div class="card-links">
           <a href="opendesign-rust/">Abrir página →</a>
-          <a href="https://tyagoalves.github.io/OpenDesign-Rust/">Site oficial</a>
+          <a href="https://tyagoalves.github.io/OpenDesign-Rust/" target="_blank" rel="noopener">Site oficial</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="ia seguranca web">
-      <picture><source srcset="../assets/prints/anonimizador-local.webp" type="image/webp"><img loading="lazy" class="thumb" src="../assets/prints/anonimizador-local.png" alt="Anonimizador Local em execução"></picture>
+      <img class="thumb" src="../assets/prints/anonimizador-local.png" alt="Anonimizador Local em execução" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--green)">Segurança &amp; Privacidade</span>
@@ -167,15 +215,14 @@
         <h2><a href="anonimizador-local-presidio-js/">Anonimizador Local</a></h2>
         <p>Limpe CPF, CNPJ, e-mails, telefones e cartões direto no navegador antes de colar textos em IAs — 100% offline e com trava de validação.</p>
         <div class="card-links">
-
           <a href="anonimizador-local-presidio-js/">Abrir página →</a>
-          <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">App ao vivo</a>
+          <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/" target="_blank" rel="noopener">App ao vivo</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="web">
-      <picture><source srcset="../assets/prints/prontuario-psicologico.webp" type="image/webp"><img loading="lazy" class="thumb" src="../assets/prints/prontuario-psicologico.png" alt="Painel do Prontuário Psicológico"></picture>
+      <img class="thumb" src="../assets/prints/prontuario-psicologico.png" alt="Painel do Prontuário Psicológico" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Sistemas &amp; Aplicações</span>
@@ -184,14 +231,14 @@
         <h2><a href="prontuario-para-psicologos/">Prontuário Psicológico</a></h2>
         <p>Sistema web open source para organizar pacientes, evoluções de sessão, agenda e termos LGPD, com exportação em PDF e painel personalizável.</p>
         <div class="card-links">
-<a href="prontuario-para-psicologos/">Abrir página →</a>
-          <a href="https://psipront.vercel.app">Demo online</a>
+          <a href="prontuario-para-psicologos/">Abrir página →</a>
+          <a href="https://psipront.vercel.app" target="_blank" rel="noopener">Demo online</a>
         </div>
       </div>
     </article>
 
-        <article class="post" data-cat="linux software">
-      <picture><source srcset="../assets/prints/i3wm-personalizado.webp" type="image/webp"><img loading="lazy" class="thumb" src="../assets/prints/i3wm-personalizado.png" alt="Ambiente i3wm Personalizado"></picture>
+    <article class="post" data-cat="linux software">
+      <img class="thumb" src="../assets/prints/i3wm-personalizado.webp" alt="Ambiente i3wm Personalizado" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Linux · Rice &amp; Dotfiles</span>
@@ -205,15 +252,14 @@
       </div>
     </article>
 
-        <article class="post" data-cat="linux">
+    <article class="post" data-cat="linux">
+      <img class="thumb" src="../assets/prints/tiling-zorin-os.png" alt="Tiling Window Manager do Zorin OS" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Linux · Zorin OS</span>
           <span class="badge">Advanced Window Tiling</span>
         </div>
-        
-      <img class="thumb" src="../assets/prints/tiling-zorin-os.png" alt="Tiling Window Manager do Zorin OS" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
-      <h2><a href="tiling-i3wm/">Tiling Window Manager do Zorin OS</a></h2>
+        <h2><a href="tiling-i3wm/">Tiling Window Manager do Zorin OS</a></h2>
         <p>Como ativar e usar o Advanced Window Tiling nativo do Zorin OS 18 e 18.1, com layouts customizados, gaps e alternativas como Forge e Pop!_OS Shell.</p>
         <div class="card-links">
           <a href="tiling-i3wm/">Abrir página →</a>
@@ -222,6 +268,7 @@
     </article>
 
     <article class="post" data-cat="linux">
+      <img class="thumb" src="../assets/prints/antigravity-no-linux.png" alt="Execução do script Antigravity no Linux" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--green)">Linux · Instalação</span>
@@ -230,13 +277,14 @@
         <h2><a href="antigravity-no-linux/">Antigravity no Linux</a></h2>
         <p>Script automatizado para instalar o Google Antigravity 2.0+ (.tar.gz) com ícone oficial no menu, dock e comando no terminal.</p>
         <div class="card-links">
-<img src="../assets/prints/antigravity-no-linux.svg" alt="Antigravity no Linux" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="antigravity-no-linux/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="linux">
+      <img class="thumb" src="../assets/prints/monitores-no-linux.svg" alt="Configuração de Monitores sem EDID" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--amber)">Linux · Monitores</span>
@@ -245,125 +293,145 @@
         <h2><a href="monitores-no-linux/">Monitores sem EDID</a></h2>
         <p>Script e guia para forçar 1368×768 e alinhar múltiplos monitores VGA/adaptadores que não enviam o EDID no Linux.</p>
         <div class="card-links">
-<img src="../assets/prints/monitores-no-linux.svg" alt="Monitores sem EDID" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="monitores-no-linux/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/configurando-monitores-no-sistema" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="software">
+      <img class="thumb" src="../assets/prints/pomodoro-tomato.png" alt="Captura do Pomodoro Tomato" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--amber)">Desktop · Produtividade</span>
           <span class="badge">Rust · Tauri · TS</span>
         </div>
-        
-      <img class="thumb" src="../assets/prints/pomodoro-tomato.png" alt="Captura do Pomodoro Tomato" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
-      <h2><a href="pomodoro-tomato/">Pomodoro Tomato</a></h2>
+        <h2><a href="pomodoro-tomato/">Pomodoro Tomato</a></h2>
         <p>Temporizador Pomodoro desktop com widget flutuante e histórico local em SQLite, unindo backend em Rust/Tauri e interface em TypeScript.</p>
         <div class="card-links">
           <a href="pomodoro-tomato/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/Pomodoro-Tomato" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="software linux">
+      <img class="thumb" src="../assets/prints/cinecpp-core.svg" alt="CineCPP-Core" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--red)">Mídia · Nativo</span>
           <span class="badge">C++20</span>
         </div>
-        
-      <img class="thumb" src="../assets/prints/cinecpp-core.svg" alt="CineCPP-Core" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
-      <h2><a href="cinecpp-core/">CineCPP-Core</a></h2>
+        <h2><a href="cinecpp-core/">CineCPP-Core</a></h2>
         <p>Núcleo leve de editor de vídeo em C++20 voltado a Alpine Linux, com timeline, leitura nativa via FFmpeg e atalhos inspirados em editores profissionais.</p>
         <div class="card-links">
           <a href="cinecpp-core/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/CineCPP-Core" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="ia">
+      <img class="thumb" src="../assets/prints/opencode-lite.png" alt="Execução do OpenCode Lite no terminal" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--purple)">Inteligência Artificial</span>
           <span class="badge">Python</span>
         </div>
-        
-      <img class="thumb" src="../assets/prints/opencode-lite.svg" alt="OpenCode Lite" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
-      <h2><a href="opencode-lite/">OpenCode Lite</a></h2>
+        <h2><a href="opencode-lite/">OpenCode Lite</a></h2>
         <p>Assistente de programação no terminal com IA local via Ollama ou APIs na nuvem, capaz de ler, editar e buscar arquivos com tool calling.</p>
         <div class="card-links">
           <a href="opencode-lite/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/opencode-lite" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
 
     <article class="post" data-cat="seguranca linux">
+      <img class="thumb" src="../assets/prints/brsense.png" alt="Captura do BRSense" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--cyan)">Infraestrutura &amp; Redes</span>
           <span class="badge">FreeBSD · PF · AWS</span>
         </div>
-        
-      <img class="thumb" src="../assets/prints/brsense.png" alt="Captura do BRSense" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
-      <h2><a href="brsense/">BRSense</a></h2>
+        <h2><a href="brsense/">BRSense</a></h2>
         <p>Laboratório de firewall combinando FreeBSD 14 (PF) e automação no Windows Defender Firewall, com exportação de logs para AWS S3 e painel web.</p>
         <div class="card-links">
           <a href="brsense/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/brsense" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
-<!-- CATALOG_NOVOS_START -->
-    <article class="post" data-cat="web">
+
+    <article class="post" data-cat="seguranca software">
+      <img class="thumb" src="../assets/prints/gerenciador-ad.png" alt="Interface do Gerenciador AD" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--blue)">Finanças & Web</span>
+          <span class="cat" style="color:var(--cyan)">Infraestrutura · Active Directory</span>
+          <span class="badge">PowerShell · WinForms</span>
+        </div>
+        <h2><a href="gerenciador-ad/">Gerenciador AD</a></h2>
+        <p>Utilitário local em PowerShell 5.1 e Windows Forms para provisionamento, auditoria e espelhamento de grupos no Active Directory.</p>
+        <div class="card-links">
+          <a href="gerenciador-ad/">Abrir página →</a>
+          <a href="https://github.com/TyagoAlves/Gerenciador-AD" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/dashboard-financeiro-print-dark.png" data-src-dark="../assets/dashboard-financeiro-print-dark.png" data-src-light="../assets/dashboard-financeiro-print-light.png" alt="Pré-visualização do Dashboard Financeiro" width="1280" height="720" decoding="async">
+      <div class="in">
+        <div class="top-row">
+          <span class="cat" style="color:var(--blue)">Finanças &amp; Web</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="dashboard-financeiro/">Dashboard Financeiro</a></h2>
         <p>Painel financeiro pessoal para acompanhar saldo, contas do mês, cartões e margem para gastar no navegador.</p>
         <div class="card-links">
-<img src="../assets/dashboard-financeiro-print.png" alt="Pré-visualização de dashboard-financeiro" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="dashboard-financeiro/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/dashboard-financeiro" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/dashboard-financeiro-app-print-dark.png" data-src-dark="../assets/dashboard-financeiro-app-print-dark.png" data-src-light="../assets/dashboard-financeiro-app-print-light.png" alt="Pré-visualização do Dashboard Financeiro App" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--blue)">Finanças & Web</span>
+          <span class="cat" style="color:var(--blue)">Finanças &amp; Web</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="dashboard-financeiro-app/">Dashboard Financeiro App</a></h2>
         <p>Lançamento interativo de entradas e saídas com recálculo instantâneo e persistência em localStorage.</p>
         <div class="card-links">
-<img src="../assets/dashboard-financeiro-app-print.png" alt="Pré-visualização de dashboard-financeiro-app" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="dashboard-financeiro-app/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/dashboard-financeiro-app" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/planos-para-2027-print-dark.png" data-src-dark="../assets/planos-para-2027-print-dark.png" data-src-light="../assets/planos-para-2027-print-light.png" alt="Pré-visualização do Planos para 2027" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--green, #16a34a)">Planejamento</span>
+          <span class="cat" style="color:var(--green)">Planejamento</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="planos-para-2027/">Planos para 2027</a></h2>
         <p>Checklist trimestral, guia de concursos, controle de doações para isenção e treino de questões.</p>
         <div class="card-links">
-<img src="../assets/planos-para-2027-print.png" alt="Pré-visualização de planos-para-2027" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="planos-para-2027/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/planos-para-2027" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/quadro-kanban-de-atividades-print-dark.png" data-src-dark="../assets/quadro-kanban-de-atividades-print-dark.png" data-src-light="../assets/quadro-kanban-de-atividades-print-light.png" alt="Pré-visualização do Quadro Kanban de Atividades" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--purple)">Produtividade</span>
@@ -372,157 +440,223 @@
         <h2><a href="quadro-kanban-de-atividades/">Quadro Kanban de Atividades</a></h2>
         <p>Quadro Kanban com colunas A fazer, Fazendo e Feito e cartões movíveis sem backend.</p>
         <div class="card-links">
-<img src="../assets/quadro-kanban-de-atividades-print.png" alt="Pré-visualização de quadro-kanban-de-atividades" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="quadro-kanban-de-atividades/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/quadro-kanban-de-atividades" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/tiktok-gadgets-conteudo-print-dark.png" data-src-dark="../assets/tiktok-gadgets-conteudo-print-dark.png" data-src-light="../assets/tiktok-gadgets-conteudo-print-light.png" alt="Pré-visualização do TikTok Gadgets Conteúdo" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--blue)">Conteúdo & Social</span>
+          <span class="cat" style="color:var(--blue)">Conteúdo &amp; Social</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="tiktok-gadgets-conteudo/">TikTok Gadgets Conteúdo</a></h2>
         <p>Organizador de ideias, roteiros, fila de postagem e meta de seguidores para TikTok.</p>
         <div class="card-links">
-<img src="../assets/tiktok-gadgets-conteudo-print.png" alt="Pré-visualização de tiktok-gadgets-conteudo" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="tiktok-gadgets-conteudo/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/tiktok-gadgets-conteudo/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/tiktok-gadgets-conteudo" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/youtube-postagem-de-videos-print-dark.png" data-src-dark="../assets/youtube-postagem-de-videos-print-dark.png" data-src-light="../assets/youtube-postagem-de-videos-print-light.png" alt="Pré-visualização do YouTube Postagem de Vídeos" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--purple)">Conteúdo & Social</span>
+          <span class="cat" style="color:var(--purple)">Conteúdo &amp; Social</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="youtube-postagem-de-videos/">YouTube Postagem de Vídeos</a></h2>
         <p>Controle de roteiros, fila de publicação e cópia rápida de título e descrição.</p>
         <div class="card-links">
-<img src="../assets/youtube-postagem-de-videos-print.png" alt="Pré-visualização de youtube-postagem-de-videos" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="youtube-postagem-de-videos/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
+
     <article class="post" data-cat="web">
+      <img class="thumb" src="../assets/aplicativo-do-pet-print-dark.png" data-src-dark="../assets/aplicativo-do-pet-print-dark.png" data-src-light="../assets/aplicativo-do-pet-print-light.png" alt="Pré-visualização do Aplicativo do Pet" width="1280" height="720" decoding="async">
       <div class="in">
         <div class="top-row">
-          <span class="cat" style="color:var(--green, #16a34a)">Utilidades & Web</span>
+          <span class="cat" style="color:var(--green)">Utilidades &amp; Web</span>
           <span class="badge">HTML · JS</span>
         </div>
         <h2><a href="aplicativo-do-pet/">Aplicativo do Pet</a></h2>
         <p>Perfil, doses e remédios, gastos, exames e linha do tempo salvos no navegador.</p>
         <div class="card-links">
-<img src="../assets/aplicativo-do-pet-print.png" alt="Pré-visualização de aplicativo-do-pet" width="1280" height="800" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;">
           <a href="aplicativo-do-pet/">Abrir página →</a>
           <a href="https://tyagoalves.github.io/aplicativo-do-pet/" target="_blank" rel="noopener">App ao vivo</a>
           <a href="https://github.com/TyagoAlves/aplicativo-do-pet" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </article>
-<!-- CATALOG_NOVOS_END -->
   </div>
 
-  <h2 class="sec-subhead">Outros repositórios úteis<span class="dot">.</span></h2>
-  <div class="mini-list">
-    <a style="display:none" class="mini-item" href="https://github.com/TyagoAlves/style">
-      <b>style</b>
-      <span>Cabeçalho, menu, zoom de imagens, tema Claro/Escuro e rodapé únicos deste portal.</span>
+  <div class="search-empty" id="proj-search-empty" hidden>
+    <strong>Nenhum projeto encontrado</strong>
+    <p>Tente outro termo de busca ou volte para a categoria "Todos".</p>
+    <button type="button" class="btn blue small" id="proj-search-reset">Limpar busca e filtros</button>
+  </div>
+
+  <h2 class="sec-subhead" id="mini-subhead">Outros repositórios úteis<span class="dot">.</span></h2>
+  <div class="mini-list" id="mini-list">
+    <a class="mini-item" data-cat="web software" href="https://github.com/TyagoAlves/Fila-Tecnicos-Service-Desk" target="_blank" rel="noopener">
+      <img src="../assets/prints/fila-de-tecnicos.png" alt="Captura do Fila de Técnicos" width="1280" height="720" decoding="async">
+      <div class="mini-body">
+        <b>Fila de Técnicos — Service Desk</b>
+        <span>Organização de filas e rotinas de atendimento para equipes de suporte.</span>
+      </div>
     </a>
-    <a class="mini-item" href="https://github.com/TyagoAlves/Gerenciador-AD"><img src="../assets/prints/gerenciador-ad.png" alt="Captura de referência do projeto Gerenciador AD" width="1280" height="720" loading="lazy" style="width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block;">
-      <b>Gerenciador AD</b>
-      <span>Gerenciamento de Active Directory com PowerShell e Windows Forms.</span>
-    </a>
-    <a class="mini-item" href="https://github.com/TyagoAlves/Fila-Tecnicos-Service-Desk">
-      <img src="../assets/prints/fila-de-tecnicos.png" alt="Captura de referência do Fila de Técnicos" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block;">
-      <b>Fila de Técnicos — Service Desk</b>
-      <span>Organização de filas e rotinas de atendimento para equipes de suporte.</span>
-    </a>
-    <a class="mini-item" href="https://github.com/TyagoAlves/CaixaD-aguaSmart">
-      <img src="../assets/prints/caixa-dagua-smart.png" alt="Captura de referência do Caixa d'Água Smart" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/9;height:165px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block;">
-      <b>Caixa d'Água Smart</b>
-      <span>Automação e monitoramento com hardware usando C++ e ESP8266.</span>
+    <a class="mini-item" data-cat="software" href="https://github.com/TyagoAlves/CaixaD-aguaSmart" target="_blank" rel="noopener">
+      <img src="../assets/prints/caixa-dagua-smart.png" alt="Captura do Caixa d'Água Smart" width="1280" height="720" decoding="async">
+      <div class="mini-body">
+        <b>Caixa d'Água Smart</b>
+        <span>Automação e monitoramento com hardware usando C++ e ESP8266.</span>
+      </div>
     </a>
   </div>
 </main>
 
-<div id="site-footer"></div>
+<footer id="loja-footer" aria-label="Rodapé do site"></footer>
 
 <script>
   (function () {
-    var filterBtns = document.querySelectorAll(".filter-btn");
-    var cards = document.querySelectorAll("#projects-grid .post");
+    function getActiveTheme() {
+      return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    }
+
+    function syncThemedImages() {
+      var mode = getActiveTheme();
+      document.querySelectorAll("img[data-src-light][data-src-dark]").forEach(function (img) {
+        var nextSrc = mode === "light" ? img.getAttribute("data-src-light") : img.getAttribute("data-src-dark");
+        if (nextSrc && img.getAttribute("src") !== nextSrc) {
+          img.setAttribute("src", nextSrc);
+        }
+      });
+    }
+
+    function norm(v) {
+      return (v || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    var searchInput = document.getElementById("proj-search");
+    var clearBtn = document.getElementById("proj-search-clear");
+    var countEl = document.getElementById("proj-search-count");
+    var emptyEl = document.getElementById("proj-search-empty");
+    var resetBtn = document.getElementById("proj-search-reset");
+    var filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+    var gridCards = Array.from(document.querySelectorAll("#projects-grid .post"));
+    var miniItems = Array.from(document.querySelectorAll("#mini-list .mini-item"));
+    var miniList = document.getElementById("mini-list");
+    var miniSubhead = document.getElementById("mini-subhead");
+    var allItems = gridCards.concat(miniItems);
+    var activeFilter = "all";
+
+    function applyFilterAndSearch() {
+      var q = norm(searchInput ? searchInput.value : "");
+      if (clearBtn) clearBtn.hidden = q.length === 0;
+
+      var visibleCount = 0;
+      var visibleMini = 0;
+
+      gridCards.forEach(function (card) {
+        var cats = (card.getAttribute("data-cat") || "").split(/\s+/).filter(Boolean);
+        var okCat = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+        var okTerm = !q || norm(card.textContent).indexOf(q) !== -1;
+        var show = okCat && okTerm;
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      miniItems.forEach(function (item) {
+        var cats = (item.getAttribute("data-cat") || "").split(/\s+/).filter(Boolean);
+        var okCat = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+        var okTerm = !q || norm(item.textContent).indexOf(q) !== -1;
+        var show = okCat && okTerm;
+        item.classList.toggle("hidden", !show);
+        if (show) {
+          visibleCount++;
+          visibleMini++;
+        }
+      });
+
+      if (miniList) miniList.hidden = visibleMini === 0;
+      if (miniSubhead) miniSubhead.hidden = visibleMini === 0;
+      if (emptyEl) emptyEl.hidden = visibleCount !== 0;
+
+      if (countEl) {
+        if (visibleCount === 0) {
+          countEl.textContent = "Nenhum projeto encontrado (0 de " + allItems.length + ")";
+        } else {
+          countEl.textContent = "Mostrando " + visibleCount + " de " + allItems.length + " projetos";
+        }
+      }
+    }
+
+    function setCategory(cat) {
+      activeFilter = cat || "all";
+      filterBtns.forEach(function (b) {
+        var active = (b.getAttribute("data-filter") || "all") === activeFilter;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      applyFilterAndSearch();
+    }
+
     filterBtns.forEach(function (fb) {
       fb.addEventListener("click", function () {
-        var f = fb.getAttribute("data-filter");
-        filterBtns.forEach(function (b) {
-          var active = b === fb;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        cards.forEach(function (card) {
-          var cats = (card.getAttribute("data-cat") || "").split(" ");
-          var show = (f === "all") || cats.indexOf(f) !== -1;
-          card.classList.toggle("hidden", !show);
-        });
+        setCategory(fb.getAttribute("data-filter") || "all");
       });
+    });
+
+    if (searchInput) {
+      try {
+        var qParam = new URLSearchParams(location.search).get("q");
+        if (qParam) searchInput.value = qParam;
+      } catch (e) {}
+      searchInput.addEventListener("input", applyFilterAndSearch);
+      searchInput.addEventListener("search", applyFilterAndSearch);
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          searchInput.value = "";
+          applyFilterAndSearch();
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.focus();
+        }
+        applyFilterAndSearch();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (searchInput) searchInput.value = "";
+        setCategory("all");
+      });
+    }
+
+    applyFilterAndSearch();
+    syncThemedImages();
+
+    new MutationObserver(syncThemedImages).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
     });
   })();
 </script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
-<script id="loja-nav-sync">
-(() => {
-  const href = "/loja/";
-  const ensureLink = (container, isFooter = false) => {
-    if (!container) return;
-    if (container.querySelector('a[href*="/loja/"], a[href="loja/"], a[href="../loja/"], a[href="../../loja/"]')) return;
-    const a = document.createElement("a");
-    a.href = href;
-    a.textContent = "Loja";
-    if (!isFooter) {
-      a.dataset.key = "loja";
-      if (location.pathname.startsWith("/loja")) a.setAttribute("aria-current", "page");
-    }
-    container.appendChild(a);
-  };
-
-  const sync = () => {
-    const host = document.getElementById("site-navbar");
-    const nav = (host && (host.querySelector("nav") || host)) || document.querySelector("header nav, .ta-nav");
-    ensureLink(nav, false);
-
-    const footerNavCol = Array.from(document.querySelectorAll("footer h2, footer h3, footer h4"))
-      .find((el) => /navega/i.test(el.textContent || ""))?.parentElement;
-    const footerList = footerNavCol && (footerNavCol.querySelector("ul, nav") || footerNavCol);
-    if (footerList && footerList.tagName === "UL") {
-      if (!footerList.querySelector('a[href*="/loja/"]')) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = href;
-        a.textContent = "Loja";
-        li.appendChild(a);
-        footerList.appendChild(li);
-      }
-    } else {
-      ensureLink(footerList, true);
-    }
-  };
-
-  const obs = new MutationObserver(sync);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  for (const d of [0, 120, 400, 1000, 2000]) setTimeout(sync, d);
-  window.addEventListener("load", sync);
-})();
-</script>
-  <script src="../assets/nav.js" defer></script>
-  <footer id="loja-footer" aria-label="Rodapé do site"></footer>
-  <script defer src="../assets/theme-prints.js"></script>
+<script src="../assets/nav.js" defer></script>
 </body>
 </html>

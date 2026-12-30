@@ -3,86 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Setups & Automação Linux — Tyago Store</title>
-  <meta name="description" content="Scripts, dotfiles, ajustes de tiling/Xorg/Wayland e hardening base para estações Linux.">
+  <title>Serviço de Setup Linux, Tiling &amp; Automação Sob Medida — Loja Tyago Alves</title>
+  <meta name="description" content="Configuração completa de estação Linux sob medida: tiling (i3wm/GNOME/Zorin), múltiplos monitores, dotfiles versionados, backup e hardening em Brasília-DF ou remoto.">
   <link rel="canonical" href="https://tyagoalves.github.io/loja/setups-e-automacao-linux/">
-  <meta property="og:title" content="Setups & Automação Linux — Tyago Store">
-  <meta property="og:description" content="Scripts, dotfiles, ajustes de tiling/Xorg/Wayland e hardening base para estações Linux.">
   <meta property="og:type" content="product">
+  <meta property="og:title" content="Serviço de Setup Linux, Tiling &amp; Automação Sob Medida">
+  <meta property="og:description" content="Atendimento presencial em Brasília-DF e remoto para todo o Brasil em 2 a 7 dias úteis, com orçamento fechado antes de iniciar.">
   <meta property="og:url" content="https://tyagoalves.github.io/loja/setups-e-automacao-linux/">
-  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-  <link rel="stylesheet" href="../css/loja.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Setups & Automação Linux", "description": "Scripts, dotfiles, ajustes de tiling/Xorg/Wayland e hardening base para estações Linux.", "category": "Serviço / Digital", "url": "https://tyagoalves.github.io/loja/setups-e-automacao-linux/", "brand": {"@type": "Brand", "name": "Tyago Store"}}</script>
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/servico-setup-linux.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../css/loja.css">
   <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Serviço de Setup Linux, Tiling & Automação Sob Medida","description":"Configuração completa da sua estação Linux: tiling, múltiplos monitores, dotfiles, backup e hardening prontos.","serviceType":"Consultoria e Implantação Linux","areaServed":["Brasília, DF","Brasil (Remoto)"],"image":"https://tyagoalves.github.io/loja/assets/servico-setup-linux.png","url":"https://tyagoalves.github.io/loja/setups-e-automacao-linux/","provider":{"@type":"Person","name":"Tyago Alves"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"249.00","availability":"https://schema.org/InStock"}}</script>
 </head>
 <body>
-  <main class="wrap" style="max-width:920px;margin:0 auto;padding:24px 16px;">
+  <div id="site-navbar"></div>
+
+  <main class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="../../">Início</a> / <a href="../">Loja</a> / <span>Setups & Automação Linux</span>
+      <a href="../../">Início</a><span>/</span><a href="../">Loja</a><span>/</span><span>Serviço de Setup Linux Sob Medida</span>
     </nav>
-    <div id="site-navbar" data-shared-nav="1">
-  <header class="ta-site ta-loja-header" id="ta-header-loja">
-    <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
-      <a class="ta-brand" href="../../" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
-        <span>Tyago<strong>Alves</strong></span>
-      </a>
-      <nav class="ta-nav" aria-label="Navegação principal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="../../loja/">Loja</a>
-        <a href="../../projetos/">Projetos</a>
-        <a href="../../guias/">Guias</a>
-        <a href="../../sobre/">Sobre</a>
-      </nav>
-      <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <a class="btn blue" href="../../loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
-        <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
-      </div>
-    </div>
-  </header>
-</div>
-    <section style="display:grid;gap:20px;">
-      <picture><source srcset="../../assets/prints/i3wm-personalizado.webp" type="image/webp"><img src="../../assets/prints/i3wm-personalizado.png" alt="Setups & Automação Linux" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;"></picture>
-      <div class="loja-card" style="padding:18px;border-radius:10px;">
-        <h2 style="margin-top:0;">Benefícios e escopo</h2>
-        <ul>
-        <li>Configuração reprodutível com foco em desempenho e fluxo local-first.</li>
-        <li>Documentação objetiva para manutenção sem depender de nuvem.</li>
-        <li>Suporte inicial para validação no seu hardware.</li>
-        </ul>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
-          <a class="btn" href="../../#contato">Solicitar / Contato</a>
-          <a class="btn secondary" href="../">Voltar para a Loja</a>
+
+    <div class="project-grid">
+      <article class="article-body">
+        <div class="back-row"><a class="back-link" href="../">← Voltar para a Loja</a></div>
+        <span class="cat-chip">Serviços · Sob Medida</span>
+        <h1>Serviço de Setup Linux, Tiling &amp; Automação Sob Medida</h1>
+        <p class="lead">Configuração personalizada da sua máquina Linux para trabalho, estudo ou desenvolvimento — com tiling fluido, múltiplos monitores calibrados, backups automáticos, dotfiles versionados e documentação clara de tudo o que foi feito.</p>
+
+        <div class="meta">
+          <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+          <span>Brasília, DF (Presencial) · Remoto (Todo o Brasil)</span><span class="sep">•</span>
+          <span>Prazo: 2 a 7 dias úteis</span>
         </div>
-      </div>
-    </section>
+
+        <div class="loja-detail-offer">
+          <div class="loja-detail-price-group">
+            <span class="loja-detail-price">a partir de R$ 249,00</span>
+            <span class="loja-detail-installment">Pix ou cartão · orçamento antes de iniciar</span>
+          </div>
+          <div class="loja-detail-cta-group">
+            <a class="btn blue" href="../../contato/?item=setups-e-automacao-linux">Pedir orçamento</a>
+            <a class="btn ghost" href="../">Voltar para a Loja</a>
+          </div>
+          <p class="loja-detail-sla"><strong>Canal &amp; SLA:</strong> E-mail / página Contato · resposta em até 1 dia útil com diagnóstico inicial e proposta fechada.</p>
+        </div>
+
+        <div class="toc-pills" aria-label="Atalhos da página">
+          <a href="#beneficios">O que entregamos</a>
+          <a href="#o-que-inclui">Escopo e prazos</a>
+          <a href="#como-adquirir">Etapas do serviço</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </div>
+
+        <figure class="cover">
+          <img src="../assets/servico-setup-linux.png" alt="Serviço de Setup Linux, Tiling e Automação Sob Medida com workspaces, dotfiles e atendimento Brasília/Remoto" width="1280" height="720" loading="eager">
+          <figcaption>Estação Linux sob medida: gerenciamento de janelas (i3wm/GNOME), calibragem de monitores, dotfiles versionados e rotina de backup.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <b>Orçamento fechado antes de começar:</b> Primeiro entendemos seu hardware, distribuição preferida e objetivos. Você recebe o escopo detalhado, valor fechado e prazo estimado (2 a 7 dias úteis) antes de qualquer pagamento.
+        </div>
+
+        <section id="beneficios">
+          <h2>O que muda na sua estação Linux<span class="dot">.</span></h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <b>Tiling e atalhos sob medida</b>
+              <p>Configuração limpa de i3wm, GNOME Tiling ou Zorin OS com atalhos confortáveis e troca rápida entre áreas de trabalho.</p>
+            </div>
+            <div class="feature-card">
+              <b>Monitores, vídeo e drivers</b>
+              <p>Resolução de problemas de múltiplos monitores, EDID, escala fracionária, áudio e aceleração gráfica no seu hardware.</p>
+            </div>
+            <div class="feature-card">
+              <b>Dotfiles e backup local-first</b>
+              <p>Configurações salvas de forma reproduzível junto com rotina de snapshots (Timeshift/rsync) para você nunca perder tempo reconfigurando.</p>
+            </div>
+            <div class="feature-card">
+              <b>Documentação + suporte inicial</b>
+              <p>Você recebe um guia curto dos atalhos e scripts aplicados, além de acompanhamento inicial para ajustes finos pós-entrega.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="o-que-inclui">
+          <h2>Escopo típico e condições<span class="dot">.</span></h2>
+          <ul>
+            <li><b>Diagnóstico inicial:</b> levantamento do notebook/desktop, GPU, monitores, periféricos e ferramentas que você utiliza diariamente.</li>
+            <li><b>Instalação ou ajuste do sistema:</b> Ubuntu, Zorin OS, Debian, Fedora, Linux Mint ou Arch Linux, conforme sua preferência.</li>
+            <li><b>Ambiente de produtividade &amp; dev:</b> terminal configurado, Git, SSH, Docker/linguagens, atalhos produtivos e hardening base.</li>
+            <li><b>Entrega documentada:</b> resumo por escrito do que foi alterado, onde ficam seus arquivos e como restaurar o backup.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Detalhes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Área de atendimento</td><td>Presencial em Brasília, DF (sob agendamento) e remoto para todo o Brasil</td></tr>
+                <tr><td>Prazo médio</td><td>2 a 7 dias úteis conforme a complexidade do escopo</td></tr>
+                <tr><td>Investimento inicial</td><td>A partir de R$ 249,00 (valor exato confirmado no orçamento)</td></tr>
+                <tr><td>Pagamento e garantia</td><td>Pix ou cartão · garantia de ajuste pós-entrega combinada por escrito</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="como-adquirir">
+          <h2>Como contratar em 3 passos<span class="dot">.</span></h2>
+          <ol>
+            <li>Clique em <b>Pedir orçamento</b> e conte qual é seu equipamento, distro atual (ou desejada) e o que quer resolver.</li>
+            <li>Em até 1 dia útil, enviamos a proposta com escopo, prazo exato (2 a 7 dias úteis), valor e forma de pagamento (Pix ou cartão).</li>
+            <li>Executamos o setup (presencial em Brasília-DF ou remoto acompanhado) e validamos tudo funcionando junto com você.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Perguntas frequentes<span class="dot">.</span></h2>
+          <details class="faq-item">
+            <summary>Como funciona o atendimento remoto para fora de Brasília?</summary>
+            <p>Fazemos em sessões acompanhadas por vídeo/voz e acesso remoto autorizado por você, com transparência total em cada comando executado.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Meus arquivos pessoais ficam seguros durante a configuração?</summary>
+            <p>Sim. Antes de qualquer ajuste estrutural ou formatação, orientamos e conferimos o backup completo dos seus arquivos pessoais.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Você também configura dual-boot com Windows ou correção de monitor sem EDID?</summary>
+            <p>Sim! Ambos podem ser incluídos no escopo do orçamento — basta informar esse detalhe ao enviar sua solicitação no Contato.</p>
+          </details>
+        </section>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>Resumo do serviço</h3>
+          <div class="loja-side-price">a partir de R$ 249,00</div>
+          <p class="loja-side-installment">Pix ou cartão · orçamento antes de iniciar</p>
+          <ul class="spec-list">
+            <li><span>Frente</span><b>Serviços</b></li>
+            <li><span>Presencial</span><b>Brasília, DF</b></li>
+            <li><span>Remoto</span><b>Todo o Brasil</b></li>
+            <li><span>Prazo</span><b>2 a 7 dias úteis</b></li>
+            <li><span>Canal &amp; SLA</span><b>Contato · até 1 dia útil</b></li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Linux</span>
+            <span class="chip">i3wm</span>
+            <span class="chip">GNOME/Zorin</span>
+            <span class="chip">Dotfiles</span>
+            <span class="chip">Brasília-DF</span>
+          </div>
+          <div class="side-links">
+            <a class="btn blue small" href="../../contato/?item=setups-e-automacao-linux">Pedir orçamento</a>
+            <a class="btn ghost small" href="mailto:tyagoalvesds@outlook.com.br?subject=Or%C3%A7amento%20Setup%20Linux%20Sob%20Medida">Enviar e-mail</a>
+            <a class="btn ghost small" href="../">Voltar para a Loja</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Outros itens na Loja</h3>
+          <a class="related-link" href="../scripts/"><b>Pacote de Scripts Pro</b><span>Produtos · R$ 69,00</span></a>
+          <a class="related-link" href="../e-books/"><b>Playbook Local-First (E-book)</b><span>Cursos · R$ 39,90</span></a>
+          <a class="related-link" href="../ferramentas-e-templates-web/"><b>Template Portal Estático</b><span>Sites · R$ 149,00</span></a>
+          <a class="related-link" href="../produtos-fisicos/"><b>Curadoria Setup Dev &amp; Periféricos</b><span>Objetos · a partir de R$ 79,90</span></a>
+        </div>
+      </aside>
+    </div>
   </main>
-  <script src="../../assets/theme.js"></script>
 
-  <script src="../../assets/theme.js"></script>
+  <footer id="loja-footer"></footer>
 
-
-<script>
-  (() => {
-    const syncHdr = () => {
-      const host = document.getElementById("site-navbar");
-      if (!host) return;
-      if (typeof window.__taRenderNav === "function") {
-        try { window.__taRenderNav(); } catch (_) {}
-      }
-      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
-      if (hdr) {
-        hdr.style.setProperty("display", "block", "important");
-        hdr.style.setProperty("visibility", "visible", "important");
-        hdr.style.setProperty("opacity", "1", "important");
-      }
-    };
-    document.addEventListener("DOMContentLoaded", syncHdr);
-    window.addEventListener("load", syncHdr);
-    setTimeout(syncHdr, 250);
-  })();
-  </script>
-  <script src="../../assets/nav.js"></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+  <script src="../../assets/theme.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </body>
 </html>

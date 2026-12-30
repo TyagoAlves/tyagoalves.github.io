@@ -1,43 +1,190 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Gerenciador AD — Tyago Alves</title>
-  <meta name="description" content="Utilitário em PowerShell 5.1 e Windows Forms para provisionamento, auditoria e espelhamento de grupos no Active Directory.">
-  <link rel="stylesheet" href="../../style/style.css?v=3">
-  <script src="../../assets/theme.js" defer></script>
-  <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciador AD — Tyago Alves</title>
+<meta name="description" content="Aplicativo administrativo em PowerShell 5.1 + Windows Forms para operações do dia a dia no Active Directory (RSAT), com configuração externa em padroes.json.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gerenciador AD — Tyago Alves">
+<meta property="og:description" content="Aplicativo administrativo em PowerShell 5.1 + Windows Forms para operações do dia a dia no Active Directory (RSAT), com configuração externa em padroes.json.">
+<meta property="og:image" content="https://tyagoalves.github.io/assets/prints/gerenciador-ad.png">
+<meta property="og:url" content="https://tyagoalves.github.io/projetos/gerenciador-ad/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tyagoalves.github.io/assets/prints/gerenciador-ad.png">
 </head>
 <body>
-  <div id="site-navbar"></div>
-  <main class="wrap">
-    <nav class="breadcrumb" aria-label="Caminho">
-      <a href="../../">Início</a> / <a href="../">Projetos</a> / <span>Gerenciador AD</span>
-    </nav>
-    <header class="proj-head">
-      <h1>Gerenciador AD</h1>
-      <p class="lead">Provisionamento, espelhamento de grupos e auditoria em Active Directory com interface local em PowerShell 5.1 e Windows Forms.</p>
-    </header>
-    <figure class="proj-media">
-      <img src="../../assets/prints/gerenciador-ad.png" alt="Interface do Gerenciador AD" loading="eager">
-      <figcaption>Painel do Gerenciador AD para operações administrativas em lote.</figcaption>
-    </figure>
-    <section class="proj-sec">
-      <h2>Principais recursos</h2>
-      <ul>
-        <li>Criação e padronização de contas com validação de atributos.</li>
-        <li>Espelhamento de grupos e auditoria rápida de permissões.</li>
-        <li>Execução local sem dependência de serviços externos.</li>
-      </ul>
-    </section>
-    <section class="proj-sec">
-      <h2>Repositório</h2>
-      <p><a class="btn blue" href="https://github.com/TyagoAlves" target="_blank" rel="noopener">Ver no GitHub</a></p>
-    </section>
-  </main>
-  <footer id="loja-footer"></footer>
-  <script src="../../assets/nav.js"></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+
+<div id="site-navbar"></div>
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>Gerenciador AD</span></div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
+      <span class="cat-chip" style="background:var(--blue)">Infraestrutura &amp; TI · Active Directory</span>
+      <h1>Gerenciador AD: painel administrativo em PowerShell + Windows Forms para Active Directory</h1>
+      <p class="lead">Aplicativo administrativo em <strong>PowerShell 5.1 + Windows Forms</strong> para centralizar operações do dia a dia no Active Directory (RSAT) — cadastro padronizado, reset de senha, espelhamento de grupos, movimentação de máquinas em lote e auditoria de inconsistências.</p>
+
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>30/12/2026</span><span class="sep">•</span>
+        <span>PowerShell 5.1 · RSAT</span><span class="sep">•</span>
+        <span>4 min de leitura</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn blue" href="https://github.com/TyagoAlves/Gerenciador-AD" target="_blank" rel="noopener">Ver código no GitHub →</a>
+      </div>
+
+      <div class="toc-pills" aria-label="Atalhos da página">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#configuracao">Configuração (padroes.json)</a>
+        <a href="#como-executar">Como executar</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <figure class="cover">
+        <img src="../../assets/prints/gerenciador-ad.png" alt="Tela inicial do Gerenciador Administrativo do Active Directory com menu lateral de operações e resumo de sessão ativa" width="1280" height="820" loading="eager">
+        <figcaption>Página inicial do Gerenciador AD com login único na sessão e acesso direto às rotinas de usuários, grupos, máquinas, relatórios e auditoria.</figcaption>
+      </figure>
+
+      <div class="callout"><b>Versão limpa e agnóstica de ambiente:</b> o código não contém dados fixos de nenhuma organização. Empresas, escritórios, departamentos, cargos, setores, domínio de e-mail e OUs são configurados em tempo de execução e salvos localmente em <code>%APPDATA%\Gerenciador-AD\padroes.json</code>.</div>
+
+      <section id="funcionalidades">
+        <h2>Funcionalidades principais<span class="dot">.</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card"><b>Cadastro e padronização</b><p>Cria ou padroniza usuários existentes aplicando descrição no formato <code>SETOR - Ticket NUMERO</code> e suporte a cobertura (<code>SETOR - Final da Cobertura DATA - Ticket NUMERO</code>).</p></div>
+          <div class="feature-card"><b>Reset e desbloqueio de senha</b><p>Localiza a conta, gera senha temporária, desbloqueia e redefine o acesso forçando a troca no próximo logon.</p></div>
+          <div class="feature-card"><b>Gerenciamento e espelhamento de grupos</b><p>Consulta, adiciona, remove, compara e copia (espelha) associações de grupos entre usuários sem erros manuais.</p></div>
+          <div class="feature-card"><b>Desativação com rastreabilidade</b><p>Desativa a conta, registra histórico no atributo <code>info</code>, remove grupos de permissão e move o objeto para a OU de desativados.</p></div>
+          <div class="feature-card"><b>Movimentação de máquinas em lote</b><p>Valida e move computadores entre OUs aceitando tanto caminho amigável quanto Distinguished Name (DN).</p></div>
+          <div class="feature-card"><b>Relatórios e alteração em massa</b><p>Gera relatórios por cargo, cobertura, ativos, desativados e inativos há mais de 90 dias, além de padronizar atributos em lote.</p></div>
+          <div class="feature-card"><b>Histórico no atributo info</b><p>Consulta e mantém o histórico detalhado das alterações administrativas diretamente no atributo <code>info</code> do objeto no AD.</p></div>
+          <div class="feature-card"><b>Central de inconsistências</b><p>Auditoria somente leitura para detectar cadastros incompletos e estações fora da OU padrão, com exportação para CSV.</p></div>
+        </div>
+      </section>
+
+      <section id="configuracao">
+        <h2>Configuração inicial (padroes.json)<span class="dot">.</span></h2>
+        <p>No primeiro uso, o aplicativo gera automaticamente o arquivo <code>%APPDATA%\Gerenciador-AD\padroes.json</code>. Ajuste os valores de exemplo para a estrutura do seu domínio pelo menu <b>Valores padronizados</b> ou editando o JSON diretamente:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Chave</th><th>Descrição</th><th>Exemplo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Empresas</code></td><td>Empresas aceitas no cadastro</td><td><code>["MINHA-EMPRESA"]</code></td></tr>
+              <tr><td><code>Escritorios</code></td><td>Escritórios ou unidades</td><td><code>["MATRIZ"]</code></td></tr>
+              <tr><td><code>Departamentos</code></td><td>Departamentos corporativos</td><td><code>["TI", "FINANCEIRO"]</code></td></tr>
+              <tr><td><code>Cargos</code></td><td>Cargos válidos para padronização</td><td><code>["Analista", "Coordenador"]</code></td></tr>
+              <tr><td><code>Setores</code></td><td>Setores usados na descrição das contas</td><td><code>["TI", "RH"]</code></td></tr>
+              <tr><td><code>EmailDominio</code></td><td>Sufixo usado para geração de UPN e e-mail</td><td><code>"minhaempresa.com.br"</code></td></tr>
+              <tr><td><code>OUUsuarios</code></td><td>DN da OU onde novos usuários são criados</td><td><code>"OU=USUARIOS,DC=minhaempresa,DC=com,DC=br"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A OU de desativados é derivada automaticamente de <code>OUUsuarios</code>, substituindo a primeira ocorrência de <code>OU=</code> por <code>OU=DESATIVADOS</code>. Em <b>Mover máquinas</b> e na <b>Central de inconsistências</b>, o painel aceita tanto caminho amigável (<code>dominio.com.br/WORKSTATIONS/OU_DESTINO/</code>) quanto DN completo (<code>OU=OU_DESTINO,OU=WORKSTATIONS,DC=dominio,DC=com,DC=br</code>).</p>
+      </section>
+
+      <section id="como-executar">
+        <h2>Requisitos e como executar<span class="dot">.</span></h2>
+        <ul>
+          <li><b>Sistema:</b> Windows 10/11 ou Windows Server com <b>PowerShell 5.1</b>.</li>
+          <li><b>Módulo AD:</b> <b>RSAT</b> com o módulo <code>ActiveDirectory</code> instalado na estação.</li>
+          <li><b>Permissões:</b> credencial administrativa válida no domínio (informada no formato <code>dominio\administrador</code>).</li>
+        </ul>
+        <pre><code>git clone https://github.com/TyagoAlves/Gerenciador-AD.git
+cd Gerenciador-AD
+
+# Executa o painel administrativo em PowerShell 5.1 + Windows Forms
+powershell -ExecutionPolicy Bypass -File Gerenciador-AD-Limpo.ps1</code></pre>
+      </section>
+
+      <section id="seguranca">
+        <h2>Segurança e governança<span class="dot">.</span></h2>
+        <ul>
+          <li><b>Credencial apenas em memória:</b> solicitada uma única vez no login inicial e mantida somente durante a execução ativa.</li>
+          <li><b>Descarte automático:</b> ao fechar a janela principal, a referência da credencial é descartada imediatamente.</li>
+          <li><b>Confirmação explícita:</b> operações críticas — como desativação, remoção de grupos e alterações em massa — exigem confirmação do operador antes de gravar no AD.</li>
+          <li><b>Auditoria não destrutiva:</b> a Central de inconsistências opera estritamente em modo somente leitura, com exportação em CSV para análise externa.</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>Preciso editar o código para adaptar à minha empresa?</summary>
+          <p>Não. Esta versão limpa separa todos os valores organizacionais em <code>%APPDATA%\Gerenciador-AD\padroes.json</code>, editável pela própria aba <b>Valores padronizados</b> dentro do app.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O aplicativo salva minha senha administrativa em disco?</summary>
+          <p>Não. A credencial é solicitada no login, armazenada apenas em memória durante a sessão e descartada ao encerrar o aplicativo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Onde fica registrado o histórico das alterações feitas nas contas?</summary>
+          <p>As ações administrativas ficam gravadas no atributo <code>info</code> (observações) do próprio objeto no Active Directory, garantindo rastreabilidade entre operadores.</p>
+        </details>
+        <details class="faq-item">
+          <summary>A Central de inconsistências modifica objetos no domínio?</summary>
+          <p>Não. Ela funciona exclusivamente em modo somente leitura para diagnosticar cadastros incompletos e estações fora da OU esperada, permitindo exportar os resultados em CSV.</p>
+        </details>
+      </section>
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>Ficha técnica</h3>
+        <ul class="spec-list">
+          <li><span>Categoria</span><b>Infraestrutura &amp; TI</b></li>
+          <li><span>Linguagem</span><b>PowerShell 5.1</b></li>
+          <li><span>Interface</span><b>Windows Forms</b></li>
+          <li><span>Dependência</span><b>RSAT · ActiveDirectory</b></li>
+          <li><span>Configuração</span><b>padroes.json local</b></li>
+          <li><span>Licença</span><b>Uso livre / Adaptação</b></li>
+        </ul>
+        <div class="chips">
+          <span class="chip">PowerShell 5.1</span>
+          <span class="chip">Windows Forms</span>
+          <span class="chip">Active Directory</span>
+          <span class="chip">RSAT</span>
+          <span class="chip">JSON</span>
+          <span class="chip">Infra TI</span>
+        </div>
+        <div class="side-links">
+          <a class="btn blue small" href="https://github.com/TyagoAlves/Gerenciador-AD" target="_blank" rel="noopener">Ver código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Outros projetos no blog</h3>
+        <a class="related-link" href="https://tyagoalves.github.io/wintools/"><b>WinTools</b><span>Atalhos estilo Windows no Linux</span></a>
+        <a class="related-link" href="../brsense/"><b>BRSense</b><span>Firewall FreeBSD PF · AWS</span></a>
+        <a class="related-link" href="../antigravity-no-linux/"><b>Antigravity no Linux</b><span>Guia Linux · Script Bash</span></a>
+        <a class="related-link" href="../opencode-lite/"><b>OpenCode Lite</b><span>IA no terminal · Ollama</span></a>
+        <a class="related-link" href="../prontuario-para-psicologos/"><b>Prontuário Psicológico</b><span>Gestão clínica e LGPD</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer id="loja-footer"></footer>
+<script src="../../assets/theme.js?v=5"></script>
+<script src="../../assets/nav.js" defer></script>
 </body>
 </html>

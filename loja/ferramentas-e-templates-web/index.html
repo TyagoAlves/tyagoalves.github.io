@@ -3,86 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ferramentas & Templates Web — Tyago Store</title>
-  <meta name="description" content="Bases estáticas e utilitários web leves (anonimização local, painéis e portfólios).">
+  <title>Template Portal &amp; Portfólio Estático Local-First — Loja Tyago Alves</title>
+  <meta name="description" content="Template web estático em HTML, CSS e JS puro com tema claro/escuro sincronizado, catálogo de projetos, páginas de detalhe e deploy no GitHub Pages.">
   <link rel="canonical" href="https://tyagoalves.github.io/loja/ferramentas-e-templates-web/">
-  <meta property="og:title" content="Ferramentas & Templates Web — Tyago Store">
-  <meta property="og:description" content="Bases estáticas e utilitários web leves (anonimização local, painéis e portfólios).">
   <meta property="og:type" content="product">
+  <meta property="og:title" content="Template Portal &amp; Portfólio Estático Local-First">
+  <meta property="og:description" content="Base completa para publicar seu portal, portfólio e loja estática sem frameworks pesados e com carregamento instantâneo.">
   <meta property="og:url" content="https://tyagoalves.github.io/loja/ferramentas-e-templates-web/">
-  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-  <link rel="stylesheet" href="../css/loja.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Ferramentas & Templates Web", "description": "Bases estáticas e utilitários web leves (anonimização local, painéis e portfólios).", "category": "Licença / Código", "url": "https://tyagoalves.github.io/loja/ferramentas-e-templates-web/", "brand": {"@type": "Brand", "name": "Tyago Store"}}</script>
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/template-portal-estatico.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../css/loja.css">
   <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Template Portal & Portfólio Estático Local-First","description":"Base completa em HTML, CSS e JS puro com tema claro/escuro, catálogo de projetos, loja e deploy em minutos.","category":"Sites","image":"https://tyagoalves.github.io/loja/assets/template-portal-estatico.png","url":"https://tyagoalves.github.io/loja/ferramentas-e-templates-web/","brand":{"@type":"Brand","name":"Tyago Store"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"149.00","availability":"https://schema.org/InStock"}}</script>
 </head>
 <body>
-  <main class="wrap" style="max-width:920px;margin:0 auto;padding:24px 16px;">
+  <div id="site-navbar"></div>
+
+  <main class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="../../">Início</a> / <a href="../">Loja</a> / <span>Ferramentas & Templates Web</span>
+      <a href="../../">Início</a><span>/</span><a href="../">Loja</a><span>/</span><span>Template Portal &amp; Portfólio Estático</span>
     </nav>
-    <div id="site-navbar" data-shared-nav="1">
-  <header class="ta-site ta-loja-header" id="ta-header-loja">
-    <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
-      <a class="ta-brand" href="../../" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
-        <span>Tyago<strong>Alves</strong></span>
-      </a>
-      <nav class="ta-nav" aria-label="Navegação principal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="../../loja/">Loja</a>
-        <a href="../../projetos/">Projetos</a>
-        <a href="../../guias/">Guias</a>
-        <a href="../../sobre/">Sobre</a>
-      </nav>
-      <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <a class="btn blue" href="../../loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
-        <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
-      </div>
-    </div>
-  </header>
-</div>
-    <section style="display:grid;gap:20px;">
-      <picture><source srcset="../../assets/prints/anonimizador-local.webp" type="image/webp"><img src="../../assets/prints/anonimizador-local.png" alt="Ferramentas & Templates Web" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;"></picture>
-      <div class="loja-card" style="padding:18px;border-radius:10px;">
-        <h2 style="margin-top:0;">Benefícios e escopo</h2>
-        <ul>
-        <li>Arquitetura limpa, rápida e compatível com hospedagem estática.</li>
-        <li>Tema claro/escuro e SEO básico prontos para adaptar.</li>
-        <li>Entrega organizada para publicação imediata.</li>
-        </ul>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
-          <a class="btn" href="../../#contato">Solicitar / Contato</a>
-          <a class="btn secondary" href="../">Voltar para a Loja</a>
+
+    <div class="project-grid">
+      <article class="article-body">
+        <div class="back-row"><a class="back-link" href="../">← Voltar para a Loja</a></div>
+        <span class="cat-chip">Sites · Template Próprio</span>
+        <h1>Template Portal &amp; Portfólio Estático Local-First</h1>
+        <p class="lead">Estrutura completa em HTML5, CSS com variáveis de tema e JavaScript puro para você publicar seu portfólio técnico, blog de guias e vitrine de projetos no GitHub Pages ou Cloudflare Pages sem servidor e sem mensalidade.</p>
+
+        <div class="meta">
+          <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+          <span>Frente: Sites</span><span class="sep">•</span>
+          <span>Código-fonte completo + Guia de deploy</span>
         </div>
-      </div>
-    </section>
+
+        <div class="loja-detail-offer">
+          <div class="loja-detail-price-group">
+            <span class="loja-detail-price">R$ 149,00</span>
+            <span class="loja-detail-installment">Pix ou até 3x sem juros</span>
+          </div>
+          <div class="loja-detail-cta-group">
+            <a class="btn blue" href="../../contato/?item=ferramentas-e-templates-web">Solicitar agora</a>
+            <a class="btn ghost" href="../">Voltar para a Loja</a>
+          </div>
+          <p class="loja-detail-sla"><strong>Canal &amp; SLA:</strong> E-mail / página Contato · resposta em até 1 dia útil com confirmação de pagamento e entrega do repositório/ZIP.</p>
+        </div>
+
+        <div class="toc-pills" aria-label="Atalhos da página">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#o-que-inclui">O que inclui</a>
+          <a href="#como-adquirir">Como adquirir</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </div>
+
+        <figure class="cover">
+          <img src="../assets/template-portal-estatico.png" alt="Prévia do Template Portal e Portfólio Estático Local-First com layout limpo e métricas de performance" width="1280" height="720" loading="eager">
+          <figcaption>Layout responsivo com barra de navegação unificada, modo claro/escuro persistente e páginas de projeto padronizadas.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <b>Zero build, zero hospedagem cara:</b> Todo o template foi projetado para rodar como arquivos estáticos puros — basta editar seus textos, trocar a foto de perfil e subir para o GitHub Pages, Cloudflare Pages ou Netlify gratuitamente.
+        </div>
+
+        <section id="beneficios">
+          <h2>Destaques do template<span class="dot">.</span></h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <b>Tema Claro &amp; Escuro sincronizado</b>
+              <p>Variáveis CSS completas com persistência em <code>localStorage</code> e troca instantânea sem flash visual.</p>
+            </div>
+            <div class="feature-card">
+              <b>Padrão editorial de projetos</b>
+              <p>Página de detalhe com índice rápido, cards de recursos, tabela, blocos de código com botão copiar, FAQ e sidebar fixa.</p>
+            </div>
+            <div class="feature-card">
+              <b>SEO e acessibilidade prontos</b>
+              <p>Estrutura semântica, Open Graph, JSON-LD, breadcrumbs, página 404 personalizada e foco visível para teclado.</p>
+            </div>
+            <div class="feature-card">
+              <b>Código limpo e editável</b>
+              <p>Sem dependências pesadas de <code>node_modules</code> — você mantém controle total de cada linha de HTML, CSS e JS.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="o-que-inclui">
+          <h2>O que você recebe no pacote<span class="dot">.</span></h2>
+          <ul>
+            <li><b>Páginas prontas:</b> Home com destaque de projetos, página Projetos com filtros, página de Detalhe padrão documentação, Guias, Sobre, Contato, Loja/Catálogo e 404.</li>
+            <li><b>Sistema de Chrome unificado:</b> cabeçalho sticky com menu responsivo e rodapé em 4 colunas gerenciados em um único arquivo JS/CSS.</li>
+            <li><b>Catálogo movido a JSON:</b> adicione novos projetos ou produtos editando apenas um arquivo <code>.json</code> estruturado.</li>
+            <li><b>Guia de publicação:</b> passo a passo de customização de marca, cores, domínio próprio e checklist antes de publicar.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Especificação</th><th>Detalhes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Stack</td><td>HTML5, CSS3 (Custom Properties), JavaScript Vanilla</td></tr>
+                <tr><td>Entrega</td><td>Arquivo ZIP / repositório privado enviado após confirmação</td></tr>
+                <tr><td>Hospedagem compatível</td><td>GitHub Pages, Cloudflare Pages, Netlify, Nginx ou Apache</td></tr>
+                <tr><td>Personalização opcional</td><td>Possível contratar adaptação sob medida via orçamento separado</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="como-adquirir">
+          <h2>Como adquirir<span class="dot">.</span></h2>
+          <ol>
+            <li>Envie sua solicitação em <b>Solicitar agora</b> (página Contato ou e-mail) indicando se deseja apenas o template ou também ajuda na publicação inicial.</li>
+            <li>Em até 1 dia útil, confirmamos pagamento (Pix ou até 3x sem juros) e condições de entrega e suporte inicial.</li>
+            <li>Após a confirmação, enviamos o pacote completo com o código-fonte limpo e o manual de personalização.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Perguntas frequentes<span class="dot">.</span></h2>
+          <details class="faq-item">
+            <summary>Posso usar o template no meu domínio próprio?</summary>
+            <p>Sim! A licença permite usar no seu portfólio pessoal ou profissional com domínio próprio em qualquer provedor estático.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso saber React, Next.js ou Docker para editar?</summary>
+            <p>Não. Conhecimentos básicos de HTML e texto já bastam para personalizar todo o conteúdo, cores e links seguindo o guia incluído.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês também fazem a personalização completa para mim?</summary>
+            <p>Sim, se preferir receber o site já publicado com seu texto, identidade e domínio configurados, basta mencionar isso no Contato para receber um orçamento fechado.</p>
+          </details>
+        </section>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>Resumo da oferta</h3>
+          <div class="loja-side-price">R$ 149,00</div>
+          <p class="loja-side-installment">Pix ou até 3x sem juros</p>
+          <ul class="spec-list">
+            <li><span>Frente</span><b>Sites</b></li>
+            <li><span>Origem</span><b>Próprio · Código Limpo</b></li>
+            <li><span>Entrega</span><b>ZIP / Código-fonte</b></li>
+            <li><span>Canal</span><b>E-mail / Contato</b></li>
+            <li><span>Prazo resposta</span><b>Até 1 dia útil</b></li>
+          </ul>
+          <div class="chips">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS Vars</span>
+            <span class="chip">JS Puro</span>
+            <span class="chip">GitHub Pages</span>
+            <span class="chip">Dark/Light</span>
+          </div>
+          <div class="side-links">
+            <a class="btn blue small" href="../../contato/?item=ferramentas-e-templates-web">Solicitar agora</a>
+            <a class="btn ghost small" href="mailto:tyagoalvesds@outlook.com.br?subject=Pedido%20Template%20Portal%20Est%C3%A1tico">Enviar e-mail</a>
+            <a class="btn ghost small" href="../">Voltar para a Loja</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Outros itens na Loja</h3>
+          <a class="related-link" href="../softwares/"><b>Kit Utilitários Web Offline</b><span>Produtos · R$ 89,00</span></a>
+          <a class="related-link" href="../scripts/"><b>Pacote de Scripts Pro</b><span>Produtos · R$ 69,00</span></a>
+          <a class="related-link" href="../e-books/"><b>Playbook Local-First (E-book)</b><span>Cursos · R$ 39,90</span></a>
+          <a class="related-link" href="../setups-e-automacao-linux/"><b>Serviço de Setup Linux</b><span>Serviços · a partir de R$ 249,00</span></a>
+        </div>
+      </aside>
+    </div>
   </main>
-  <script src="../../assets/theme.js"></script>
 
-  <script src="../../assets/theme.js"></script>
+  <footer id="loja-footer"></footer>
 
-
-<script>
-  (() => {
-    const syncHdr = () => {
-      const host = document.getElementById("site-navbar");
-      if (!host) return;
-      if (typeof window.__taRenderNav === "function") {
-        try { window.__taRenderNav(); } catch (_) {}
-      }
-      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
-      if (hdr) {
-        hdr.style.setProperty("display", "block", "important");
-        hdr.style.setProperty("visibility", "visible", "important");
-        hdr.style.setProperty("opacity", "1", "important");
-      }
-    };
-    document.addEventListener("DOMContentLoaded", syncHdr);
-    window.addEventListener("load", syncHdr);
-    setTimeout(syncHdr, 250);
-  })();
-  </script>
-  <script src="../../assets/nav.js"></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+  <script src="../../assets/theme.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </body>
 </html>

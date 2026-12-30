@@ -3,39 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página não encontrada — Tyago Alves</title>
+  <title>Página não encontrada (404) — Tyago Alves</title>
+  <meta name="description" content="A página solicitada não foi encontrada no portal de Tyago Alves. Use os atalhos para voltar ao início, projetos, guias, loja ou contato.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
-        document.documentElement.setAttribute("data-theme", (saved === "light" || saved === "dark") ? saved : "dark");
+        var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark") ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+        document.documentElement.classList.toggle("light", mode === "light");
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
-  <link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+  <link rel="stylesheet" href="/assets/portal.css?v=3">
+  <link rel="stylesheet" href="/assets/chrome.css" data-ta-chrome="1">
   <style>
-    .not-found{max-width:720px;margin:72px auto;padding:36px 24px;text-align:center}
-    .not-found h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 12px}
-    .not-found p{opacity:.85;margin:0 0 24px}
-    .not-found .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .not-found-wrap {
+      padding: 56px 20px 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .not-found-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+    .not-found-code {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .not-found-card h1 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .not-found-card p {
+      color: var(--sub);
+      font-size: 1.02rem;
+      margin: 0 auto 26px;
+      max-width: 52ch;
+    }
+    .not-found-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .not-found-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .not-found-links a {
+      color: var(--sub);
+      text-decoration: none;
+    }
+    .not-found-links a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .not-found-wrap {
+        padding: 32px 16px 20px;
+      }
+      .not-found-card {
+        padding: 28px 20px;
+      }
+      .not-found-actions {
+        flex-direction: column;
+      }
+      .not-found-actions .btn {
+        width: 100%;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="./assets/chrome.css" data-ta-chrome="1">
 </head>
 <body>
   <div id="site-navbar"></div>
-  <main class="not-found">
-    <h1>404</h1>
-    <p>Essa página não foi encontrada ou mudou de endereço no portal.</p>
-    <div class="actions">
-      <a class="btn blue" href="https://tyagoalves.github.io/">Voltar ao início</a>
-      <a class="btn ghost" href="https://tyagoalves.github.io/projetos/">Ver projetos</a>
-    </div>
+
+  <main class="wrap not-found-wrap">
+    <section class="not-found-card" aria-labelledby="nf-title">
+      <span class="not-found-code">Erro 404</span>
+      <h1 id="nf-title">Página não encontrada</h1>
+      <p>O endereço que você tentou acessar não existe, foi movido ou está temporariamente indisponível no portal.</p>
+      <div class="not-found-actions">
+        <a class="btn blue" href="/">Voltar ao início</a>
+        <a class="btn ghost" href="/projetos/">Explorar projetos</a>
+        <a class="btn ghost" href="/loja/">Visitar a loja</a>
+      </div>
+      <nav class="not-found-links" aria-label="Atalhos de recuperação">
+        <a href="/">Início</a>
+        <a href="/projetos/">Projetos</a>
+        <a href="/guias/">Blog &amp; Guias</a>
+        <a href="/loja/">Loja</a>
+        <a href="/contato/">Contato</a>
+      </nav>
+    </section>
   </main>
-  <script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
-  <script src="./assets/nav.js"></script>
+
   <footer id="loja-footer" aria-label="Rodapé do site"></footer>
-  <script defer src="./assets/theme-prints.js"></script>
+  <script src="/assets/nav.js" defer></script>
 </body>
 </html>

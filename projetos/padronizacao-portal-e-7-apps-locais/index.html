@@ -10,8 +10,18 @@
 <meta property="og:description" content="Como unificamos layout, navegação, localStorage e ausência de CDN no catálogo.">
 <meta property="og:url" content="https://tyagoalves.github.io/projetos/padronizacao-portal-e-7-apps-locais/">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
 <link rel="stylesheet" href="../../assets/theme.css?v=7">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
 <style id="sidebar-related-contrast-fix">
   html:not([data-theme="light"]) aside a span,
   html:not([data-theme="light"]) aside a small,
@@ -93,7 +103,6 @@
 </aside>
 </main>
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 <footer id="loja-footer"></footer>
   <script src="../../assets/nav.js" defer></script>
   <script defer src="../../assets/theme-prints.js"></script>

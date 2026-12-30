@@ -1,5 +1,197 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../setups-e-automacao-linux/"><link rel="canonical" href="../setups-e-automacao-linux/"><title>Redirecionando…</title>  <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
-</head><body><p>Redirecionando para <a href="../setups-e-automacao-linux/">../setups-e-automacao-linux/</a>…</p><script>location.replace('../setups-e-automacao-linux/');</script>  <script defer src="../../assets/nav.js"></script>
-  <footer id="loja-footer" aria-label="Rodapé do site"></footer>
-  <script defer src="../../assets/theme-prints.js"></script>
-</body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacote de Scripts Pro: Linux, PowerShell &amp; Rotinas de Suporte — Loja Tyago Alves</title>
+  <meta name="description" content="Mais de 25 scripts auditáveis em Bash, PowerShell e Python para diagnóstico, backup, rede, limpeza e suporte técnico em Linux e Windows.">
+  <link rel="canonical" href="https://tyagoalves.github.io/loja/scripts/">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Pacote de Scripts Pro: Linux, PowerShell &amp; Rotinas de Suporte">
+  <meta property="og:description" content="Coleção testada de automações com modo dry-run, logs claros e documentação direta para suporte técnico e administração.">
+  <meta property="og:url" content="https://tyagoalves.github.io/loja/scripts/">
+  <meta property="og:image" content="https://tyagoalves.github.io/loja/assets/pacote-scripts-pro.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/111445741?v=4">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme") || localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+        var mode = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../css/loja.css">
+  <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Pacote de Scripts Pro: Linux, PowerShell & Rotinas de Suporte","description":"Coleção testada de scripts em Bash, PowerShell e Python para auditoria, backup, rede e suporte técnico.","category":"Produtos","image":"https://tyagoalves.github.io/loja/assets/pacote-scripts-pro.png","url":"https://tyagoalves.github.io/loja/scripts/","brand":{"@type":"Brand","name":"Tyago Store"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"69.00","availability":"https://schema.org/InStock"}}</script>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Início</a><span>/</span><a href="../">Loja</a><span>/</span><span>Pacote de Scripts Pro</span>
+    </nav>
+
+    <div class="project-grid">
+      <article class="article-body">
+        <div class="back-row"><a class="back-link" href="../">← Voltar para a Loja</a></div>
+        <span class="cat-chip">Produtos · Automação Própria</span>
+        <h1>Pacote de Scripts Pro: Linux, PowerShell &amp; Rotinas de Suporte</h1>
+        <p class="lead">Mais de 25 scripts organizados, comentados e prontos para rodar em Bash (Linux), PowerShell (Windows) e Python — focados em inventário, diagnóstico de rede, backups verificáveis e suporte técnico ágil.</p>
+
+        <div class="meta">
+          <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+          <span>Frente: Produtos</span><span class="sep">•</span>
+          <span>Bash · PowerShell · Python</span>
+        </div>
+
+        <div class="loja-detail-offer">
+          <div class="loja-detail-price-group">
+            <span class="loja-detail-price">R$ 69,00</span>
+            <span class="loja-detail-installment">Pix ou até 2x</span>
+          </div>
+          <div class="loja-detail-cta-group">
+            <a class="btn blue" href="../../contato/?item=scripts">Solicitar agora</a>
+            <a class="btn ghost" href="../">Voltar para a Loja</a>
+          </div>
+          <p class="loja-detail-sla"><strong>Canal &amp; SLA:</strong> E-mail / página Contato · resposta em até 1 dia útil com instruções de pagamento e envio do pacote digital.</p>
+        </div>
+
+        <div class="toc-pills" aria-label="Atalhos da página">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#o-que-inclui">Rotinas incluídas</a>
+          <a href="#como-adquirir">Como adquirir</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </div>
+
+        <figure class="cover">
+          <img src="../assets/pacote-scripts-pro.png" alt="Prévia do terminal executando o Pacote de Scripts Pro em Bash, PowerShell e Python" width="1280" height="720" loading="eager">
+          <figcaption>Rotinas organizadas por sistema com saída padronizada, modo dry-run e exportação de relatório.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <b>100% texto legível e auditável:</b> Nenhum binário ofuscado. Você lê cada linha antes de executar, pode adaptar parâmetros à sua infraestrutura e conta com flag <code>--dry-run</code> nos scripts que modificam arquivos.
+        </div>
+
+        <section id="beneficios">
+          <h2>Por que economiza horas toda semana<span class="dot">.</span></h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <b>Modo dry-run e logs</b>
+              <p>Simule o que será alterado antes de executar de fato, com registro claro de cada etapa em arquivo de log.</p>
+            </div>
+            <div class="feature-card">
+              <b>Linux + Windows no mesmo kit</b>
+              <p>Cobre desde estações Ubuntu/Debian/Zorin/Fedora até ambientes Windows 10/11 via PowerShell nativo.</p>
+            </div>
+            <div class="feature-card">
+              <b>Relatórios em HTML/CSV</b>
+              <p>Gere inventário de hardware, espaço em disco, latência de rede e status de serviços pronto para anexar em chamados.</p>
+            </div>
+            <div class="feature-card">
+              <b>Documentação objetiva</b>
+              <p>Cada pasta traz um <code>README.md</code> com exemplos de comando, pré-requisitos e opções disponíveis.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="o-que-inclui">
+          <h2>Principais categorias de scripts incluídas<span class="dot">.</span></h2>
+          <ul>
+            <li><b>Auditoria &amp; Inventário (Linux/Windows):</b> coleta rápida de CPU, RAM, discos/SMART, interfaces de rede e pacotes instalados.</li>
+            <li><b>Backup &amp; Integridade:</b> rotinas de backup incremental com <code>rsync</code>, rotação por data e conferência de checksum SHA-256.</li>
+            <li><b>Diagnóstico de Rede:</b> teste em lote de DNS, gateway, latência, portas abertas e diagnóstico de conectividade.</li>
+            <li><b>Manutenção &amp; Provisionamento:</b> preparação pós-instalação Linux, limpeza segura de caches e verificações de suporte Windows.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Detalhes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Quantidade</td><td>+25 scripts organizados em 4 módulos</td></tr>
+                <tr><td>Linguagens</td><td>Bash (POSIX/Linux), PowerShell 5.1/7+, Python 3</td></tr>
+                <tr><td>Entrega</td><td>Pacote ZIP com estrutura pronta + guia de uso</td></tr>
+                <tr><td>Garantia</td><td>7 dias + suporte inicial para dúvidas de uso</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="como-adquirir">
+          <h2>Como adquirir<span class="dot">.</span></h2>
+          <ol>
+            <li>Clique em <b>Solicitar agora</b> para enviar seu pedido via Contato ou e-mail.</li>
+            <li>Confirmamos pagamento (Pix ou até 2x) e condições de entrega/garantia em até 1 dia útil.</li>
+            <li>Você recebe o link de download do pacote completo com documentação e atualizações da linha atual.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Perguntas frequentes<span class="dot">.</span></h2>
+          <details class="faq-item">
+            <summary>Posso adaptar os scripts para usar na minha equipe ou nos meus atendimentos?</summary>
+            <p>Sim! Você pode customizar os scripts para uso próprio ou em atendimentos técnicos que você presta (apenas não é permitida a revenda do pacote como produto próprio).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Os scripts precisam instalar bibliotecas externas pesadas?</summary>
+            <p>Não. Os scripts foram escritos priorizando ferramentas nativas do Linux, PowerShell padrão do Windows e a biblioteca padrão do Python 3.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Há risco de apagar arquivos por acidente?</summary>
+            <p>As rotinas de limpeza e backup possuem modo de simulação (<code>--dry-run</code>) e confirmação explícita antes de qualquer operação destrutiva.</p>
+          </details>
+        </section>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>Resumo da oferta</h3>
+          <div class="loja-side-price">R$ 69,00</div>
+          <p class="loja-side-installment">Pix ou até 2x</p>
+          <ul class="spec-list">
+            <li><span>Frente</span><b>Produtos</b></li>
+            <li><span>Origem</span><b>Próprio · Auditável</b></li>
+            <li><span>Entrega</span><b>Pacote digital ZIP</b></li>
+            <li><span>Canal</span><b>E-mail / Contato</b></li>
+            <li><span>Prazo resposta</span><b>Até 1 dia útil</b></li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Bash</span>
+            <span class="chip">PowerShell</span>
+            <span class="chip">Python 3</span>
+            <span class="chip">Suporte TI</span>
+            <span class="chip">Dry-run</span>
+          </div>
+          <div class="side-links">
+            <a class="btn blue small" href="../../contato/?item=scripts">Solicitar agora</a>
+            <a class="btn ghost small" href="mailto:tyagoalvesds@outlook.com.br?subject=Pedido%20Pacote%20de%20Scripts%20Pro">Enviar e-mail</a>
+            <a class="btn ghost small" href="../">Voltar para a Loja</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Outros itens na Loja</h3>
+          <a class="related-link" href="../softwares/"><b>Kit Utilitários Web Offline</b><span>Produtos · R$ 89,00</span></a>
+          <a class="related-link" href="../e-books/"><b>Playbook Local-First (E-book)</b><span>Cursos · R$ 39,90</span></a>
+          <a class="related-link" href="../setups-e-automacao-linux/"><b>Serviço de Setup Linux</b><span>Serviços · a partir de R$ 249,00</span></a>
+          <a class="related-link" href="../ferramentas-e-templates-web/"><b>Template Portal Estático</b><span>Sites · R$ 149,00</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="loja-footer"></footer>
+
+  <script src="../../assets/theme.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
+</body>
+</html>

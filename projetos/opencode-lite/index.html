@@ -9,7 +9,7 @@
 <script>
   (function () {
     try {
-      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
       var theme = (saved === "light" || saved === "dark") ? saved : "dark";
       document.documentElement.setAttribute("data-theme", theme);
     } catch (e) {
@@ -18,8 +18,6 @@
   })();
 </script>
 <link rel="stylesheet" href="../../assets/theme.css?v=7">
-<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
-
 <style id="portal-local-fix">
   .hero-carousel-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -45,9 +43,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="OpenCode Lite — Tyago Alves">
 <meta property="og:description" content="Assistente de programação no terminal em Python que lê, edita e busca arquivos com IA local via Ollama ou APIs na nuvem.">
-<meta property="og:image" content="https://tyagoalves.github.io/assets/wintools-painel.png">
+<meta property="og:image" content="https://tyagoalves.github.io/assets/prints/opencode-lite.png">
 <meta property="og:url" content="https://tyagoalves.github.io/projetos/opencode-lite/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tyagoalves.github.io/assets/prints/opencode-lite.png">
 <style id="sidebar-related-contrast-fix">
   html:not([data-theme="light"]) aside a span,
   html:not([data-theme="light"]) aside a small,
@@ -116,7 +115,10 @@
       <h1>OpenCode Lite: assistente de código no terminal com IA local</h1>
       <p class="lead">Um assistente de programação que roda direto no seu terminal — capaz de ler, editar e buscar arquivos ou executar comandos, usando modelos locais no Ollama ou APIs na nuvem.</p>
       
-      <figure class="cover" style="margin:14px 0 18px;"><img src="../../assets/dashboard-financeiro-print.png" alt="Pré-visualização do OpenCode Lite" width="1280" height="800" loading="lazy" style="width:100%;max-height:440px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;"><figcaption style="font-size:.84rem;color:var(--mut);padding-top:8px;">Captura de referência do portal (substituir quando houver print dedicado).</figcaption></figure>
+      <figure class="cover">
+        <img src="../../assets/prints/opencode-lite.png" alt="Terminal rodando OpenCode Lite com Ollama local (qwen2.5-coder:7b) executando grep_search e read_file" width="1280" height="720" loading="eager">
+        <figcaption>Sessão do OpenCode Lite no terminal com Ollama local (<code>qwen2.5-coder:7b</code>) utilizando chamadas de ferramenta <code>grep_search</code> e <code>read_file</code>.</figcaption>
+      </figure>
 <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
         <span>20/12/2026</span><span class="sep">•</span>
@@ -218,10 +220,7 @@ python3 opencode_lite.py</code></pre>
   </div>
 </div>
 
-<div id="site-footer"></div>
-
 <script src="../../assets/theme.js?v=5"></script>
-<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
 <footer id="loja-footer"></footer>
   <script src="../../assets/nav.js" defer></script>
   <script defer src="../../assets/theme-prints.js"></script>
