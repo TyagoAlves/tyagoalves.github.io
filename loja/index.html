@@ -17,13 +17,12 @@
       <span>Tyago<strong>Alves</strong></span>
     </a>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto;">
-      <nav class="ta-nav" aria-label="Navegação da Loja" style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="../" style="color:inherit;text-decoration:none;">Início</a>
-        <a href="../guias/" style="color:inherit;text-decoration:none;">Blog &amp; Guias</a>
-        <a href="../projetos/" style="color:inherit;text-decoration:none;">Projetos</a>
-        <a href="../sobre/" style="color:inherit;text-decoration:none;">Sobre</a>
-        <a href="../contato/" style="color:inherit;text-decoration:none;">Contato</a>
+      <nav class="ta-nav" aria-label="Navegação da Loja" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
         <a href="./" aria-current="page" style="color:#60a5fa;text-decoration:none;font-weight:600;">Loja</a>
+        <a href="../projetos/" style="color:inherit;text-decoration:none;">Projetos</a>
+        <a href="./#loja-catalogo" style="color:inherit;text-decoration:none;">Downloads</a>
+        <a href="../sobre/" style="color:inherit;text-decoration:none;">Sobre</a>
+        <a href="./#loja-grid" class="btn blue" style="padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.875rem;">Explorar produtos</a>
       </nav>
       <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">
         <span id="loja-theme-icon" aria-hidden="true">🌙</span>
@@ -32,30 +31,72 @@
     </div>
   </div>
 </header>
-  <main class="wrap">
-    <div class="crumbs"><a href="../">Início</a> / <span>Loja</span></div>
-    <h1>Loja &amp; Curadoria</h1>
-    <p class="loja-aviso">Itens de terceiros podem conter links de afiliado. Arquivos pagos e cobranças próprias não ficam expostos no repositório estático.</p>
-        <section aria-label="Categorias da Tyago Store" style="margin-bottom:18px">
-      <div class="loja-grid">
-        <article class="loja-card"><a href="produtos-fisicos/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/produtos-fisicos.svg" alt="Produtos físicos" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>Produtos físicos</strong></a></article>
-        <article class="loja-card"><a href="softwares/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/softwares.svg" alt="Softwares" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>Softwares</strong></a></article>
-        <article class="loja-card"><a href="cursos/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/cursos.svg" alt="Cursos" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>Cursos</strong></a></article>
-        <article class="loja-card"><a href="e-books/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/e-books.svg" alt="E-books" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>E-books</strong></a></article>
-        <article class="loja-card"><a href="scripts/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/scripts.svg" alt="Scripts" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>Scripts</strong></a></article>
-        <article class="loja-card"><a href="outros/" style="display:block;text-decoration:none;color:inherit;"><img src="assets/outros.svg" alt="Outros" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><strong>Outros</strong></a></article>
+  <main class="wrap loja-vitrine">
+    <section class="loja-hero" aria-labelledby="loja-hero-title">
+      <div>
+        <p class="loja-kicker">Tyago Store · Curadoria &amp; Ferramentas</p>
+        <h1 id="loja-hero-title">Ferramentas e recursos para criar melhor</h1>
+        <p class="loja-lead">Templates, utilitários, guias técnicos e indicações testadas na prática — sem expor arquivos pagos ou cobranças no repositório.</p>
+      </div>
+      <div class="loja-hero-busca">
+        <input id="loja-busca" type="search" placeholder="Buscar templates, scripts, cursos ou afiliados..." aria-label="Buscar na loja">
       </div>
     </section>
 
-    <div class="loja-head">
-      <div class="loja-filtros" id="loja-filtros">
-        <button type="button" class="btn ghost" data-tipo="todos">Todos</button>
-        <button type="button" class="btn ghost" data-tipo="proprio">Projetos &amp; Templates</button>
-        <button type="button" class="btn ghost" data-tipo="afiliado">Afiliados</button>
+    <section class="loja-sec" aria-label="Destaques">
+      <div class="loja-sec-head">
+        <h2>Em destaque</h2>
       </div>
-      <input id="loja-busca" type="search" placeholder="Buscar na loja..." aria-label="Buscar na loja" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);min-width:220px">
-    </div>
-    <div class="loja-grid" id="loja-grid"></div>
+      <div class="loja-grid loja-grid--destaque" id="loja-destaques"></div>
+    </section>
+
+    <section class="loja-sec" aria-label="Categorias">
+      <div class="loja-sec-head">
+        <h2>Categorias</h2>
+      </div>
+      <div class="loja-chips" id="loja-categorias-chips">
+        <a class="loja-chip" href="ferramentas-e-templates-web/">Templates</a>
+        <a class="loja-chip" href="softwares/">Ferramentas</a>
+        <a class="loja-chip" href="cursos/">Cursos</a>
+        <a class="loja-chip" href="e-books/">E-books</a>
+        <a class="loja-chip" href="scripts/">Scripts</a>
+        <a class="loja-chip" href="produtos-fisicos/">Setups</a>
+      </div>
+    </section>
+
+    <section class="loja-sec" aria-label="Produtos recomendados">
+      <div class="loja-sec-head">
+        <h2>Recomendados</h2>
+      </div>
+      <div class="loja-grid" id="loja-recomendados"></div>
+    </section>
+
+    <section class="loja-sec" id="loja-catalogo" aria-label="Catálogo completo">
+      <div class="loja-sec-head">
+        <h2>Catálogo completo</h2>
+      </div>
+      <details class="loja-filtros-box" open>
+        <summary class="loja-filtros-toggle">Filtros e origem</summary>
+        <div class="loja-head">
+          <div class="loja-filtros" id="loja-filtros">
+            <button type="button" class="btn ghost" data-tipo="todos">Todos</button>
+            <button type="button" class="btn ghost" data-tipo="proprio">Projetos &amp; Templates</button>
+            <button type="button" class="btn ghost" data-tipo="afiliado">Afiliados</button>
+            <button type="button" class="btn ghost" data-modelo="gratuito">Gratuito</button>
+            <button type="button" class="btn ghost" data-modelo="pago">Pago</button>
+          </div>
+        </div>
+      </details>
+      <div class="loja-grid" id="loja-grid"></div>
+    </section>
+
+    <section class="loja-sec" aria-label="Curadoria de afiliados">
+      <div class="loja-sec-head">
+        <h2>Curadoria de afiliados</h2>
+      </div>
+      <p class="loja-aviso">Itens de terceiros podem conter links de afiliado. Arquivos pagos e cobranças próprias não ficam expostos no repositório estático.</p>
+      <div class="loja-grid" id="loja-afiliados"></div>
+    </section>
   </main>
   <footer id="loja-footer" style="margin-top:48px;padding:28px 16px;border-top:1px solid var(--line,#e5e7eb);">
   <div class="wrap" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
