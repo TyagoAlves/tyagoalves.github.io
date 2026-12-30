@@ -29,6 +29,7 @@
       : "";
     return `
       <article class="loja-card">
+        ${item.imagem ? `<img src="${item.imagem}" alt="${item.nome || item.titulo || "Item"}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:4px;">` : ""}
         <div class="loja-meta">
           <span>${item.categoria || "Recurso"}</span>
           <span>·</span>
