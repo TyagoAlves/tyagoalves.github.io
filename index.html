@@ -530,6 +530,42 @@
       <a href="projetos/">Ver todos os projetos →</a>
     
 </div>
+
+<div id="proj-filter-bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;">
+  <input id="proj-search" type="search" placeholder="Buscar projeto..." aria-label="Buscar projeto" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border,#2b3548);background:var(--card,#111827);color:inherit;min-width:210px;">
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="all">Todos</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Finanças">Finanças</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Planejamento">Planejamento</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Produtividade">Produtividade</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Conteúdo">Conteúdo</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Utilidades">Utilidades</button>
+</div>
+<script>
+(function(){
+  var q = document.getElementById("proj-search");
+  var btns = document.querySelectorAll(".proj-cat-btn");
+  var activeCat = "all";
+  function applyFilter(){
+    var term = (q && q.value || "").toLowerCase().trim();
+    var sec = document.getElementById("projetos");
+    if(!sec) return;
+    sec.querySelectorAll("article.proj-card, article.post").forEach(function(card){
+      var text = card.innerText.toLowerCase();
+      var okCat = (activeCat === "all") || text.indexOf(activeCat.toLowerCase()) !== -1;
+      var okTerm = !term || text.indexOf(term) !== -1;
+      card.style.display = (okCat && okTerm) ? "" : "none";
+    });
+  }
+  if(q) q.addEventListener("input", applyFilter);
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      activeCat = b.getAttribute("data-cat") || "all";
+      applyFilter();
+    });
+  });
+})();
+</script>
+
 <p class="sec-sub">Todos os projetos com página dedicada, divididos por área de atuação.</p>
 
     <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
@@ -713,7 +749,7 @@
   <div class="proj-grid">
     <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/dashboard-financeiro/">Dashboard Financeiro</a></h3><p>Painel financeiro pessoal para acompanhar saldo, contas do mês, cartões e margem para gastar no navegador.</p><div class="card-links"><a href="projetos/dashboard-financeiro/">Abrir página →</a><a href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">App ao vivo</a></div></article>
     <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/dashboard-financeiro-app/">Dashboard Financeiro App</a></h3><p>Lançamento interativo de entradas e saídas com recálculo instantâneo e persistência em localStorage.</p><div class="card-links"><a href="projetos/dashboard-financeiro-app/">Abrir página →</a><a href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">App ao vivo</a></div></article>
-    <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Planejamento</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/planos-para-2027/">Planos para 2027</a></h3><p>Checklist trimestral, guia de concursos, controle de doações para isenção e treino de questões.</p><div class="card-links"><a href="projetos/planos-para-2027/">Abrir página →</a><a href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Planejamento & Estudos</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/planos-para-2027/">Planos para 2027</a></h3><p>Checklist trimestral, guia de concursos, controle de doações para isenção e treino de questões.</p><div class="card-links"><a href="projetos/planos-para-2027/">Abrir página →</a><a href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">App ao vivo</a></div></article>
     <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--purple)">Produtividade</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/quadro-kanban-de-atividades/">Quadro Kanban de Atividades</a></h3><p>Quadro Kanban com colunas A fazer, Fazendo e Feito e cartões movíveis sem backend.</p><div class="card-links"><a href="projetos/quadro-kanban-de-atividades/">Abrir página →</a><a href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">App ao vivo</a></div></article>
     <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--blue)">Conteúdo & Social</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/tiktok-gadgets-conteudo/">TikTok Gadgets Conteúdo</a></h3><p>Organizador de ideias, roteiros, fila de postagem e meta de seguidores para TikTok.</p><div class="card-links"><a href="projetos/tiktok-gadgets-conteudo/">Abrir página →</a><a href="https://tyagoalves.github.io/tiktok-gadgets-conteudo/" target="_blank" rel="noopener">App ao vivo</a></div></article>
     <article class="proj-card"><div class="proj-top"><span class="cat" style="color:var(--purple)">Conteúdo & Social</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/youtube-postagem-de-videos/">YouTube Postagem de Vídeos</a></h3><p>Controle de roteiros, fila de publicação e cópia rápida de título e descrição.</p><div class="card-links"><a href="projetos/youtube-postagem-de-videos/">Abrir página →</a><a href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">App ao vivo</a></div></article>
