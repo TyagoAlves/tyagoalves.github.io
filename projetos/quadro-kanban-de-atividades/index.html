@@ -60,6 +60,24 @@
     color: #cbd5e1 !important;
   }
 </style>
+<style id="adendo5-sidebar-theme-fix">
+  html[data-theme="light"] .sidebar .side-card,
+  html[data-theme="light"] aside .side-card,
+  body.light-theme .sidebar .side-card {
+    background: var(--surface, #ffffff) !important;
+    color: var(--ink, #121212) !important;
+    border-color: var(--line, #e3e5e8) !important;
+  }
+  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li) {
+    color: inherit !important;
+  }
+  html[data-theme="dark"] .btn.ghost,
+  html[data-theme="dark"] .btn.secondary {
+    background: var(--ghost-bg, rgba(255,255,255,.04)) !important;
+    color: var(--ink, #f2f5fa) !important;
+    border-color: var(--line, rgba(255,255,255,.16)) !important;
+  }
+</style>
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -144,14 +162,7 @@
         </div>
       </div>
 
-      <div class="side-card">
-        <h3>Outros projetos no blog</h3>
-        <div class="side-links">
-          <a href="../dashboard-financeiro/"><strong>Dashboard Financeiro</strong><span>Finanças & Web · HTML · JS</span></a>
-          <a href="../dashboard-financeiro-app/"><strong>Dashboard Financeiro App</strong><span>Finanças & Web · HTML · JS</span></a>
-          <a href="../planos-para-2027/"><strong>Planos para 2027</strong><span>Planejamento & Estudos · HTML · JS</span></a>
-          <a href="../tiktok-gadgets-conteudo/"><strong>TikTok Gadgets Conteúdo</strong><span>Conteúdo & Social · HTML · JS</span></a>
-        </div>
+      
       </div>
     </aside>
   </div>
