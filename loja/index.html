@@ -10,6 +10,19 @@
 </head>
 <body>
   <div id="site-navbar"></div>
+  <header class="ta-site" id="ta-header-loja">
+  <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <a class="ta-logo" href="../">Tyago<strong>Alves</strong></a>
+    <nav class="ta-nav" aria-label="Navegação da Loja" style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="../">Início</a>
+      <a href="../guias/">Blog &amp; Guias</a>
+      <a href="../projetos/">Projetos</a>
+      <a href="../sobre/">Sobre</a>
+      <a href="../contato/">Contato</a>
+      <a href="./" aria-current="page">Loja</a>
+    </nav>
+  </div>
+</header>
   <main class="wrap">
     <div class="crumbs"><a href="../">Início</a> / <span>Loja</span></div>
     <h1>Loja &amp; Curadoria</h1>
@@ -35,6 +48,28 @@
     </div>
     <div class="loja-grid" id="loja-grid"></div>
   </main>
+  <footer id="loja-footer" style="margin-top:48px;padding:28px 16px;border-top:1px solid var(--line,#e5e7eb);">
+  <div class="wrap" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+    <div>
+      <strong>Tyago Store</strong>
+      <p style="margin:6px 0 0;opacity:.85;">Ferramentas, templates, scripts e curadoria técnica em arquitetura estática.</p>
+    </div>
+    <div>
+      <strong>Navegação</strong>
+      <ul style="list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px;">
+        <li><a href="../">Início</a></li>
+        <li><a href="../projetos/">Projetos</a></li>
+        <li><a href="./">Loja</a></li>
+        <li><a href="../sobre/">Sobre</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Transparência &amp; Contato</strong>
+      <p style="margin:6px 0 0;opacity:.85;">Links de terceiros podem ser de afiliados. Cobranças e arquivos pagos não ficam expostos no repo.</p>
+      <p style="margin:6px 0 0;"><a href="../contato/">Falar / Solicitar</a></p>
+    </div>
+  </div>
+</footer>
   <script src="js/loja.js"></script>
   <script src="../assets/theme.js"></script>
 <script id="loja-nav-sync">
