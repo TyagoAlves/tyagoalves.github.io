@@ -198,7 +198,157 @@
     applyTheme(getCurrentTheme());
   };
 
-  window.__taRenderNav = renderNav;
+  
+  const FOOTER_CSS = `
+    footer.ta-footer { display: none !important; }
+    #loja-footer {
+      width: 100%;
+      background: #14161a !important;
+      color: #cbd5e1 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      margin-top: 56px;
+      padding: 40px 20px 28px;
+      font-size: 0.92rem;
+    }
+    #loja-footer .loja-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #loja-footer .loja-footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1.25fr 1.25fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      #loja-footer .loja-footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      #loja-footer .loja-footer-grid { grid-template-columns: 1fr; }
+    }
+    #loja-footer .loja-footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    #loja-footer .loja-footer-logo strong { color: #3b82f6; }
+    #loja-footer .ta-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+    }
+    #loja-footer .loja-footer-brand p {
+      margin: 0;
+      color: #94a3b8;
+      line-height: 1.55;
+      max-width: 300px;
+    }
+    #loja-footer strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    #loja-footer .loja-footer-logo strong { display: inline; margin-bottom: 0; }
+    #loja-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    #loja-footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    #loja-footer a:hover { color: #60a5fa; }
+    #loja-footer .loja-footer-copy {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+  `;
+
+  const renderFooter = () => {
+    if (!document.getElementById("ta-loja-footer-css")) {
+      const st = document.createElement("style");
+      st.id = "ta-loja-footer-css";
+      st.textContent = FOOTER_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    const prefix = getRootPrefix();
+    let footer = document.getElementById("loja-footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      footer.id = "loja-footer";
+      document.body.appendChild(footer);
+    }
+    footer.innerHTML = `
+      <div class="loja-footer-inner">
+        <div class="loja-footer-grid">
+          <div class="loja-footer-brand">
+            <a class="loja-footer-logo" href="${prefix}">
+              <img class="ta-avatar" width="24" height="24" src="${AVATAR_URL}" alt="Foto de perfil de Tyago Alves">
+              <span>Tyago<strong>Alves</strong></span>
+            </a>
+            <p>Blog de tecnologia, guias de Linux e projetos open source — de Brasília para a comunidade dev.</p>
+          </div>
+          <div>
+            <strong>Navegação</strong>
+            <ul>
+              <li><a href="${prefix}">Início</a></li>
+              <li><a href="${prefix}guias/">Blog &amp; Guias</a></li>
+              <li><a href="${prefix}projetos/">Projetos</a></li>
+              <li><a href="${prefix}sobre/">Sobre</a></li>
+              <li><a href="${prefix}contato/">Contato</a></li>
+              <li><a href="${prefix}loja/">Loja</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Projetos em Destaque</strong>
+            <ul>
+              <li><a href="${prefix}wintools/">WinTools</a></li>
+              <li><a href="${prefix}projetos/antigravity-no-linux/">Antigravity no Linux</a></li>
+              <li><a href="${prefix}projetos/monitores-no-linux/">Monitores sem EDID</a></li>
+              <li><a href="${prefix}projetos/opencode-lite/">OpenCode Lite</a></li>
+              <li><a href="${prefix}projetos/anonimizador-local-presidio-js/">Anonimizador Local</a></li>
+              <li><a href="${prefix}projetos/">Ver todos os projetos →</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Contato</strong>
+            <ul>
+              <li><a href="https://github.com/TyagoAlves" target="_blank" rel="noopener">GitHub (@TyagoAlves)</a></li>
+              <li><a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="loja-footer-copy">
+          <span>© 2026 Tyago Alves · Projetos Open Source</span>
+          <span>·</span>
+          <a href="https://tyagoalves.github.io">tyagoalves.github.io</a>
+        </div>
+      </div>
+    `;
+    document.querySelectorAll("footer.ta-footer").forEach((el) => el.remove());
+  };
+
+  renderFooter();
+  window.__taRenderNav = () => { renderNav(); renderFooter(); };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderNav, { once: true });
