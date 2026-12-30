@@ -106,11 +106,22 @@
     });
   }
 
-  fetch("data/produtos.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((data) => {
-      state.items = Array.isArray(data) ? data : (data.items || []);
-      render();
-    })
-    .catch(() => render());
+  const loadCatalog = async () => {
+    for (const url of ["data/produtos.json", "produtos.json"]) {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) continue;
+        const data = await r.json();
+        const items = Array.isArray(data) ? data : (data.items || data.produtos || []);
+        if (items.length) {
+          state.items = items;
+          break;
+        }
+      } catch (err) {
+        console.warn("Loja: falha ao carregar", url, err);
+      }
+    }
+    render();
+  };
+  loadCatalog();
 })();

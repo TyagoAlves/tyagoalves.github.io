@@ -77,3 +77,21 @@
   .loja-grid--destaque { grid-template-columns: 1fr; }
   .loja-filtros-box:not([open]) .loja-head { display: none; }
 }
+
+
+/* loja-vitrine-polish */
+.loja-vitrine { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#ta-header-loja .btn.blue, .loja-card .btn.blue {
+  background: var(--blue, #2568ef);
+  color: #fff !important;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#ta-header-loja .btn.blue:hover, .loja-card .btn.blue:hover { filter: brightness(1.08); }
+.loja-filtros .btn.active {
+  background: var(--blue, #2568ef);
+  color: #fff !important;
+  border-color: var(--blue, #2568ef);
+}
