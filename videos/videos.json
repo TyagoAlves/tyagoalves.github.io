@@ -1,0 +1,445 @@
+{
+  "channel": {
+    "id": "UC0VwCuRBwP7DJwV61GNjLuA",
+    "name": "Tyago A. Souza",
+    "handle": "@TyagoASouza",
+    "url": "https://www.youtube.com/@TyagoASouza",
+    "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0VwCuRBwP7DJwV61GNjLuA"
+  },
+  "profiles": {
+    "youtube": {
+      "name": "YouTube",
+      "handle": "@TyagoASouza",
+      "url": "https://www.youtube.com/@TyagoASouza",
+      "subscribeUrl": "https://www.youtube.com/@TyagoASouza?sub_confirmation=1",
+      "description": "Vídeos longos (16:9) e Shorts verticais com bastidores, tecnologia, hardware, projetos e rotina."
+    },
+    "instagram": {
+      "name": "Instagram Reels",
+      "handle": "@tyagoalvesds",
+      "url": "https://www.instagram.com/tyagoalvesds/",
+      "description": "Reels verticais com rotina, projetos faça-você-mesmo, pet e cortes rápidos no Instagram."
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "handle": "@seuachadotech",
+      "url": "https://www.tiktok.com/@seuachadotech",
+      "description": "Achadinhos, reviews rápidos, gadgets, hardware e testes reais do dia a dia em vídeo curto."
+    }
+  },
+  "syncedAt": "2026-12-30T18:30:07Z",
+  "total": 10,
+  "videosCount": 3,
+  "shortsCount": 7,
+  "reelsCount": 7,
+  "tiktokCount": 6,
+  "videos": [
+    {
+      "videoId": "43cjUnIX1G8",
+      "title": "Sofri um acidente e vou reviver minha moto com as próprias mãos. Ela volta ou não volta?",
+      "published": "2026-12-30T09:17:10+00:00",
+      "updated": "2026-12-30T09:18:05+00:00",
+      "publishedDate": "2026-12-30",
+      "publishedFormatted": "30/12/2026",
+      "link": "https://www.youtube.com/shorts/43cjUnIX1G8",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "Depois do acidente, a moto ficou parada e quebrada. Resolvi desmontar, limpar, trocar o que quebrou e tentar reviver ela com as próprias mãos, mesmo sem experiência. A Pérola fiscalizou tudo. Comenta aí: ela volta pra rua ou não?#moto #mecanica #façavocêmesmo #motocicleta #oficinaemcasa #shorts**",
+      "snippet": "Depois do acidente, a moto ficou parada e quebrada. Resolvi desmontar, limpar, trocar o que quebrou e tentar reviver ela com as próprias mãos, mesmo…",
+      "hashtags": [
+        "moto",
+        "mecanica",
+        "façavocêmesmo",
+        "motocicleta",
+        "oficinaemcasa",
+        "shorts"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/43cjUnIX1G8/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/43cjUnIX1G8",
+      "views": 1033,
+      "slug": "sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta",
+      "pagePath": "/videos/sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/",
+      "pageUrl": "https://tyagoalves.github.io/videos/sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/43cjUnIX1G8",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "h6UomT_iE_E",
+      "title": "A Pérola comeu o pedal da bicicleta! Troquei sozinho com uma chave 15. Comenta ai",
+      "published": "2026-12-28T18:01:15+00:00",
+      "updated": "2026-12-28T21:10:33+00:00",
+      "publishedDate": "2026-12-28",
+      "publishedFormatted": "28/12/2026",
+      "link": "https://www.youtube.com/shorts/h6UomT_iE_E",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "A Pérola comeu o pedal da bicicleta e ela ficou parada. Mostrei como é simples arrumar: tirar o pedal com uma chave 15, levar a peça quebrada na bicicletaria, pedir uma semelhante e substituir. Agora a bicicleta fica pendurada, que ela não alcança. Sua cachorra já destruiu alguma coisa aí também?#shorts #bicicleta #cachorro #pet #vidareal #vlog #rotinaSem música de fundo, como os de ontem, dá para pôr uma em alta ao postar.",
+      "snippet": "A Pérola comeu o pedal da bicicleta e ela ficou parada. Mostrei como é simples arrumar: tirar o pedal com uma chave 15, levar a peça quebrada na…",
+      "hashtags": [
+        "shorts",
+        "bicicleta",
+        "cachorro",
+        "pet",
+        "vidareal",
+        "vlog",
+        "rotina"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/h6UomT_iE_E/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/h6UomT_iE_E",
+      "views": 1117,
+      "slug": "a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai",
+      "pagePath": "/videos/a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/",
+      "pageUrl": "https://tyagoalves.github.io/videos/a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/h6UomT_iE_E",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "OjAdG2N7WFU",
+      "title": "Minha mãe achou esse PC na rua! Sabertooth X58 + i7-950, placa morreu. Quer de graça? Comenta ai",
+      "published": "2026-12-27T22:51:41+00:00",
+      "updated": "2026-12-27T22:52:21+00:00",
+      "publishedDate": "2026-12-27",
+      "publishedFormatted": "27/12/2026",
+      "link": "https://www.youtube.com/shorts/OjAdG2N7WFU",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "Placa-mãe ASUS Sabertooth X58 com processador Intel Core i7-950 (primeira geração, 3.06 GHz, LGA1366). Minha mãe achou o computador na rua e ele estava funcionando, só o botão de ligar tinha problema. A placa morreu e não liga mais, então quem quiser para aproveitar o processador ou para coleção, falo comigo que dou de graça.#placamae #hardware #pcgamer #asus #intel #achadinhos",
+      "snippet": "Placa-mãe ASUS Sabertooth X58 com processador Intel Core i7-950 (primeira geração, 3.06 GHz, LGA1366). Minha mãe achou o computador na rua e ele…",
+      "hashtags": [
+        "placamae",
+        "hardware",
+        "pcgamer",
+        "asus",
+        "intel",
+        "achadinhos"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/OjAdG2N7WFU/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/OjAdG2N7WFU",
+      "views": 10,
+      "slug": "minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca",
+      "pagePath": "/videos/minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/",
+      "pageUrl": "https://tyagoalves.github.io/videos/minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/OjAdG2N7WFU",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "HY4nnDadinE",
+      "title": "A Pérola devora essa ração 🐶 Liva Natural da Petlove, 2 pacotes duram quase 2 meses! Quer o link?",
+      "published": "2026-12-27T22:33:31+00:00",
+      "updated": "2026-12-29T06:24:22+00:00",
+      "publishedDate": "2026-12-27",
+      "publishedFormatted": "27/12/2026",
+      "link": "https://www.youtube.com/shorts/HY4nnDadinE",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "Ração Liva Natural (Petlove), pacote de 10,1 kg, frango, arroz, beterraba e batata-doce. A Pérola come três vezes ao dia e adora. Dois pacotes duram quase dois meses, então o custo-benefício fecha bem para quem tem cachorro em casa.\n\n#racao #cachorro #pet #petlove #achadinhos #gadgets",
+      "snippet": "Ração Liva Natural (Petlove), pacote de 10,1 kg, frango, arroz, beterraba e batata-doce. A Pérola come três vezes ao dia e adora. Dois pacotes duram…",
+      "hashtags": [
+        "racao",
+        "cachorro",
+        "pet",
+        "petlove",
+        "achadinhos",
+        "gadgets"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/HY4nnDadinE/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/HY4nnDadinE",
+      "views": 1123,
+      "slug": "a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses",
+      "pagePath": "/videos/a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/",
+      "pageUrl": "https://tyagoalves.github.io/videos/a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/HY4nnDadinE",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "6KTba4Eqajo",
+      "title": "Testei o galheteiro 2 em 1: borrifa o azeite em spray e também dosa direto na frigideira.",
+      "published": "2026-12-27T22:29:32+00:00",
+      "updated": "2026-12-27T22:30:16+00:00",
+      "publishedDate": "2026-12-27",
+      "publishedFormatted": "27/12/2026",
+      "link": "https://www.youtube.com/shorts/6KTba4Eqajo",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "Galheteiro Petrin 2 em 1, borrifador spray + dosador, 450 ml, de vidro. Testei nos dois modos: spray para untar a frigideira sem exagerar e dosador para colocar o azeite direto. Aprovado no teste real aqui de casa.#galheteiro #cozinha #achadinhos #gadgets #organizacao #tiktokshop",
+      "snippet": "Galheteiro Petrin 2 em 1, borrifador spray + dosador, 450 ml, de vidro. Testei nos dois modos: spray para untar a frigideira sem exagerar e dosador…",
+      "hashtags": [
+        "galheteiro",
+        "cozinha",
+        "achadinhos",
+        "gadgets",
+        "organizacao",
+        "tiktokshop"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/6KTba4Eqajo/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/6KTba4Eqajo",
+      "views": 158,
+      "slug": "testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira",
+      "pagePath": "/videos/testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/",
+      "pageUrl": "https://tyagoalves.github.io/videos/testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/6KTba4Eqajo",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "mJRnmB8R6PE",
+      "title": "Cronometrei a louça que eu procrastinava ⏱️",
+      "published": "2026-12-27T22:25:04+00:00",
+      "updated": "2026-12-28T00:31:32+00:00",
+      "publishedDate": "2026-12-27",
+      "publishedFormatted": "27/12/2026",
+      "link": "https://www.youtube.com/shorts/mJRnmB8R6PE",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "Passei horas adiando lavar a louça. Resolvi cronometrar para ver quanto tempo levava de verdade... 10 minutos e 43 segundos. O drama na cabeça era bem maior que a tarefa 😅Você também procrastina tarefa simples assim?#shorts #vlog #rotina #procrastinacao #lavarlouca #vidareal",
+      "snippet": "Passei horas adiando lavar a louça. Resolvi cronometrar para ver quanto tempo levava de verdade... 10 minutos e 43 segundos. O drama na cabeça era bem…",
+      "hashtags": [
+        "shorts",
+        "vlog",
+        "rotina",
+        "procrastinacao",
+        "lavarlouca",
+        "vidareal"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/mJRnmB8R6PE/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/mJRnmB8R6PE",
+      "views": 1019,
+      "slug": "cronometrei-a-louca-que-eu-procrastinava",
+      "pagePath": "/videos/cronometrei-a-louca-que-eu-procrastinava/",
+      "pageUrl": "https://tyagoalves.github.io/videos/cronometrei-a-louca-que-eu-procrastinava/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/mJRnmB8R6PE",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    {
+      "videoId": "XL09juGre6Y",
+      "title": "Cronometrei quanto tempo levo lavando a louça que eu tava procrastinando",
+      "published": "2026-12-26T14:16:28+00:00",
+      "updated": "2026-12-26T15:09:47+00:00",
+      "publishedDate": "2026-12-26",
+      "publishedFormatted": "26/12/2026",
+      "link": "https://www.youtube.com/watch?v=XL09juGre6Y",
+      "isShort": false,
+      "format": "Vídeo",
+      "category": "videos",
+      "description": "Decidi ver quanto tempo eu realmente levo para fazer uma coisa que estava enrolando há horas: lavar a louça.\nO resultado foi um papo aleatório sobre a vida, o coador de café de 4 anos, a reforma improvisada na parede da pia, a saga da panela de R$ 20 que precisou de cura, minha técnica para ensaboar tudo de uma vez e a dúvida eterna: será que eu tenho TDAH?\nE você, também fica pensando em mil coisas enquanto faz tarefas domésticas? Comenta aqui quanto tempo você demora na pia!\nCapítulos do vídeo:\n00:00 Quanto tempo vou levar?\n00:47 O coador de café de 4 anos e o filtro\n01:39 A história da torneira e da parede da pia\n04:15 A panela de R$ 20 e a importância da cura\n05:47 Minha técnica para lavar louça mais rápido\n06:35 Chuveirinho vs. jato focado\n09:22 Pensando em mil coisas ao mesmo tempo (TDAH?)\n10:31 Resultado final: pia limpa!\n#vlog #rotina #donodecasa #procrastinacao #lavarlouca #vidareal #conversa",
+      "snippet": "Decidi ver quanto tempo eu realmente levo para fazer uma coisa que estava enrolando há horas: lavar a louça. O resultado foi um papo aleatório sobre a…",
+      "hashtags": [
+        "vlog",
+        "rotina",
+        "donodecasa",
+        "procrastinacao",
+        "lavarlouca",
+        "vidareal",
+        "conversa"
+      ],
+      "chapters": [
+        {
+          "time": "00:00",
+          "seconds": 0,
+          "label": "Quanto tempo vou levar?"
+        },
+        {
+          "time": "00:47",
+          "seconds": 47,
+          "label": "O coador de café de 4 anos e o filtro"
+        },
+        {
+          "time": "01:39",
+          "seconds": 99,
+          "label": "A história da torneira e da parede da pia"
+        },
+        {
+          "time": "04:15",
+          "seconds": 255,
+          "label": "A panela de R$ 20 e a importância da cura"
+        },
+        {
+          "time": "05:47",
+          "seconds": 347,
+          "label": "Minha técnica para lavar louça mais rápido"
+        },
+        {
+          "time": "06:35",
+          "seconds": 395,
+          "label": "Chuveirinho vs. jato focado"
+        },
+        {
+          "time": "09:22",
+          "seconds": 562,
+          "label": "Pensando em mil coisas ao mesmo tempo (TDAH?)"
+        },
+        {
+          "time": "10:31",
+          "seconds": 631,
+          "label": "Resultado final: pia limpa!"
+        }
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/XL09juGre6Y/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/XL09juGre6Y",
+      "views": 28,
+      "slug": "cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando",
+      "pagePath": "/videos/cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/",
+      "pageUrl": "https://tyagoalves.github.io/videos/cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/watch?v=XL09juGre6Y",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "videos"
+      ]
+    },
+    {
+      "videoId": "LUsN4wSsT6M",
+      "title": "Gemini, por que fazes isso?",
+      "published": "2026-12-07T14:00:09+00:00",
+      "updated": "2026-12-07T14:01:09+00:00",
+      "publishedDate": "2026-12-07",
+      "publishedFormatted": "07/12/2026",
+      "link": "https://www.youtube.com/shorts/LUsN4wSsT6M",
+      "isShort": true,
+      "format": "Short",
+      "category": "shorts",
+      "description": "",
+      "snippet": "Short publicado no canal @TyagoASouza no YouTube. Assista direto nesta página com player incorporado e espaço para comentários.",
+      "hashtags": [],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/LUsN4wSsT6M/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/LUsN4wSsT6M",
+      "views": 187,
+      "slug": "gemini-por-que-fazes-isso",
+      "pagePath": "/videos/gemini-por-que-fazes-isso/",
+      "pageUrl": "https://tyagoalves.github.io/videos/gemini-por-que-fazes-isso/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/shorts/LUsN4wSsT6M",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "videoId": "bB_VpMAJnQg",
+      "title": "2° Partida",
+      "published": "2026-04-26T00:01:40+00:00",
+      "updated": "2026-11-30T22:15:39+00:00",
+      "publishedDate": "2026-04-26",
+      "publishedFormatted": "26/04/2026",
+      "link": "https://www.youtube.com/watch?v=bB_VpMAJnQg",
+      "isShort": false,
+      "format": "Vídeo",
+      "category": "videos",
+      "description": "O inacreditavel aconteceu #clashroyale",
+      "snippet": "O inacreditavel aconteceu",
+      "hashtags": [
+        "clashroyale"
+      ],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/bB_VpMAJnQg/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/bB_VpMAJnQg",
+      "views": 10,
+      "slug": "2-partida",
+      "pagePath": "/videos/2-partida/",
+      "pageUrl": "https://tyagoalves.github.io/videos/2-partida/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/watch?v=bB_VpMAJnQg",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "videos"
+      ]
+    },
+    {
+      "videoId": "ZYp0OtOmvGc",
+      "title": "1° partida",
+      "published": "2026-04-25T23:40:05+00:00",
+      "updated": "2026-10-03T21:34:40+00:00",
+      "publishedDate": "2026-04-25",
+      "publishedFormatted": "25/04/2026",
+      "link": "https://www.youtube.com/watch?v=ZYp0OtOmvGc",
+      "isShort": false,
+      "format": "Vídeo",
+      "category": "videos",
+      "description": "perdendo",
+      "snippet": "perdendo",
+      "hashtags": [],
+      "chapters": [],
+      "thumbnail": "https://i.ytimg.com/vi/ZYp0OtOmvGc/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ZYp0OtOmvGc",
+      "views": 1,
+      "slug": "1-partida",
+      "pagePath": "/videos/1-partida/",
+      "pageUrl": "https://tyagoalves.github.io/videos/1-partida/",
+      "platformLinks": {
+        "youtube": "https://www.youtube.com/watch?v=ZYp0OtOmvGc",
+        "reels": null,
+        "tiktok": null
+      },
+      "plataformas": [
+        "videos"
+      ]
+    }
+  ]
+}

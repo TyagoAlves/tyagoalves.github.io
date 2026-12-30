@@ -19,8 +19,91 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../assets/portal.css?v=3">
-<link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
+<link rel="stylesheet" href="../assets/css/portal.css">
+<link rel="stylesheet" href="../assets/css/chrome.css" data-ta-chrome="1">
+<style>
+  .top-search-bar{
+    margin:0 0 22px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:var(--surface);
+    box-shadow:var(--card-shadow-rest);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 14px;
+  }
+  .search-input-wrap{
+    position:relative;
+    flex:1 1 280px;
+    display:flex;
+    align-items:center;
+  }
+  .search-icon{
+    position:absolute;
+    left:14px;
+    color:var(--mut);
+    pointer-events:none;
+    display:inline-flex;
+    align-items:center;
+  }
+  #guia-search{
+    width:100%;
+    min-height:44px;
+    padding:10px 42px 10px 42px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  #guia-search::placeholder{color:var(--mut)}
+  #guia-search:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(59,130,246,.22);
+  }
+  #guia-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear-btn{
+    position:absolute;
+    right:10px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--ink);
+    font-size:.9rem;
+    line-height:1;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .search-clear-btn[hidden]{display:none}
+  .search-clear-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .search-count{
+    font-size:.86rem;
+    font-weight:600;
+    color:var(--sub);
+    white-space:nowrap;
+  }
+  .search-empty{
+    margin:18px 0 8px;
+    padding:28px 20px;
+    border-radius:var(--radius);
+    border:1px dashed var(--line-strong);
+    background:var(--surface);
+    text-align:center;
+    color:var(--sub);
+  }
+  .search-empty[hidden]{display:none}
+  .search-empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+  .search-empty p{margin:0 0 14px;font-size:.92rem}
+</style>
 </head>
 <body>
 
@@ -35,8 +118,19 @@
     <p class="lead">Passo a passo direto ao ponto com soluções reais que uso no meu dia a dia no Linux — scripts prontos, explicações claras e foco em fazer funcionar rápido.</p>
   </div>
 
-  <div class="cards three">
-    <article class="post">
+  <div class="top-search-bar" role="search" aria-label="Buscar guias">
+    <div class="search-input-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input id="guia-search" type="search" placeholder="Buscar guia por título, assunto ou tecnologia..." aria-label="Buscar guia por título, assunto ou tecnologia" autocomplete="off">
+      <button id="guia-search-clear" class="search-clear-btn" type="button" aria-label="Limpar busca" hidden>×</button>
+    </div>
+    <span id="guia-search-count" class="search-count" aria-live="polite">Mostrando 3 de 3 guias</span>
+  </div>
+
+  <div id="guides-grid" class="cards three">
+    <article class="post" data-keywords="wintools atalhos linux windows python gtk3 whisper ditado voz captura tela ocr clipboard emojis">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--blue)">Tutorial · Atalhos Linux</span>
@@ -51,7 +145,7 @@
       <img class="thumb-bottom" src="../assets/wintools-painel.png" alt="Painel do WinTools no Linux" width="1280" height="720">
     </article>
 
-    <article class="post">
+    <article class="post" data-keywords="google antigravity linux instalacao script bash python tar.gz opt app.asar icone atalho terminal">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--green)">Guia Linux · Script</span>
@@ -63,10 +157,10 @@
           <a href="../projetos/antigravity-no-linux/">Abrir guia completo →</a>
         </div>
       </div>
-      <img class="thumb-bottom" src="../assets/prints/antigravity-no-linux.png" alt="Instalação do Google Antigravity v2.0+ no Linux" width="1280" height="800">
+      <img class="thumb-bottom" src="../assets/img/projetos/antigravity-no-linux.png" alt="Instalação do Google Antigravity v2.0+ no Linux" width="1280" height="800">
     </article>
 
-    <article class="post">
+    <article class="post" data-keywords="monitores edid resolucao 1024x768 1368x768 vga xorg wayland xrandr tela dupla linux">
       <div class="in">
         <div class="top-row">
           <span class="cat" style="color:var(--amber)">Guia Linux · Monitores</span>
@@ -78,8 +172,14 @@
           <a href="../projetos/monitores-no-linux/">Abrir guia completo →</a>
         </div>
       </div>
-      <img class="thumb-bottom" src="../assets/prints/monitores-no-linux.svg" alt="Configuração de múltiplos monitores sem EDID no Linux" width="1280" height="800">
+      <img class="thumb-bottom" src="../assets/img/projetos/monitores-no-linux.png" alt="Configuração de múltiplos monitores sem EDID no Linux" width="1280" height="720">
     </article>
+  </div>
+
+  <div id="guia-empty" class="search-empty" hidden>
+    <strong>Nenhum guia encontrado</strong>
+    <p>Tente outro termo como Linux, WinTools, Antigravity, Python, Bash ou Wayland.</p>
+    <button id="guia-empty-reset" class="btn ghost small" type="button">Limpar busca</button>
   </div>
 
   <h2 class="sec-subhead">Mais conteúdos em breve<span class="dot">.</span></h2>
@@ -87,6 +187,72 @@
 </main>
 
 <footer id="loja-footer" aria-label="Rodapé do site"></footer>
-<script src="../assets/nav.js" defer></script>
+<script>
+  (function () {
+    var input = document.getElementById("guia-search");
+    var clearBtn = document.getElementById("guia-search-clear");
+    var resetBtn = document.getElementById("guia-empty-reset");
+    var countEl = document.getElementById("guia-search-count");
+    var emptyEl = document.getElementById("guia-empty");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#guides-grid .post"));
+    if (!input || !cards.length) return;
+
+    function norm(text) {
+      return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    var indexed = cards.map(function (card) {
+      return {
+        el: card,
+        haystack: norm((card.textContent || "") + " " + (card.getAttribute("data-keywords") || ""))
+      };
+    });
+
+    function applyFilter() {
+      var raw = input.value || "";
+      var query = norm(raw);
+      var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+      var visible = 0;
+
+      indexed.forEach(function (item) {
+        var match = tokens.every(function (t) {
+          return item.haystack.indexOf(t) !== -1;
+        });
+        item.el.classList.toggle("hidden", !match);
+        if (match) visible += 1;
+      });
+
+      var total = indexed.length;
+      if (countEl) {
+        countEl.textContent = "Mostrando " + visible + " de " + total + (total === 1 ? " guia" : " guias");
+      }
+      if (clearBtn) clearBtn.hidden = raw.length === 0;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    function clearSearch() {
+      input.value = "";
+      applyFilter();
+      input.focus();
+    }
+
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) {
+        e.preventDefault();
+        clearSearch();
+      }
+    });
+    if (clearBtn) clearBtn.addEventListener("click", clearSearch);
+    if (resetBtn) resetBtn.addEventListener("click", clearSearch);
+
+    applyFilter();
+  })();
+</script>
+<script src="../assets/js/nav.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+# Ignore heavy binary media and VCS metadata to keep agent context lean.
+# Use docs/MEDIA_INDEX.md to inspect image paths, themes, and page usage.
+.git/
+*.png
+*.webp
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.pdf
+*.zip
+*.tar.gz

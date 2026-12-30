@@ -17,174 +17,16 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=7">
-<link rel="stylesheet" href="../../assets/portal.css?v=1">
-<style id="portal-local-fix">
-  .hero-carousel-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-  @media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:600px){.proj-grid{grid-template-columns:1fr}}
-  .proj-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-  .proj-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
-  .proj-card h3{margin:0;font-size:1.05rem}
-  .proj-card p{margin:0;opacity:.88;font-size:.92rem;line-height:1.45}
-  .card-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:.88rem}
-  .project-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-  @media (max-width:960px){.project-grid{grid-template-columns:1fr}}
-  .sidebar .side-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;margin-bottom:16px}
-  .spec-list{margin:0;display:grid;gap:8px}
-  .spec-list>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,.15);padding-bottom:6px;font-size:.9rem}
-  .spec-list dt{opacity:.75}.spec-list dd{margin:0;font-weight:600;text-align:right}
-  .side-links{display:flex;flex-direction:column;gap:8px}
-  .side-links a{display:flex;flex-direction:column;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.18);text-decoration:none}
-  .side-links a span{font-size:.82rem;opacity:.75}
-</style>
-
+<link rel="stylesheet" href="../../assets/css/theme.css">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quadro Kanban de Atividades — Tyago Alves">
 <meta property="og:description" content="Quadro Kanban pessoal para organizar tarefas do dia com cartões criáveis e movíveis entre colunas, sem necessidade de conta ou backend.">
-<meta property="og:image" content="https://tyagoalves.github.io/assets/quadro-kanban-de-atividades-print.png">
+<meta property="og:image" content="https://tyagoalves.github.io/assets/img/apps/quadro-kanban-de-atividades-dark.png">
 <meta property="og:url" content="https://tyagoalves.github.io/projetos/quadro-kanban-de-atividades/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tyagoalves.github.io/assets/quadro-kanban-de-atividades-print.png">
-<style id="sidebar-related-contrast-fix">
-  html:not([data-theme="light"]) aside a span,
-  html:not([data-theme="light"]) aside a small,
-  html:not([data-theme="light"]) [class*="related"] a span,
-  html:not([data-theme="light"]) [class*="related"] a small,
-  html:not([data-theme="light"]) [class*="outros"] a span,
-  html:not([data-theme="light"]) [class*="outros"] a small {
-    color: #cbd5e1 !important;
-  }
-</style>
-<style id="adendo5-sidebar-theme-fix">
-  html[data-theme="light"] .sidebar .side-card,
-  html[data-theme="light"] aside .side-card,
-  body.light-theme .sidebar .side-card {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border-color: var(--line, #e3e5e8) !important;
-  }
-  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li) {
-    color: inherit !important;
-  }
-  html[data-theme="dark"] .btn.ghost,
-  html[data-theme="dark"] .btn.secondary {
-    background: var(--ghost-bg, rgba(255,255,255,.04)) !important;
-    color: var(--ink, #f2f5fa) !important;
-    border-color: var(--line, rgba(255,255,255,.16)) !important;
-  }
-</style>
-<style id="adendo6-sidebar-all-fix">
-  html[data-theme="light"] .sidebar .side-card,
-  html[data-theme="light"] aside .side-card,
-  body.light-theme .sidebar .side-card {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border-color: var(--line, #e3e5e8) !important;
-  }
-  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li,strong) {
-    color: var(--ink, #121212) !important;
-  }
-  html[data-theme="dark"] .btn.ghost,
-  html[data-theme="dark"] .btn.secondary {
-    background: var(--ghost-bg, rgba(255,255,255,.06)) !important;
-    color: var(--ink, #f2f5fa) !important;
-    border-color: var(--line, rgba(255,255,255,.20)) !important;
-  }
-</style>
-<style id="proj-btn-palette-fix">
-  .sidebar .side-links a[href*="github.com"],
-  .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border: 1px solid var(--line, #cbd5e1) !important;
-  }
-  .sidebar .side-links a[href*="github.com"]:hover,
-  .project-grid a.btn[href*="github.com"]:hover {
-    border-color: var(--blue, #2568ef) !important;
-    color: var(--blue, #2568ef) !important;
-  }
-  html[data-theme="dark"] .sidebar .side-links a[href*="github.com"],
-  html[data-theme="dark"] .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: rgba(255,255,255,.04) !important;
-    color: #f2f5fa !important;
-    border-color: rgba(255,255,255,.18) !important;
-  }
-  .project-grid a.btn.blue,
-  .sidebar .side-links a.btn.blue {
-    background: var(--blue, #2568ef) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-</style>
-<style id="rodada6-theme-contrast-fix">
-  a.btn.blue,
-  a.btn.primary,
-  .cta-live,
-  .hero-actions a[href*="app"],
-  .hero-actions a[href*="/quadro-kanban"],
-  .hero-actions a[href*="/dashboard-financeiro"],
-  .hero-actions a[href*="/planos-para-2027"],
-  .hero-actions a[href*="/tiktok-gadgets"],
-  .hero-actions a[href*="/youtube-postagem"],
-  .hero-actions a[href*="/aplicativo-do-pet"] {
-    background: #2568ef !important;
-    color: #ffffff !important;
-    border: 1px solid #1d4ed8 !important;
-  }
-  html[data-theme="light"] .cover img:not([src*="-light."]),
-  html[data-theme="light"] .proj-card img:not([src*="-light."]) {
-    filter: saturate(0.96) contrast(1.02);
-  }
-</style>
-<style id="proj-badge-fix">
-  .sidebar .tags .badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#2b3548);background:rgba(148,163,184,.12);font-size:.78rem;font-weight:600;line-height:1.2}
-</style>
-<style id="wintools-cta-band">
-  .cta-band{background:linear-gradient(135deg,#17253b,#0e1b2d);color:#dbe6f7;margin:48px 0 0;padding:44px 0;text-align:center;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-  .cta-band h2{color:#fff;margin:0 0 8px;font-size:1.55rem}
-  .cta-band p{max-width:560px;margin:0 auto 22px;color:#cfd6e2}
-  .cta-band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .cta-band small{display:block;margin-top:14px;color:#9db4d4}
-  .related-link{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08));text-decoration:none}
-  .related-link:last-child{border-bottom:none;padding-bottom:0}
-  .related-link b{display:block;color:var(--ink,#f2f5fa);font-size:.91rem;line-height:1.35}
-  .related-link span{display:block;color:var(--mut,#838ea3);font-size:.79rem;margin-top:2px}
-</style>
-
-
-<style id="project-standard-layout">.project-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}aside.sidebar{grid-column:2;align-self:start;position:sticky;top:82px;max-height:none!important;overflow-y:visible!important}@media (max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}aside.sidebar{grid-column:auto;position:static}}</style>
-<style id="outros-projetos-layout-fix">
-  .sidebar .outros-blog-card{display:block;position:relative;z-index:1;margin-top:16px}
-  .sidebar .outros-blog-card .related-link{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08));text-decoration:none}
-  .sidebar .outros-blog-card .related-link:last-child{border-bottom:none;padding-bottom:0}
-  .sidebar .outros-blog-card .related-link b{display:block;color:var(--ink,#f2f5fa);font-size:.91rem;line-height:1.35}
-  .sidebar .outros-blog-card .related-link span{display:block;color:var(--mut,#9faac0)!important;font-size:.79rem;margin-top:2px;position:static}
-</style>
-<style id="btn-blue-contrast-fix">
-  .btn.blue, a.btn.blue, .project-grid a.btn.blue, .sidebar a.btn.blue {
-    background: #2568ef !important;
-    color: #ffffff !important;
-  }
-</style>
-<style id="btn-blue-force-white">
-  html body a.btn.blue,
-  html body a.btn.blue:link,
-  html body a.btn.blue:visited,
-  html body a.btn.blue:hover,
-  html body a.btn.blue:active,
-  html body .sidebar .side-card a.btn.blue,
-  html body .hero-actions a.btn.blue {
-    background: #2568ef !important;
-    background-color: #2568ef !important;
-    color: #ffffff !important;
-    border-color: #1d4ed8 !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-</style>
-  <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+<meta name="twitter:image" content="https://tyagoalves.github.io/assets/img/apps/quadro-kanban-de-atividades-dark.png">
+  <link rel="stylesheet" href="../../assets/css/chrome.css" data-ta-chrome="1">
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -196,7 +38,7 @@
       <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--purple)">Produtividade & Web</span>
       <h1>Quadro Kanban de Atividades: fluxo A fazer, Fazendo e Feito</h1>
-<figure class="cover"><img src="../../assets/quadro-kanban-de-atividades-print-dark.png" data-src-light="../../assets/quadro-kanban-de-atividades-print-light.png" data-src-dark="../../assets/quadro-kanban-de-atividades-print-dark.png" alt="Captura de tela do projeto quadro-kanban-de-atividades" width="1280" height="720" loading="eager" style="width:100%;height:auto;border-radius:12px;"><figcaption>Captura com dados de exemplo do projeto.</figcaption></figure>
+<figure class="cover"><img src="../../assets/img/apps/quadro-kanban-de-atividades-dark.png" data-src-light="../../assets/img/apps/quadro-kanban-de-atividades-light.png" data-src-dark="../../assets/img/apps/quadro-kanban-de-atividades-dark.png" alt="Captura de tela do projeto quadro-kanban-de-atividades" width="1280" height="720" loading="eager" style="width:100%;height:auto;border-radius:12px;"><figcaption>Captura com dados de exemplo do projeto.</figcaption></figure>
       <p class="lead">Quadro Kanban pessoal para organizar tarefas do dia com cartões criáveis e movíveis entre colunas, sem necessidade de conta ou backend.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
@@ -271,7 +113,6 @@
   </div>
 <div class="cta-band"><div class="wrap"><h2>Código aberto, local-first e direto no navegador.</h2><p>Explore o aplicativo ao vivo, inspecione o código-fonte no GitHub ou volte ao catálogo completo de projetos.</p><div class="row"><a class="btn blue" href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">Abrir app ao vivo</a><a class="btn ghost" href="https://github.com/TyagoAlves/quadro-kanban-de-atividades" target="_blank" rel="noopener">Ver no GitHub</a></div><small>Grátis e open source (MIT) · Sem telemetria · Dados salvos localmente no navegador</small></div></div>
 <footer id="loja-footer"></footer>
-<script src="../../assets/theme.js?v=5"></script>
-  <script src="../../assets/nav.js" defer></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+<script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/nav.js" defer></script>
 </body></html>

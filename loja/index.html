@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loja — Tyago Alves | Cursos, Templates, Utilitários, Curadoria e Serviços</title>
-  <meta name="description" content="Loja oficial de Tyago Alves: cursos, e-books, templates estáticos, scripts, softwares offline, curadoria de setup dev e serviços sob medida em Linux.">
+  <meta name="description" content="Loja oficial de Tyago Alves: cursos, e-books, templates estáticos, scripts, softwares offline, curadoria de setup dev e serviços presenciais em Brasília-DF (Linux, câmeras, limpeza de PC e elétrica básica).">
   <link rel="canonical" href="https://tyagoalves.github.io/loja/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Loja — Tyago Alves">
@@ -26,7 +26,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
+  <link rel="stylesheet" href="../assets/css/chrome.css" data-ta-chrome="1">
   <link rel="stylesheet" href="css/loja.css">
 </head>
 <body class="loja-page">
@@ -45,7 +45,7 @@
             class="loja-search-input"
             type="search"
             autocomplete="off"
-            placeholder="Buscar cursos, e-book, templates, scripts, periféricos ou serviços Linux..."
+            placeholder="Buscar cursos, e-book, templates, scripts, câmeras, limpeza de PC, elétrica ou Linux..."
             aria-label="Buscar itens na loja">
           <button type="button" id="loja-busca-limpar" class="loja-search-clear" hidden aria-label="Limpar busca">Limpar</button>
           <button type="submit" class="loja-btn loja-btn--primary loja-search-submit">Buscar</button>
@@ -209,32 +209,48 @@
     <section class="loja-section" id="servicos" aria-labelledby="servicos-heading">
       <div class="loja-service-box">
         <div>
-          <span class="loja-badge loja-badge--own">Serviço sob medida</span>
-          <h2 id="servicos-heading">Setup Linux, Tiling &amp; Automação para sua estação</h2>
-          <p class="loja-lead">Quer sua máquina Linux configurada com desempenho, múltiplos monitores calibrados, backups automáticos e fluxo de desenvolvimento pronto sem perder semanas testando ajustes?</p>
-          <ul class="loja-service-list">
-            <li><strong>Diagnóstico completo:</strong> avaliação de hardware, distro (Ubuntu, Zorin, Debian, Fedora ou Arch) e rotina de trabalho.</li>
-            <li><strong>Ambiente otimizado:</strong> configuração de tiling (i3wm ou GNOME), atalhos produtivos, vídeo/EDID e drivers.</li>
-            <li><strong>Automação e backup:</strong> dotfiles versionados, rotinas de backup local-first e scripts de suporte.</li>
-            <li><strong>Entrega documentada:</strong> guia do que foi configurado e suporte inicial pós-entrega.</li>
-          </ul>
+          <span class="loja-badge loja-badge--own">Serviços presenciais em Brasília, DF &amp; Remoto</span>
+          <h2 id="servicos-heading">Serviços técnicos sob medida: Linux, Câmeras, Manutenção de PC e Elétrica Básica</h2>
+          <p class="loja-lead">Além de consultoria e setup Linux remoto para todo o Brasil, realizo serviços presenciais em <strong>Brasília, DF</strong> com orçamento transparente antes de iniciar e garantia combinada por escrito.</p>
+          <div class="loja-services-mini-grid">
+            <a class="loja-service-mini-card" href="setups-e-automacao-linux/">
+              <strong>Setup Linux, Tiling &amp; Automação</strong>
+              <span>i3wm/GNOME, monitores, dotfiles e backup · Brasília-DF ou remoto</span>
+              <b>a partir de R$ 249,00</b>
+            </a>
+            <a class="loja-service-mini-card" href="instalacao-de-cameras/">
+              <strong>Instalação de Câmeras (Wi-Fi / CFTV)</strong>
+              <span>Fixação, passagem limpa de cabos e acesso no celular · Brasília-DF</span>
+              <b>a partir de R$ 199,00</b>
+            </a>
+            <a class="loja-service-mini-card" href="limpeza-de-computador/">
+              <strong>Limpeza Preventiva &amp; Manutenção de PC</strong>
+              <span>Limpeza interna, troca de pasta térmica e upgrade SSD/RAM · Brasília-DF</span>
+              <b>a partir de R$ 149,00</b>
+            </a>
+            <a class="loja-service-mini-card" href="eletrica-basica/">
+              <strong>Elétrica Básica Residencial</strong>
+              <span>Tomadas, interruptores, luminárias e pequenos reparos · Brasília-DF</span>
+              <b>a partir de R$ 120,00</b>
+            </a>
+          </div>
           <p class="loja-card-sla">Canal oficial: <strong>E-mail / página Contato · resposta em até 1 dia útil</strong>.</p>
         </div>
 
         <div class="loja-service-side">
           <div>
-            <span class="loja-filter-label">Investimento inicial</span>
-            <div class="loja-service-price">a partir de R$ 249,00</div>
-            <span class="loja-card-installment">Pix ou cartão · orçamento fechado antes de iniciar</span>
+            <span class="loja-filter-label">Orçamento sob medida</span>
+            <div class="loja-service-price">a partir de R$ 120,00</div>
+            <span class="loja-card-installment">Pix ou cartão · valor fechado antes de iniciar</span>
           </div>
           <ul class="loja-service-facts">
-            <li><span>Atendimento presencial</span><strong>Brasília, DF</strong></li>
-            <li><span>Atendimento remoto</span><strong>Todo o Brasil</strong></li>
-            <li><span>Prazo estimado</span><strong>2 a 7 dias úteis</strong></li>
+            <li><span>Presencial (4 serviços)</span><strong>Brasília, DF</strong></li>
+            <li><span>Remoto (Setup Linux)</span><strong>Todo o Brasil</strong></li>
+            <li><span>Prazo estimado</span><strong>1 a 7 dias úteis</strong></li>
             <li><span>Canal e SLA</span><strong>Contato · até 1 dia útil</strong></li>
           </ul>
-          <a class="loja-btn loja-btn--primary" href="../contato/?item=setups-e-automacao-linux">Pedir orçamento</a>
-          <a class="loja-btn loja-btn--secondary" href="setups-e-automacao-linux/">Ver detalhes do serviço</a>
+          <a class="loja-btn loja-btn--primary" href="../contato/?item=servicos">Pedir orçamento</a>
+          <a class="loja-btn loja-btn--secondary" href="#catalogo" id="loja-ver-servicos-btn">Ver todos os serviços no catálogo</a>
         </div>
       </div>
     </section>
@@ -294,8 +310,8 @@
             <p>Nos itens próprios e serviços sob medida, o prazo de suporte, garantia e política de reembolso são confirmados por escrito antes do pagamento. Nos itens afiliados, valem integralmente a garantia e o prazo de devolução da plataforma ou loja parceira.</p>
           </details>
           <details class="faq-item">
-            <summary>O serviço de Setup Linux atende fora de Brasília?</summary>
-            <p>Sim! O atendimento é presencial em Brasília, DF (sob agendamento) e remoto para todo o Brasil via chamada e acesso acompanhado, com prazo típico de 2 a 7 dias úteis.</p>
+            <summary>Quais serviços atendem em Brasília, DF e quais atendem remotamente?</summary>
+            <p>Instalação de câmeras (Wi-Fi/CFTV), limpeza preventiva/manutenção de PCs e notebooks e elétrica básica residencial são realizados <strong>presencialmente em Brasília, DF</strong> mediante agendamento. Já o serviço de Setup Linux, Tiling &amp; Automação atende tanto presencialmente em Brasília quanto <strong>remotamente para todo o Brasil</strong>.</p>
           </details>
         </div>
 
@@ -318,6 +334,6 @@
   <footer id="loja-footer"></footer>
 
   <script src="js/loja.js" defer></script>
-  <script src="../assets/nav.js" defer></script>
+  <script src="../assets/js/nav.js" defer></script>
 </body>
 </html>

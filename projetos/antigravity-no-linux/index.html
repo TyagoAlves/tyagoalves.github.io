@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Antigravity no Linux — Tyago Alves</title>
-<meta name="description" content="Guia prático e script em Bash para instalar o Google Antigravity (v2.0+) no Linux, com ícone oficial no menu, integração à barra de tarefas e comando no terminal.">
+<meta name="description" content="Guia prático e script em Bash para baixar e instalar o Google Antigravity (v2.0+) no Linux direto pelo terminal, com ícone oficial no menu, integração ao launcher e comando no PATH.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 <script>
   (function () {
@@ -17,90 +17,16 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/theme.css?v=7">
-<style id="portal-local-fix">
-  .hero-carousel-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-  @media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:600px){.proj-grid{grid-template-columns:1fr}}
-  .proj-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-  .proj-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
-  .proj-card h3{margin:0;font-size:1.05rem}
-  .proj-card p{margin:0;opacity:.88;font-size:.92rem;line-height:1.45}
-  .card-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:.88rem}
-  .project-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-  @media (max-width:960px){.project-grid{grid-template-columns:1fr}}
-  .sidebar .side-card{border:1px solid var(--border,#2b3548);background:var(--card,#111827);border-radius:12px;padding:16px;margin-bottom:16px}
-  .spec-list{margin:0;display:grid;gap:8px}
-  .spec-list>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,.15);padding-bottom:6px;font-size:.9rem}
-  .spec-list dt{opacity:.75}.spec-list dd{margin:0;font-weight:600;text-align:right}
-  .side-links{display:flex;flex-direction:column;gap:8px}
-  .side-links a{display:flex;flex-direction:column;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.18);text-decoration:none}
-  .side-links a span{font-size:.82rem;opacity:.75}
-</style>
-
+<link rel="stylesheet" href="../../assets/css/theme.css">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Antigravity no Linux — Tyago Alves">
-<meta property="og:description" content="Guia prático e script em Bash para instalar o Google Antigravity (v2.0+) no Linux, com ícone oficial no menu, integração à barra de tarefas e comando no terminal.">
-<meta property="og:image" content="https://tyagoalves.github.io/assets/prints/antigravity-no-linux.png">
+<meta property="og:description" content="Guia prático e script em Bash para baixar e instalar o Google Antigravity (v2.0+) no Linux direto pelo terminal, com ícone oficial no menu, integração ao launcher e comando no PATH.">
+<meta property="og:image" content="https://tyagoalves.github.io/assets/img/projetos/antigravity-no-linux.png">
 <meta property="og:url" content="https://tyagoalves.github.io/projetos/antigravity-no-linux/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tyagoalves.github.io/assets/prints/antigravity-no-linux.png">
-<style id="sidebar-related-contrast-fix">
-  html:not([data-theme="light"]) aside a span,
-  html:not([data-theme="light"]) aside a small,
-  html:not([data-theme="light"]) [class*="related"] a span,
-  html:not([data-theme="light"]) [class*="related"] a small,
-  html:not([data-theme="light"]) [class*="outros"] a span,
-  html:not([data-theme="light"]) [class*="outros"] a small {
-    color: #cbd5e1 !important;
-  }
-</style>
-<style id="adendo6-sidebar-all-fix">
-  html[data-theme="light"] .sidebar .side-card,
-  html[data-theme="light"] aside .side-card,
-  body.light-theme .sidebar .side-card {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border-color: var(--line, #e3e5e8) !important;
-  }
-  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li,strong) {
-    color: var(--ink, #121212) !important;
-  }
-  html[data-theme="dark"] .btn.ghost,
-  html[data-theme="dark"] .btn.secondary {
-    background: var(--ghost-bg, rgba(255,255,255,.06)) !important;
-    color: var(--ink, #f2f5fa) !important;
-    border-color: var(--line, rgba(255,255,255,.20)) !important;
-  }
-</style>
-<style id="proj-btn-palette-fix">
-  .sidebar .side-links a[href*="github.com"],
-  .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #121212) !important;
-    border: 1px solid var(--line, #cbd5e1) !important;
-  }
-  .sidebar .side-links a[href*="github.com"]:hover,
-  .project-grid a.btn[href*="github.com"]:hover {
-    border-color: var(--blue, #2568ef) !important;
-    color: var(--blue, #2568ef) !important;
-  }
-  html[data-theme="dark"] .sidebar .side-links a[href*="github.com"],
-  html[data-theme="dark"] .project-grid a.btn[href*="github.com"]:not(.primary) {
-    background: rgba(255,255,255,.04) !important;
-    color: #f2f5fa !important;
-    border-color: rgba(255,255,255,.18) !important;
-  }
-  .project-grid a.btn.blue,
-  .sidebar .side-links a.btn.blue {
-    background: var(--blue, #2568ef) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-</style>
-  <link rel="stylesheet" href="../../assets/chrome.css" data-ta-chrome="1">
+<meta name="twitter:image" content="https://tyagoalves.github.io/assets/img/projetos/antigravity-no-linux.png">
+  <link rel="stylesheet" href="../../assets/css/chrome.css" data-ta-chrome="1">
 </head>
 <body>
 
@@ -113,16 +39,16 @@
       <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--green)">Guia Linux · Script</span>
       <h1>Como instalar o Google Antigravity (v2.0+) no Linux</h1>
-      <p class="lead">Guia rápido e script em Bash para instalar o Google Antigravity 2.0+ no Linux — com ícone oficial no menu, integração à barra de tarefas e comando no terminal, sem precisar de pacote <code>.deb</code>.</p>
+      <p class="lead">Guia rápido e script em Bash para baixar e instalar o Google Antigravity 2.0+ no Linux direto pelo terminal — sem depender do navegador, com ícone oficial no menu, integração ao launcher/barra de tarefas e comando no terminal.</p>
       
       <figure class="cover">
-        <img src="../../assets/prints/antigravity-no-linux.png" alt="Terminal executando install-antigravity.sh com instalação concluída do Google Antigravity v2.0+ no modo usuário" width="1280" height="720" loading="eager">
+        <img src="../../assets/img/projetos/antigravity-no-linux.png" alt="Terminal executando install-antigravity.sh com instalação concluída do Google Antigravity v2.0+ no modo usuário" width="1280" height="720" loading="eager">
         <figcaption>Execução real do script <code>install-antigravity.sh</code> no terminal criando o binário, o ícone 512×512 e a entrada no menu em <code>~/.local</code>.</figcaption>
       </figure>
 <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
         <span>20/12/2026</span><span class="sep">•</span>
-        <span>2 min de leitura</span>
+        <span>3 min de leitura</span>
       </div>
 
       <div class="toc-pills" aria-label="Atalhos da página">
@@ -133,15 +59,17 @@
         <a href="#faq">FAQ</a>
       </div>
 
-      <div class="callout"><b>Por que isso ajuda?</b> A partir da versão 2.0, o Google distribui o Antigravity para Linux apenas como <code>.tar.gz</code>, e não mais via <code>.deb</code> ou repositório APT (que atendia só a linha antiga 1.x).</div>
+      <div class="callout"><b>Por que isso ajuda?</b> O pacote portátil <code>.tar.gz</code> do Antigravity não cria atalho no menu, ícone nem comando no terminal sozinho. Este script automatiza tudo — inclusive o download direto via <code>curl</code>/<code>wget</code> (<code>--download</code> ou <code>--url</code>), ótimo para instalar sem <code>sudo</code> em qualquer distro ou evitar travamentos do navegador ao salvar arquivos no i3wm.</div>
 
       <section id="recursos">
         <h2>O que o script faz<span class="dot">.</span></h2>
         <div class="feature-grid">
-          <div class="feature-card"><b>Aceita .tar.gz ou pasta</b><p>Roda passando o arquivo baixado ou a pasta extraída — ele encontra a pasta correta mesmo dentro de subpastas.</p></div>
-          <div class="feature-card"><b>Binário e comando no PATH</b><p>Identifica o executável <code>antigravity-app</code> e cria o atalho <code>antigravity</code> no terminal.</p></div>
-          <div class="feature-card"><b>Ícone oficial automático</b><p>Extrai o <code>icon.png</code> (512×512) de <code>resources/app.asar</code> com Python 3, sem ferramentas extras.</p></div>
-          <div class="feature-card"><b>Usuário ou sistema</b><p>Instala em <code>~/.local</code> sem <code>sudo</code> (padrão) ou em <code>/opt/antigravity</code> com <code>--system</code>, e também desinstala.</p></div>
+          <div class="feature-card"><b>Download direto pelo terminal</b><p>Com <code>--download</code>, descobre a versão oficial mais recente em <code>antigravity.google</code> para <code>x86_64</code> ou <code>aarch64</code> e baixa via <code>curl</code>/<code>wget</code> com retomada.</p></div>
+          <div class="feature-card"><b>Auto-detecção e <code>--url</code></b><p>Sem argumentos, encontra o <code>Antigravity*.tar.gz</code> ou pasta mais recente em <code>~/Downloads</code>; com <code>--url</code>, baixa direto de um link copiado sem abrir o seletor de arquivos.</p></div>
+          <div class="feature-card"><b>Validação antes de extrair</b><p>Confere cabeçalho e integridade gzip antes do <code>tar</code>, acusando páginas HTML de erro ou downloads corrompidos com mensagens claras em português.</p></div>
+          <div class="feature-card"><b>Binário e checagem de PATH</b><p>Identifica <code>antigravity-app</code>, cria o comando <code>antigravity</code> no terminal e avisa se <code>~/.local/bin</code> ainda não estiver no seu <code>$PATH</code>.</p></div>
+          <div class="feature-card"><b>Ícone oficial automático</b><p>Extrai o <code>icon.png</code> (512×512) de <code>resources/app.asar</code> com Python 3 e registra o arquivo <code>.desktop</code> no menu/launcher.</p></div>
+          <div class="feature-card"><b>Usuário ou sistema</b><p>Instala em <code>~/.local</code> sem <code>sudo</code> (padrão) ou em <code>/opt/antigravity</code> com <code>--system</code>, e também desinstala preservando seus dados.</p></div>
         </div>
       </section>
 
@@ -164,19 +92,26 @@
 
       <section id="como-usar">
         <h2>Como usar<span class="dot">.</span></h2>
-        <p>Baixe o pacote Linux em <a href="https://antigravity.google/download">antigravity.google/download</a>, clone o repositório e rode o script:</p>
+        <p>Clone o repositório e rode o script direto no terminal — não precisa nem baixar o pacote pelo navegador:</p>
         <pre><code>git clone https://github.com/TyagoAlves/configurando-antigravity-no-sistema.git
 cd configurando-antigravity-no-sistema
 chmod +x install-antigravity.sh
 
-# Instalação para o usuário atual (sem sudo, recomendada)
+# Forma mais fácil: procura em ~/Downloads e pasta atual; se não achar, baixa automaticamente
+./install-antigravity.sh
+
+# Forçar download da versão mais recente direto pelo terminal (sem abrir navegador)
+./install-antigravity.sh --download
+
+# Usando link copiado do navegador (botão direito → Copiar link; zero travamento)
+./install-antigravity.sh --url "https://storage.googleapis.com/antigravity-public/.../Antigravity.tar.gz"
+
+# Ou passando um .tar.gz / pasta local manualmente
+./install-antigravity.sh ~/Downloads/Antigravity.tar.gz
 ./install-antigravity.sh ~/Downloads/Antigravity
 
-# Ou passando o arquivo .tar.gz diretamente
-./install-antigravity.sh ~/Downloads/Antigravity*.tar.gz
-
 # Para instalar em /opt para todos os usuários
-sudo ./install-antigravity.sh --system ~/Downloads/Antigravity
+sudo ./install-antigravity.sh --system --download
 
 # Para desinstalar mantendo seus dados em ~/.gemini e ~/.config
 ./install-antigravity.sh --user --uninstall
@@ -185,9 +120,10 @@ sudo ./install-antigravity.sh --system --uninstall</code></pre>
 
       <section id="notas">
         <details class="clean-fold" open>
-          <summary>Atualizações e CLI oficial</summary>
+          <summary>Atualizações, APT e CLI oficial</summary>
           <div class="fold-body">
-            <p>Para atualizar no futuro, feche o aplicativo, baixe o novo <code>.tar.gz</code> e rode o script de novo. Configurações, login e histórico ficam intactos em <code>~/.gemini</code> e <code>~/.config</code>.</p>
+            <p>Para atualizar no futuro, feche o aplicativo e rode <code>./install-antigravity.sh --download</code> (ou passe um novo <code>.tar.gz</code> / <code>--url</code>). Configurações, login e histórico ficam intactos em <code>~/.gemini</code> e <code>~/.config</code>.</p>
+            <p>Em distros Debian/Ubuntu/Zorin, o Google também passou a oferecer pacote <code>.deb</code> e repositório APT oficial (<code>antigravity-app</code>) em <a href="https://antigravity.google/download">antigravity.google/download</a> para quem preferir atualizações gerenciadas pelo <code>apt</code>. O script continua sendo a opção mais prática para instalação sem <code>sudo</code> em <code>~/.local</code> ou em qualquer outra distro.</p>
             <p>Se quiser instalar também a CLI oficial (<code>agy</code>):</p>
             <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
           </div>
@@ -196,6 +132,10 @@ sudo ./install-antigravity.sh --system --uninstall</code></pre>
     
       <section id="faq">
         <h2>Perguntas frequentes<span class="dot">.</span></h2>
+        <details class="faq-item">
+          <summary>Meu navegador trava ao baixar arquivos no i3wm (sobre base Zorin/Ubuntu). Como resolver?</summary>
+          <p>Ao migrar do GNOME para o i3wm mantendo a base Zorin/Ubuntu, o <code>xdg-desktop-portal-gnome</code> pode travar a janela de salvar arquivo. Para instalar o Antigravity sem depender do navegador, use <code>./install-antigravity.sh --download</code> ou clique com o botão direito no link de download → <b>Copiar endereço do link</b> e rode <code>./install-antigravity.sh --url "&lt;LINK&gt;"</code>. Para corrigir o seletor de arquivos no i3wm, instale <code>xdg-desktop-portal-gtk</code>, crie <code>~/.config/xdg-desktop-portal/i3-portals.conf</code> com <code>[preferred]</code> e <code>default=gtk</code>, adicione <code>exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY</code> ao <code>~/.config/i3/config</code> e reinicie o serviço com <code>systemctl --user restart xdg-desktop-portal</code>.</p>
+        </details>
         <details class="faq-item">
           <summary>Preciso de senha (sudo) para instalar?</summary>
           <p>Não. O modo padrão instala tudo em <code>~/.local</code> sem precisar de <code>sudo</code>. Use <code>--system</code> apenas se quiser instalar em <code>/opt</code> para todos os usuários.</p>
@@ -217,10 +157,10 @@ sudo ./install-antigravity.sh --system --uninstall</code></pre>
         <ul class="spec-list">
           <li><span>Categoria</span><b>Guia Linux · Script</b></li>
           <li><span>Linguagem</span><b>Shell (Bash)</b></li>
-          <li><span>Ambiente</span><b>Ubuntu, Zorin, Debian, Fedora</b></li>
+          <li><span>Ambiente</span><b>Ubuntu, Zorin, i3wm, Debian, Fedora</b></li>
           <li><span>Tipo</span><b>Script livre (Bash)</b></li>
         </ul>
-        <div class="chips"><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">GNOME</span><span class="chip">Desktop Entry</span><span class="chip">Python 3</span><span class="chip">ASAR</span></div>
+        <div class="chips"><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">i3wm</span><span class="chip">GNOME</span><span class="chip">curl</span><span class="chip">Desktop Entry</span><span class="chip">Python 3</span><span class="chip">ASAR</span></div>
         <div class="side-links">
           <a class="btn blue small" href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">Ver código no GitHub</a>
         </div>
@@ -238,9 +178,8 @@ sudo ./install-antigravity.sh --system --uninstall</code></pre>
   </div>
 </div>
 
-<script src="../../assets/theme.js?v=5"></script>
+<script src="../../assets/js/theme.js"></script>
 <footer id="loja-footer"></footer>
-  <script src="../../assets/nav.js" defer></script>
-  <script defer src="../../assets/theme-prints.js"></script>
+  <script src="../../assets/js/nav.js" defer></script>
 </body>
 </html>

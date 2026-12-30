@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tyagoalves.github.io/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/contato/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/guias/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tyagoalves.github.io/wintools/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tyagoalves.github.io/projetos/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://tyagoalves.github.io/guias/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tyagoalves.github.io/loja/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://tyagoalves.github.io/sobre/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://tyagoalves.github.io/contato/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+
   <url><loc>https://tyagoalves.github.io/projetos/anonimizador-local-presidio-js/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/antigravity-no-linux/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/aplicativo-do-pet/</loc><lastmod>2026-12-30</lastmod></url>
@@ -11,8 +16,8 @@
   <url><loc>https://tyagoalves.github.io/projetos/dashboard-financeiro/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/dashboard-financeiro-app/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/fluxo-local-first-e-ferramentas-sem-nuvem/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/projetos/gerenciador-ad/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tyagoalves.github.io/projetos/i3wm-personalizado/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/projetos/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/monitores-no-linux/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/opencode-lite/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/opendesign-rust/</loc><lastmod>2026-12-30</lastmod></url>
@@ -24,20 +29,28 @@
   <url><loc>https://tyagoalves.github.io/projetos/tiktok-gadgets-conteudo/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/tiling-i3wm/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/projetos/youtube-postagem-de-videos/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/sobre/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/produtos-fisicos/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/setups-e-automacao-linux/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/ferramentas-e-templates-web/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/softwares/</loc><lastmod>2026-12-30</lastmod></url>
+
   <url><loc>https://tyagoalves.github.io/loja/cursos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/eletrica-basica/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/loja/e-books/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://tyagoalves.github.io/loja/scripts/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/ferramentas-e-templates-web/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/instalacao-de-cameras/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/limpeza-de-computador/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://tyagoalves.github.io/loja/outros/</loc><lastmod>2026-12-30</lastmod></url>
-  <url>
-    <loc>https://tyagoalves.github.io/wintools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url><loc>https://tyagoalves.github.io/projetos/gerenciador-ad/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tyagoalves.github.io/loja/produtos-fisicos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/scripts/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/setups-e-automacao-linux/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tyagoalves.github.io/loja/softwares/</loc><lastmod>2026-12-30</lastmod></url>
+
+  <url><loc>https://tyagoalves.github.io/videos/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/cronometrei-a-louca-que-eu-procrastinava/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/gemini-por-que-fazes-isso/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/2-partida/</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://tyagoalves.github.io/videos/1-partida/</loc><lastmod>2026-04-25</lastmod><priority>0.6</priority></url>
 </urlset>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeos, Shorts, Reels &amp; TikTok — Tyago Alves</title>
+<meta name="description" content="Hub unificado de vídeos, Shorts, Reels e TikTok de Tyago Alves: YouTube (@TyagoASouza), Instagram Reels (@tyagoalvesds) e TikTok (@seuachadotech), com busca instantânea, filtros por plataforma e página dedicada para cada publicação.">
+<link rel="canonical" href="https://tyagoalves.github.io/videos/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vídeos, Shorts, Reels &amp; TikTok — Tyago Alves">
+<meta property="og:description" content="Hub unificado de vídeos, Shorts, Reels e TikTok de Tyago Alves: YouTube (@TyagoASouza), Instagram Reels (@tyagoalvesds) e TikTok (@seuachadotech), com busca instantânea, filtros por plataforma e página dedicada para cada publicação.">
+<meta property="og:image" content="https://i.ytimg.com/vi/43cjUnIX1G8/hqdefault.jpg">
+<meta property="og:url" content="https://tyagoalves.github.io/videos/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/43cjUnIX1G8/hqdefault.jpg">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+      var mode = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      document.documentElement.classList.toggle("dark", mode === "dark");
+      document.documentElement.classList.toggle("light", mode === "light");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/css/portal.css">
+<link rel="stylesheet" href="../assets/css/chrome.css" data-ta-chrome="1">
+<style>
+  .hub-chip{
+    background:linear-gradient(135deg, #cc1d1d 0%, #c13584 55%, #0e7490 100%);
+    color:#ffffff;
+  }
+  .hero-stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .hero-stat{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--sub);
+    font-size:.82rem;
+    font-weight:600;
+  }
+  .hero-stat b{color:var(--ink)}
+
+  /* Faixa dos 3 perfis oficiais */
+  .platforms-section{margin:0 0 26px}
+  .platforms-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+  }
+  .platform-card{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    background:var(--surface);
+    box-shadow:var(--card-shadow-rest);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0;
+    transition:border-color .18s ease, box-shadow .2s ease, transform .18s ease;
+  }
+  .platform-card:hover{
+    box-shadow:var(--card-shadow);
+    transform:translateY(-2px);
+  }
+  .platform-card.is-yt{border-top:3px solid #cc1d1d}
+  .platform-card.is-ig{border-top:3px solid #d9468f}
+  .platform-card.is-tt{border-top:3px solid #0891b2}
+  .platform-card.is-selected{
+    border-color:var(--blue);
+    box-shadow:0 0 0 2px rgba(59,130,246,.22), var(--card-shadow);
+  }
+  .platform-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .platform-icon{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    color:#ffffff;
+  }
+  .platform-icon.is-yt{background:#cc1d1d}
+  .platform-icon.is-ig{background:linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%)}
+  .platform-icon.is-tt{background:linear-gradient(135deg, #0f172a 0%, #0e7490 100%)}
+  .platform-meta{min-width:0}
+  .platform-meta h2{
+    margin:0;
+    font-size:1.03rem;
+    color:var(--ink);
+    line-height:1.25;
+  }
+  .platform-handle{
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--mut);
+    display:block;
+    margin-top:2px;
+    overflow-wrap:anywhere;
+  }
+  .platform-card p{
+    margin:0;
+    font-size:.88rem;
+    color:var(--sub);
+    line-height:1.52;
+    flex:1;
+  }
+  .platform-count{
+    font-size:.78rem;
+    font-weight:700;
+    color:var(--mut);
+  }
+  .platform-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:auto;
+    padding-top:4px;
+  }
+  .platform-actions .btn{
+    min-height:36px;
+    padding:6px 11px;
+    font-size:.81rem;
+  }
+  .btn.yt-btn{background:#cc1d1d;color:#ffffff;border-color:#cc1d1d}
+  .btn.yt-btn:hover{background:#a81616;border-color:#a81616;color:#ffffff}
+  .btn.ig-btn{background:#be185d;color:#ffffff;border-color:#be185d}
+  .btn.ig-btn:hover{background:#9d174d;border-color:#9d174d;color:#ffffff}
+  .btn.tt-btn{background:#0e7490;color:#ffffff;border-color:#0e7490}
+  .btn.tt-btn:hover{background:#155e75;border-color:#155e75;color:#ffffff}
+
+  .catalog-heading{
+    margin:6px 0 14px;
+    font-size:1.25rem;
+    color:var(--ink);
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:8px;
+    scroll-margin-top:80px;
+  }
+  .catalog-heading .dot{color:var(--blue)}
+
+  .top-search-bar{
+    margin:0 0 16px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:var(--surface);
+    box-shadow:var(--card-shadow-rest);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 14px;
+  }
+  .search-input-wrap{
+    position:relative;
+    flex:1 1 280px;
+    display:flex;
+    align-items:center;
+  }
+  .search-icon{
+    position:absolute;
+    left:14px;
+    color:var(--mut);
+    pointer-events:none;
+    display:inline-flex;
+    align-items:center;
+  }
+  #video-search{
+    width:100%;
+    min-height:44px;
+    padding:10px 42px 10px 42px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  #video-search::placeholder{color:var(--mut)}
+  #video-search:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(59,130,246,.22);
+  }
+  #video-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear-btn{
+    position:absolute;
+    right:10px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--ink);
+    font-size:.9rem;
+    line-height:1;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .search-clear-btn[hidden]{display:none}
+  .search-clear-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .search-count{
+    font-size:.86rem;
+    font-weight:600;
+    color:var(--sub);
+    white-space:nowrap;
+  }
+
+  .active-platform-banner{
+    margin:0 0 18px;
+    padding:11px 16px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:.88rem;
+    color:var(--sub);
+  }
+  .active-platform-banner[hidden]{display:none}
+  .active-platform-banner b{color:var(--ink)}
+  .active-platform-banner a{font-weight:700;text-decoration:none;white-space:nowrap}
+  .active-platform-banner a:hover{text-decoration:underline}
+
+  .video-thumb-link{
+    position:relative;
+    display:block;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    background:#0b0e14;
+    border-bottom:1px solid var(--line);
+  }
+  .video-card img.thumb{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    border-bottom:none;
+    transition:transform .28s ease;
+  }
+  .video-card:hover img.thumb{transform:scale(1.03)}
+  .play-badge{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    width:38px;
+    height:38px;
+    border-radius:999px;
+    background:rgba(15,17,21,.82);
+    border:1px solid rgba(255,255,255,.22);
+    color:#ffffff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.42);
+    transition:background-color .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  .video-card:hover .play-badge{
+    background:#cc1d1d;
+    border-color:#ef4444;
+    transform:scale(1.06);
+  }
+
+  .platform-badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    align-items:center;
+  }
+  .post .badge.video-format{
+    font-weight:800;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    padding:2px 8px;
+  }
+  .post .badge.video-format.is-short{
+    background:rgba(239,68,68,.15);
+    color:#fca5a5;
+    border-color:rgba(239,68,68,.35);
+  }
+  .post .badge.video-format.is-video{
+    background:rgba(59,130,246,.15);
+    color:#93c5fd;
+    border-color:rgba(59,130,246,.35);
+  }
+  .post .badge.video-format.is-reels{
+    background:rgba(236,72,153,.15);
+    color:#f9a8d4;
+    border-color:rgba(236,72,153,.35);
+  }
+  .post .badge.video-format.is-tiktok{
+    background:rgba(34,211,238,.14);
+    color:#67e8f9;
+    border-color:rgba(34,211,238,.34);
+  }
+  [data-theme="light"] .post .badge.video-format.is-short{
+    background:#fef2f2;
+    color:#b91c1c;
+    border-color:#fecaca;
+  }
+  [data-theme="light"] .post .badge.video-format.is-video{
+    background:#eff6ff;
+    color:#1d4ed8;
+    border-color:#bfdbfe;
+  }
+  [data-theme="light"] .post .badge.video-format.is-reels{
+    background:#fdf2f8;
+    color:#be185d;
+    border-color:#fbcfe8;
+  }
+  [data-theme="light"] .post .badge.video-format.is-tiktok{
+    background:#ecfeff;
+    color:#0e7490;
+    border-color:#a5f3fc;
+  }
+  .video-date{
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--mut);
+    white-space:nowrap;
+  }
+
+  /* Rodapé de ações elegante e alinhado nos cartões de vídeo */
+  .video-card-footer{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .video-card-primary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:38px;
+    padding:8px 14px;
+    border-radius:10px;
+    background:var(--blue);
+    color:#ffffff !important;
+    font-size:.87rem;
+    font-weight:700;
+    text-decoration:none !important;
+    border:1px solid transparent;
+    transition:background-color .16s ease, transform .14s ease, box-shadow .16s ease;
+  }
+  .video-card-primary:hover{
+    background:var(--blue-hover);
+    color:#ffffff !important;
+    box-shadow:0 6px 16px rgba(37,104,239,.28);
+  }
+  .video-plat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .video-plat-pill{
+    flex:1 1 0;
+    min-width:74px;
+    height:32px;
+    padding:0 10px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--sub) !important;
+    font-size:.78rem;
+    font-weight:700;
+    line-height:1;
+    text-decoration:none !important;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    white-space:nowrap;
+    transition:background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .video-plat-pill svg{flex-shrink:0;opacity:.88}
+  .video-plat-pill.is-yt:hover{
+    border-color:rgba(239,68,68,.48);
+    background:rgba(239,68,68,.12);
+    color:#fca5a5 !important;
+  }
+  .video-plat-pill.is-ig:hover{
+    border-color:rgba(236,72,153,.48);
+    background:rgba(236,72,153,.12);
+    color:#f9a8d4 !important;
+  }
+  .video-plat-pill.is-tt:hover{
+    border-color:rgba(34,211,238,.48);
+    background:rgba(34,211,238,.12);
+    color:#67e8f9 !important;
+  }
+  [data-theme="light"] .video-plat-pill{
+    background:var(--surface-2);
+    color:var(--ink) !important;
+    border-color:var(--line);
+  }
+  [data-theme="light"] .video-plat-pill.is-yt:hover{
+    border-color:#fca5a5;
+    background:#fef2f2;
+    color:#b91c1c !important;
+  }
+  [data-theme="light"] .video-plat-pill.is-ig:hover{
+    border-color:#f9a8d4;
+    background:#fdf2f8;
+    color:#be185d !important;
+  }
+  [data-theme="light"] .video-plat-pill.is-tt:hover{
+    border-color:#67e8f9;
+    background:#ecfeff;
+    color:#0e7490 !important;
+  }
+
+  .search-empty{
+    margin:18px 0 8px;
+    padding:28px 20px;
+    border-radius:var(--radius);
+    border:1px dashed var(--line-strong);
+    background:var(--surface);
+    text-align:center;
+    color:var(--sub);
+  }
+  .search-empty[hidden]{display:none}
+  .search-empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+  .search-empty p{margin:0 0 14px;font-size:.92rem}
+
+  @media (max-width:960px){
+    .platforms-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:960px) and (min-width:621px){
+    #videos-grid.cards.three{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  }
+  @media (max-width:620px){
+    #videos-grid.cards.three{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .platform-card, .video-card img.thumb, .play-badge{transition:none}
+    .platform-card:hover, .video-card:hover img.thumb, .video-card:hover .play-badge{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../">Início</a><span>/</span><span>Vídeos</span></div>
+
+  <div class="page-hero">
+    <span class="cat-chip hub-chip">YouTube · Instagram Reels · TikTok</span>
+    <h1>Vídeos, Shorts, Reels e TikTok</h1>
+    <p class="lead">Todos os meus canais de vídeo reunidos em um só lugar — <strong>YouTube (@TyagoASouza)</strong>, <strong>Instagram Reels (@tyagoalvesds)</strong> e <strong>TikTok (@seuachadotech)</strong>. Filtre por plataforma ou formato e abra a página dedicada de cada vídeo com player incorporado e comentários.</p>
+    <div class="hero-stats" aria-label="Resumo do catálogo unificado de vídeos">
+      <span class="hero-stat"><b>10</b> publicações</span>
+      <span class="hero-stat"><b>3</b> Vídeos</span>
+      <span class="hero-stat"><b>7</b> Shorts</span>
+      <span class="hero-stat"><b>7</b> Reels</span>
+      <span class="hero-stat"><b>6</b> TikTok</span>
+    </div>
+  </div>
+
+  <section class="platforms-section" aria-label="Perfis oficiais nas plataformas de vídeo">
+    <div class="platforms-grid">
+      <div class="platform-card is-yt" data-platform-card="youtube">
+        <div class="platform-head">
+          <span class="platform-icon is-yt" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </span>
+          <div class="platform-meta">
+            <h2>YouTube</h2>
+            <span class="platform-handle">@TyagoASouza</span>
+          </div>
+        </div>
+        <p>Vídeos longos (16:9) e Shorts verticais com bastidores, tecnologia, hardware, projetos e rotina.</p>
+        <span class="platform-count">3 Vídeos · 7 Shorts no catálogo</span>
+        <div class="platform-actions">
+          <button type="button" class="btn ghost small" data-quick-filter="videos">Filtrar Vídeos</button>
+          <button type="button" class="btn ghost small" data-quick-filter="shorts">Filtrar Shorts</button>
+          <a class="btn yt-btn small" href="https://www.youtube.com/@TyagoASouza" target="_blank" rel="noopener">Abrir YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="platform-card is-ig" data-platform-card="reels">
+        <div class="platform-head">
+          <span class="platform-icon is-ig" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <div class="platform-meta">
+            <h2>Instagram Reels</h2>
+            <span class="platform-handle">@tyagoalvesds</span>
+          </div>
+        </div>
+        <p>Reels verticais com rotina, projetos faça-você-mesmo, pet e cortes rápidos publicados no Instagram.</p>
+        <span class="platform-count">7 Reels disponíveis no catálogo</span>
+        <div class="platform-actions">
+          <button type="button" class="btn ghost small" data-quick-filter="reels">Filtrar Reels</button>
+          <a class="btn ig-btn small" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener">Abrir Instagram ↗</a>
+        </div>
+      </div>
+
+      <div class="platform-card is-tt" data-platform-card="tiktok">
+        <div class="platform-head">
+          <span class="platform-icon is-tt" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg>
+          </span>
+          <div class="platform-meta">
+            <h2>TikTok</h2>
+            <span class="platform-handle">@seuachadotech</span>
+          </div>
+        </div>
+        <p>Achadinhos, reviews rápidos, gadgets, hardware e testes reais de casa publicados no TikTok.</p>
+        <span class="platform-count">6 vídeos disponíveis no catálogo</span>
+        <div class="platform-actions">
+          <button type="button" class="btn ghost small" data-quick-filter="tiktok">Filtrar TikTok</button>
+          <a class="btn tt-btn small" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener">Abrir TikTok ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="catalogo-videos" class="catalog-heading">Catálogo unificado<span class="dot">.</span></h2>
+
+  <div class="top-search-bar" role="search" aria-label="Buscar vídeos">
+    <div class="search-input-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input id="video-search" type="search" placeholder="Buscar vídeo por título, plataforma, assunto ou hashtag..." aria-label="Buscar vídeo por título, plataforma, assunto ou hashtag" autocomplete="off">
+      <button id="video-search-clear" class="search-clear-btn" type="button" aria-label="Limpar busca" hidden>×</button>
+    </div>
+    <span id="video-search-count" class="search-count" aria-live="polite">Mostrando 10 de 10 vídeos</span>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrar publicações por plataforma ou formato">
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+    <button type="button" class="filter-btn" data-filter="videos" aria-pressed="false">Vídeos</button>
+    <button type="button" class="filter-btn" data-filter="shorts" aria-pressed="false">Shorts</button>
+    <button type="button" class="filter-btn" data-filter="reels" aria-pressed="false">Reels</button>
+    <button type="button" class="filter-btn" data-filter="tiktok" aria-pressed="false">TikTok</button>
+  </div>
+
+  <div id="active-platform-banner" class="active-platform-banner" hidden>
+    <span id="active-platform-text"></span>
+    <a id="active-platform-link" href="https://www.youtube.com/@TyagoASouza" target="_blank" rel="noopener">Abrir perfil oficial ↗</a>
+  </div>
+
+  <div id="videos-grid" class="cards three">
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech 43cjUnIX1G8 moto mecanica façavocêmesmo motocicleta oficinaemcasa shorts Depois do acidente, a moto ficou parada e quebrada. Resolvi desmontar, limpar, trocar o que quebrou e tentar reviver ela com as próprias mãos, mesmo sem experiência. A Pérola fiscalizou tudo. Comenta aí: ela volta pra rua ou não?">
+      <a class="video-thumb-link" href="sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/" aria-label="Abrir página do vídeo: Sofri um acidente e vou reviver minha moto com as próprias mãos. Ela volta ou não volta?">
+        <img class="thumb" src="https://i.ytimg.com/vi/43cjUnIX1G8/hqdefault.jpg" alt="Miniatura do vídeo: Sofri um acidente e vou reviver minha moto com as próprias mãos. Ela volta ou não volta?" width="480" height="360" loading="eager" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-30">30/12/2026</time>
+        </div>
+        <h2><a href="sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/">Sofri um acidente e vou reviver minha moto com as próprias mãos. Ela volta ou não volta?</a></h2>
+        <p>Depois do acidente, a moto ficou parada e quebrada. Resolvi desmontar, limpar, trocar o que quebrou e tentar reviver ela com as próprias mãos, mesmo…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="sofri-um-acidente-e-vou-reviver-minha-moto-com-as-proprias-maos-ela-volta-ou-nao-volta/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/43cjUnIX1G8" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech h6UomT_iE_E shorts bicicleta cachorro pet vidareal vlog rotina A Pérola comeu o pedal da bicicleta e ela ficou parada. Mostrei como é simples arrumar: tirar o pedal com uma chave 15, levar a peça quebrada na bicicletaria, pedir uma semelhante e substituir. Agora a bicicleta fica pendurada, que ela não alcança. Sua cachorra já destruiu alguma coisa aí também? Sem música de fundo, como os de ontem, dá para pôr uma em alta ao postar.">
+      <a class="video-thumb-link" href="a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/" aria-label="Abrir página do vídeo: A Pérola comeu o pedal da bicicleta! Troquei sozinho com uma chave 15. Comenta ai">
+        <img class="thumb" src="https://i.ytimg.com/vi/h6UomT_iE_E/hqdefault.jpg" alt="Miniatura do vídeo: A Pérola comeu o pedal da bicicleta! Troquei sozinho com uma chave 15. Comenta ai" width="480" height="360" loading="eager" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-28">28/12/2026</time>
+        </div>
+        <h2><a href="a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/">A Pérola comeu o pedal da bicicleta! Troquei sozinho com uma chave 15. Comenta ai</a></h2>
+        <p>A Pérola comeu o pedal da bicicleta e ela ficou parada. Mostrei como é simples arrumar: tirar o pedal com uma chave 15, levar a peça quebrada na…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="a-perola-comeu-o-pedal-da-bicicleta-troquei-sozinho-com-uma-chave-15-comenta-ai/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/h6UomT_iE_E" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech OjAdG2N7WFU placamae hardware pcgamer asus intel achadinhos Placa-mãe ASUS Sabertooth X58 com processador Intel Core i7-950 (primeira geração, 3.06 GHz, LGA1366). Minha mãe achou o computador na rua e ele estava funcionando, só o botão de ligar tinha problema. A placa morreu e não liga mais, então quem quiser para aproveitar o processador ou para coleção, falo comigo que dou de graça.">
+      <a class="video-thumb-link" href="minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/" aria-label="Abrir página do vídeo: Minha mãe achou esse PC na rua! Sabertooth X58 + i7-950, placa morreu. Quer de graça? Comenta ai">
+        <img class="thumb" src="https://i.ytimg.com/vi/OjAdG2N7WFU/hqdefault.jpg" alt="Miniatura do vídeo: Minha mãe achou esse PC na rua! Sabertooth X58 + i7-950, placa morreu. Quer de graça? Comenta ai" width="480" height="360" loading="eager" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-27">27/12/2026</time>
+        </div>
+        <h2><a href="minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/">Minha mãe achou esse PC na rua! Sabertooth X58 + i7-950, placa morreu. Quer de graça? Comenta ai</a></h2>
+        <p>Placa-mãe ASUS Sabertooth X58 com processador Intel Core i7-950 (primeira geração, 3.06 GHz, LGA1366). Minha mãe achou o computador na rua e ele…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="minha-mae-achou-esse-pc-na-rua-sabertooth-x58-i7-950-placa-morreu-quer-de-graca/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/OjAdG2N7WFU" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech HY4nnDadinE racao cachorro pet petlove achadinhos gadgets Ração Liva Natural (Petlove), pacote de 10,1 kg, frango, arroz, beterraba e batata-doce. A Pérola come três vezes ao dia e adora. Dois pacotes duram quase dois meses, então o custo-benefício fecha bem para quem tem cachorro em casa.">
+      <a class="video-thumb-link" href="a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/" aria-label="Abrir página do vídeo: A Pérola devora essa ração 🐶 Liva Natural da Petlove, 2 pacotes duram quase 2 meses! Quer o link?">
+        <img class="thumb" src="https://i.ytimg.com/vi/HY4nnDadinE/hqdefault.jpg" alt="Miniatura do vídeo: A Pérola devora essa ração 🐶 Liva Natural da Petlove, 2 pacotes duram quase 2 meses! Quer o link?" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-27">27/12/2026</time>
+        </div>
+        <h2><a href="a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/">A Pérola devora essa ração 🐶 Liva Natural da Petlove, 2 pacotes duram quase 2 meses! Quer o link?</a></h2>
+        <p>Ração Liva Natural (Petlove), pacote de 10,1 kg, frango, arroz, beterraba e batata-doce. A Pérola come três vezes ao dia e adora. Dois pacotes duram…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="a-perola-devora-essa-racao-liva-natural-da-petlove-2-pacotes-duram-quase-2-meses/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/HY4nnDadinE" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech 6KTba4Eqajo galheteiro cozinha achadinhos gadgets organizacao tiktokshop Galheteiro Petrin 2 em 1, borrifador spray + dosador, 450 ml, de vidro. Testei nos dois modos: spray para untar a frigideira sem exagerar e dosador para colocar o azeite direto. Aprovado no teste real aqui de casa.">
+      <a class="video-thumb-link" href="testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/" aria-label="Abrir página do vídeo: Testei o galheteiro 2 em 1: borrifa o azeite em spray e também dosa direto na frigideira.">
+        <img class="thumb" src="https://i.ytimg.com/vi/6KTba4Eqajo/hqdefault.jpg" alt="Miniatura do vídeo: Testei o galheteiro 2 em 1: borrifa o azeite em spray e também dosa direto na frigideira." width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-27">27/12/2026</time>
+        </div>
+        <h2><a href="testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/">Testei o galheteiro 2 em 1: borrifa o azeite em spray e também dosa direto na frigideira.</a></h2>
+        <p>Galheteiro Petrin 2 em 1, borrifador spray + dosador, 450 ml, de vidro. Testei nos dois modos: spray para untar a frigideira sem exagerar e dosador…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="testei-o-galheteiro-2-em-1-borrifa-o-azeite-em-spray-e-tambem-dosa-direto-na-frigideira/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/6KTba4Eqajo" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels tiktok" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds tiktok @seuachadotech mJRnmB8R6PE shorts vlog rotina procrastinacao lavarlouca vidareal Passei horas adiando lavar a louça. Resolvi cronometrar para ver quanto tempo levava de verdade... 10 minutos e 43 segundos. O drama na cabeça era bem maior que a tarefa 😅 Você também procrastina tarefa simples assim?">
+      <a class="video-thumb-link" href="cronometrei-a-louca-que-eu-procrastinava/" aria-label="Abrir página do vídeo: Cronometrei a louça que eu procrastinava ⏱️">
+        <img class="thumb" src="https://i.ytimg.com/vi/mJRnmB8R6PE/hqdefault.jpg" alt="Miniatura do vídeo: Cronometrei a louça que eu procrastinava ⏱️" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span><span class="badge video-format is-tiktok">TikTok</span></div>
+          <time class="video-date" datetime="2026-12-27">27/12/2026</time>
+        </div>
+        <h2><a href="cronometrei-a-louca-que-eu-procrastinava/">Cronometrei a louça que eu procrastinava ⏱️</a></h2>
+        <p>Passei horas adiando lavar a louça. Resolvi cronometrar para ver quanto tempo levava de verdade... 10 minutos e 43 segundos. O drama na cabeça era bem…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="cronometrei-a-louca-que-eu-procrastinava/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/mJRnmB8R6PE" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+            <a class="video-plat-pill is-tt" href="https://www.tiktok.com/@seuachadotech" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.82a4.84 4.84 0 0 1-1-.13z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="videos" data-platforms="videos" data-keywords="youtube @TyagoASouza Vídeo videos XL09juGre6Y vlog rotina donodecasa procrastinacao lavarlouca vidareal conversa Decidi ver quanto tempo eu realmente levo para fazer uma coisa que estava enrolando há horas: lavar a louça. O resultado foi um papo aleatório sobre a vida, o coador de café de 4 anos, a reforma improvisada na parede da pia, a saga da panela de R$ 20 que precisou de cura, minha técnica para ensaboar tudo de uma vez e a dúvida eterna: será que eu tenho TDAH? E você, também fica pensando em mil coisas enquanto faz tarefas domésticas? Comenta aqui quanto tempo você demora na pia!">
+      <a class="video-thumb-link" href="cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/" aria-label="Abrir página do vídeo: Cronometrei quanto tempo levo lavando a louça que eu tava procrastinando">
+        <img class="thumb" src="https://i.ytimg.com/vi/XL09juGre6Y/hqdefault.jpg" alt="Miniatura do vídeo: Cronometrei quanto tempo levo lavando a louça que eu tava procrastinando" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-video">Vídeo</span></div>
+          <time class="video-date" datetime="2026-12-26">26/12/2026</time>
+        </div>
+        <h2><a href="cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/">Cronometrei quanto tempo levo lavando a louça que eu tava procrastinando</a></h2>
+        <p>Decidi ver quanto tempo eu realmente levo para fazer uma coisa que estava enrolando há horas: lavar a louça. O resultado foi um papo aleatório sobre a…</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="cronometrei-quanto-tempo-levo-lavando-a-louca-que-eu-tava-procrastinando/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/watch?v=XL09juGre6Y" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="shorts" data-platforms="shorts reels" data-keywords="youtube @TyagoASouza Short shorts instagram reels @tyagoalvesds LUsN4wSsT6M">
+      <a class="video-thumb-link" href="gemini-por-que-fazes-isso/" aria-label="Abrir página do vídeo: Gemini, por que fazes isso?">
+        <img class="thumb" src="https://i.ytimg.com/vi/LUsN4wSsT6M/hqdefault.jpg" alt="Miniatura do vídeo: Gemini, por que fazes isso?" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-short">Short</span><span class="badge video-format is-reels">Reels</span></div>
+          <time class="video-date" datetime="2026-12-07">07/12/2026</time>
+        </div>
+        <h2><a href="gemini-por-que-fazes-isso/">Gemini, por que fazes isso?</a></h2>
+        <p>Short publicado no canal @TyagoASouza no YouTube. Assista direto nesta página com player incorporado e espaço para comentários.</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="gemini-por-que-fazes-isso/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/shorts/LUsN4wSsT6M" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+            <a class="video-plat-pill is-ig" href="https://www.instagram.com/tyagoalvesds/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Reels</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="videos" data-platforms="videos" data-keywords="youtube @TyagoASouza Vídeo videos bB_VpMAJnQg clashroyale O inacreditavel aconteceu">
+      <a class="video-thumb-link" href="2-partida/" aria-label="Abrir página do vídeo: 2° Partida">
+        <img class="thumb" src="https://i.ytimg.com/vi/bB_VpMAJnQg/hqdefault.jpg" alt="Miniatura do vídeo: 2° Partida" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-video">Vídeo</span></div>
+          <time class="video-date" datetime="2026-04-26">26/04/2026</time>
+        </div>
+        <h2><a href="2-partida/">2° Partida</a></h2>
+        <p>O inacreditavel aconteceu</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="2-partida/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/watch?v=bB_VpMAJnQg" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="post video-card" data-format="videos" data-platforms="videos" data-keywords="youtube @TyagoASouza Vídeo videos ZYp0OtOmvGc perdendo">
+      <a class="video-thumb-link" href="1-partida/" aria-label="Abrir página do vídeo: 1° partida">
+        <img class="thumb" src="https://i.ytimg.com/vi/ZYp0OtOmvGc/hqdefault.jpg" alt="Miniatura do vídeo: 1° partida" width="480" height="360" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+      <div class="in">
+        <div class="top-row">
+          <div class="platform-badges"><span class="badge video-format is-video">Vídeo</span></div>
+          <time class="video-date" datetime="2026-04-25">25/04/2026</time>
+        </div>
+        <h2><a href="1-partida/">1° partida</a></h2>
+        <p>perdendo</p>
+        <div class="video-card-footer">
+          <a class="video-card-primary" href="1-partida/">Abrir página →</a>
+          <div class="video-plat-row" aria-label="Abrir nas plataformas">
+            <a class="video-plat-pill is-yt" href="https://www.youtube.com/watch?v=ZYp0OtOmvGc" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>YouTube</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div id="video-empty" class="search-empty" hidden>
+    <strong>Nenhum vídeo encontrado</strong>
+    <p>Tente outro termo de busca ou volte para o filtro "Todos".</p>
+    <button id="video-empty-reset" class="btn blue small" type="button">Limpar busca e filtros</button>
+  </div>
+</main>
+
+<footer id="loja-footer" aria-label="Rodapé do site"></footer>
+
+<script>
+  (function () {
+    var input = document.getElementById("video-search");
+    var clearBtn = document.getElementById("video-search-clear");
+    var resetBtn = document.getElementById("video-empty-reset");
+    var countEl = document.getElementById("video-search-count");
+    var emptyEl = document.getElementById("video-empty");
+    var bannerEl = document.getElementById("active-platform-banner");
+    var bannerTextEl = document.getElementById("active-platform-text");
+    var bannerLinkEl = document.getElementById("active-platform-link");
+    var catalogEl = document.getElementById("catalogo-videos");
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+    var quickBtns = Array.prototype.slice.call(document.querySelectorAll("[data-quick-filter]"));
+    var platformCards = Array.prototype.slice.call(document.querySelectorAll("[data-platform-card]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#videos-grid .video-card"));
+    if (!input || !cards.length) return;
+
+    var PLATFORM_INFO = {
+      videos: {
+        card: "youtube",
+        text: "Filtrando <b>Vídeos do YouTube</b> publicados em @TyagoASouza.",
+        href: "https://www.youtube.com/@TyagoASouza",
+        cta: "Abrir YouTube @TyagoASouza ↗"
+      },
+      shorts: {
+        card: "youtube",
+        text: "Filtrando <b>YouTube Shorts</b> publicados em @TyagoASouza.",
+        href: "https://www.youtube.com/@TyagoASouza/shorts",
+        cta: "Ver Shorts no YouTube ↗"
+      },
+      reels: {
+        card: "reels",
+        text: "Filtrando <b>Instagram Reels</b> disponíveis em @tyagoalvesds.",
+        href: "https://www.instagram.com/tyagoalvesds/",
+        cta: "Abrir Instagram @tyagoalvesds ↗"
+      },
+      tiktok: {
+        card: "tiktok",
+        text: "Filtrando vídeos curtos do <b>TikTok</b> em @seuachadotech.",
+        href: "https://www.tiktok.com/@seuachadotech",
+        cta: "Abrir TikTok @seuachadotech ↗"
+      }
+    };
+
+    var activeFilter = "all";
+
+    function norm(text) {
+      return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    var indexed = cards.map(function (card) {
+      var plats = (card.getAttribute("data-platforms") || card.getAttribute("data-format") || "videos")
+        .split(/\s+/)
+        .filter(Boolean);
+      return {
+        el: card,
+        platforms: plats,
+        haystack: norm((card.textContent || "") + " " + (card.getAttribute("data-keywords") || ""))
+      };
+    });
+
+    function syncPlatformUI() {
+      var info = PLATFORM_INFO[activeFilter] || null;
+      if (bannerEl && bannerTextEl && bannerLinkEl) {
+        if (info) {
+          bannerTextEl.innerHTML = info.text;
+          bannerLinkEl.href = info.href;
+          bannerLinkEl.textContent = info.cta;
+          bannerEl.hidden = false;
+        } else {
+          bannerEl.hidden = true;
+        }
+      }
+      platformCards.forEach(function (pc) {
+        var key = pc.getAttribute("data-platform-card");
+        pc.classList.toggle("is-selected", Boolean(info && info.card === key));
+      });
+    }
+
+    function applyFilter() {
+      var raw = input.value || "";
+      var query = norm(raw);
+      var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+      var visible = 0;
+
+      indexed.forEach(function (item) {
+        var matchPlatform = activeFilter === "all" || item.platforms.indexOf(activeFilter) !== -1;
+        var matchQuery = tokens.every(function (t) {
+          return item.haystack.indexOf(t) !== -1;
+        });
+        var show = matchPlatform && matchQuery;
+        item.el.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+
+      var total = indexed.length;
+      if (countEl) {
+        if (visible === 0) {
+          countEl.textContent = "Nenhum vídeo encontrado (0 de " + total + ")";
+        } else {
+          countEl.textContent = "Mostrando " + visible + " de " + total + (total === 1 ? " vídeo" : " vídeos");
+        }
+      }
+      if (clearBtn) clearBtn.hidden = raw.length === 0;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+      syncPlatformUI();
+    }
+
+    function setFilter(next, shouldScroll) {
+      activeFilter = next || "all";
+      filterBtns.forEach(function (btn) {
+        var isActive = (btn.getAttribute("data-filter") || "all") === activeFilter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      applyFilter();
+      if (shouldScroll && catalogEl && typeof catalogEl.scrollIntoView === "function") {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        catalogEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
+    }
+
+    function clearSearchOnly() {
+      input.value = "";
+      applyFilter();
+      input.focus();
+    }
+
+    function resetAll() {
+      input.value = "";
+      setFilter("all", false);
+      input.focus();
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setFilter(btn.getAttribute("data-filter") || "all", false);
+      });
+    });
+
+    quickBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setFilter(btn.getAttribute("data-quick-filter") || "all", true);
+      });
+    });
+
+    try {
+      var params = new URLSearchParams(location.search);
+      var qParam = params.get("q");
+      if (qParam) input.value = qParam;
+      var fParam = (params.get("tipo") || params.get("plataforma") || "").toLowerCase();
+      if (fParam === "videos" || fParam === "shorts" || fParam === "reels" || fParam === "tiktok") {
+        activeFilter = fParam;
+        filterBtns.forEach(function (btn) {
+          var isActive = (btn.getAttribute("data-filter") || "all") === activeFilter;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+      }
+    } catch (e) {}
+
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("search", applyFilter);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) {
+        e.preventDefault();
+        clearSearchOnly();
+      }
+    });
+    if (clearBtn) clearBtn.addEventListener("click", clearSearchOnly);
+    if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+    applyFilter();
+  })();
+</script>
+<script src="../assets/js/nav.js" defer></script>
+</body>
+</html>
