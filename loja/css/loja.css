@@ -222,3 +222,36 @@ footer#loja-footer .loja-footer-copy {
 @media (max-width: 520px) {
   footer#loja-footer .loja-footer-grid { grid-template-columns: 1fr !important; }
 }
+
+
+/* loja-cards-polish-v3 */
+.loja-grid--destaque .loja-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  padding: 14px;
+}
+.loja-grid--destaque .loja-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #111317;
+}
+.loja-filtros button,
+.loja-chip,
+.loja-card .btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .loja-hero { padding: 20px 16px; }
+  .loja-filtros { gap: 8px; }
+  .loja-filtros button { flex: 1 1 calc(50% - 8px); }
+  .loja-grid { grid-template-columns: 1fr !important; }
+}
