@@ -78,6 +78,24 @@
     border-color: var(--line, rgba(255,255,255,.16)) !important;
   }
 </style>
+<style id="adendo6-sidebar-all-fix">
+  html[data-theme="light"] .sidebar .side-card,
+  html[data-theme="light"] aside .side-card,
+  body.light-theme .sidebar .side-card {
+    background: var(--surface, #ffffff) !important;
+    color: var(--ink, #121212) !important;
+    border-color: var(--line, #e3e5e8) !important;
+  }
+  html[data-theme="light"] .sidebar .side-card :is(h1,h2,h3,h4,dt,dd,p,span,a,small,li,strong) {
+    color: var(--ink, #121212) !important;
+  }
+  html[data-theme="dark"] .btn.ghost,
+  html[data-theme="dark"] .btn.secondary {
+    background: var(--ghost-bg, rgba(255,255,255,.06)) !important;
+    color: var(--ink, #f2f5fa) !important;
+    border-color: var(--line, rgba(255,255,255,.20)) !important;
+  }
+</style>
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -89,7 +107,7 @@
       <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
       <span class="cat-chip" style="background:var(--blue)">Finanças & Web</span>
       <h1>Dashboard Financeiro App: lançamentos interativos com recálculo instantâneo</h1>
-<picture class="proj-print"><source media="(max-width: 640px)" srcset="../../assets/dashboard-financeiro-app-print-mobile.png"><img src="../../assets/dashboard-financeiro-app-print.png" alt="Captura de tela do projeto dashboard-financeiro-app" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:12px;"></picture>
+<figure class="cover"><picture class="proj-print"><source media="(max-width: 640px)" srcset="../../assets/dashboard-financeiro-app-print-mobile.png"><img src="../../assets/dashboard-financeiro-app-print.png" alt="Captura de tela do projeto dashboard-financeiro-app" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:12px;"></picture><figcaption>Captura com dados de exemplo do projeto.</figcaption></figure>
       <p class="lead">Aplicativo financeiro pessoal para lançar entradas e saídas, acompanhar totais recalculados na hora e manter tudo salvo localmente no navegador.</p>
       <div class="meta">
         <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>

@@ -417,6 +417,27 @@
     border: 1px solid #94a3b8 !important;
   }
 </style>
+<style id="adendo6-home-theme-fix">
+  html[data-theme="light"] #projetos .proj-card,
+  html[data-theme="light"] .proj-grid .proj-card,
+  body.light-theme #projetos .proj-card {
+    background: var(--surface, #ffffff) !important;
+    color: var(--ink, #121212) !important;
+    border-color: var(--line, #e3e5e8) !important;
+  }
+  html[data-theme="light"] #projetos .proj-card h3,
+  html[data-theme="light"] #projetos .proj-card h3 a,
+  html[data-theme="light"] #projetos .proj-card p,
+  body.light-theme #projetos .proj-card p {
+    color: var(--ink, #121212) !important;
+  }
+  html[data-theme="light"] #proj-search,
+  body.light-theme #proj-search {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+</style>
 </head>
 <body>
 
@@ -627,7 +648,7 @@
     var term = (q && q.value || "").toLowerCase().trim();
     var sec = document.getElementById("projetos");
     if(!sec) return;
-    sec.querySelectorAll("article.proj-card, article.post").forEach(function(card){
+    sec.querySelectorAll("article.proj-card, article.post, .mini-list .mini-item").forEach(function(card){
       var text = card.innerText.toLowerCase();
       var okCat = (activeCat === "all") || text.indexOf(activeCat.toLowerCase()) !== -1;
       var okTerm = !term || text.indexOf(term) !== -1;
@@ -956,7 +977,7 @@
   function initSearch() {
     var input = document.querySelector("#proj-search, input[type='search'], [data-proj-search]");
     var section = document.querySelector("#projetos") || document.body;
-    var cards = Array.from(document.querySelectorAll("#projects-grid .post, .proj-card, #projetos article, .project-card"));
+    var cards = Array.from(document.querySelectorAll("#projects-grid .post, .proj-grid .proj-card, #projetos article, .project-card, .mini-list .mini-item"));
     if (!input || !cards.length) return;
 
     var emptyEl = document.getElementById("proj-search-empty");
