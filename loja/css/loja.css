@@ -325,3 +325,9 @@ footer#loja-footer .loja-footer-copy {
 .loja-card .btn.blue:hover {
   background: #1d56cc !important;
 }
+
+
+/* loja-card-overlay-guard */
+.loja-card, .loja-grid > article { position: relative; overflow: hidden; }
+.loja-grid > article > [style*="position: fixed"],
+.loja-grid > article > [style*="position:fixed"] { position: static !important; }
