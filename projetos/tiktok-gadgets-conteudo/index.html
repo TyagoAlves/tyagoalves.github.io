@@ -155,8 +155,9 @@
   .related-link b{display:block;color:var(--ink,#f2f5fa);font-size:.91rem;line-height:1.35}
   .related-link span{display:block;color:var(--mut,#838ea3);font-size:.79rem;margin-top:2px}
 </style>
-<style id="sidebar-scroll-fix">aside.sidebar{max-height:none!important;overflow-y:visible!important}</style>
-<style id="sidebar-grid-fix">.project-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}aside.sidebar{grid-column:2;align-self:start;max-height:none!important;overflow-y:visible!important}@media (max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}aside.sidebar{grid-column:auto}}</style>
+
+
+<style id="project-standard-layout">.project-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}aside.sidebar{grid-column:2;align-self:start;position:sticky;top:82px;max-height:none!important;overflow-y:visible!important}@media (max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}aside.sidebar{grid-column:auto;position:static}}</style>
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -206,15 +207,7 @@
       <p><strong>Precisa de conta ou backend?</strong> Não. A aplicação roda direto no navegador.</p>
       <p><strong>Onde os dados ficam salvos?</strong> No <code>localStorage</code> do navegador atual; exporte ou anote registros importantes antes de limpar o cache.</p>
       <p><strong>Posso inspecionar ou adaptar o código?</strong> Sim, o repositório está público no GitHub.</p>
-
-      <h2>Outros projetos</h2>
-      <div class="side-links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
-      <a href="../youtube-postagem-de-videos/"><strong>YouTube Postagem de Vídeos</strong><span>Conteúdo & Social · HTML · JS</span></a>
-      <a href="../aplicativo-do-pet/"><strong>Aplicativo do Pet</strong><span>Utilidades & Web · HTML · JS</span></a>
-      <a href="../dashboard-financeiro/"><strong>Dashboard Financeiro</strong><span>Finanças & Web · HTML · JS</span></a>
-      </div>
-
-      <h2>Armazenamento e privacidade</h2>
+<h2>Armazenamento e privacidade</h2>
       <p>Todo o estado fica salvo em <code>localStorage</code> no navegador atual, sem servidor intermediário. Antes de limpar os dados do site em definitivo, exporte ou anote registros importantes.</p>
     </article>
 
