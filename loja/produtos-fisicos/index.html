@@ -34,7 +34,26 @@
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../../">Início</a> / <a href="../">Loja</a> / <span>Produtos físicos</span>
     </nav>
-    <div id="site-navbar"></div>
+    <div id="site-navbar" data-shared-nav="1">
+  <header class="ta-site ta-loja-header" id="ta-header-loja">
+    <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
+      <a class="ta-brand" href="../../" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
+        <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
+        <span>Tyago<strong>Alves</strong></span>
+      </a>
+      <nav class="ta-nav" aria-label="Navegação principal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <a href="../../loja/">Loja</a>
+        <a href="../../projetos/">Projetos</a>
+        <a href="../../guias/">Guias</a>
+        <a href="../../sobre/">Sobre</a>
+      </nav>
+      <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
+        <a class="btn blue" href="../../loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
+        <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
+      </div>
+    </div>
+  </header>
+</div>
     
   <main class="loja-detail-wrap">
 <section style="display:grid;gap:20px;">
@@ -117,9 +136,7 @@
   window.addEventListener("load", sync);
 })();
 </script>
-  <script src="../../assets/nav.js" defer></script>
-
-  <section class="loja-detail-wrap loja-detail-card" aria-label="Como funciona e FAQ">
+<section class="loja-detail-wrap loja-detail-card" aria-label="Como funciona e FAQ">
     <h2>Como funciona</h2>
     <ol>
       <li>Escolha o item ou setup desejado e confirme o escopo.</li>
@@ -130,5 +147,26 @@
     <p><a href="../">Voltar para a Loja</a> · <a href="../../contato/">Contato</a></p>
   </section>
 
+  <script src="../../assets/nav.js"></script>
+  <script>
+  (() => {
+    const syncHdr = () => {
+      const host = document.getElementById("site-navbar");
+      if (!host) return;
+      if (typeof window.__taRenderNav === "function") {
+        try { window.__taRenderNav(); } catch (_) {}
+      }
+      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
+      if (hdr) {
+        hdr.style.setProperty("display", "block", "important");
+        hdr.style.setProperty("visibility", "visible", "important");
+        hdr.style.setProperty("opacity", "1", "important");
+      }
+    };
+    document.addEventListener("DOMContentLoaded", syncHdr);
+    window.addEventListener("load", syncHdr);
+    setTimeout(syncHdr, 250);
+  })();
+  </script>
 </body>
 </html>

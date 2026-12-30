@@ -575,20 +575,13 @@
     }
   }
 </style>
-<style id="shared-header-root-guard">
-  body > header:not(#ta-header-loja),
-  .wrap > header:not(#ta-header-loja),
-  .site-header:not(#ta-header-loja),
-  .site-nav:not(.ta-nav) { display: none !important; }
-  #site-navbar, #ta-header-loja { display: block !important; visibility: visible !important; opacity: 1 !important; }
-</style>
 </head>
 <body>
 
 <div id="site-navbar" data-shared-nav="1">
-  <header class="ta-site ta-loja-header" id="ta-header-loja" style="background:#111317;color:#f4f6f8;border-bottom:1px solid rgba(255,255,255,.08);">
+  <header class="ta-site ta-loja-header" id="ta-header-loja">
     <div class="ta-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1200px;margin:0 auto;">
-      <a class="ta-brand" href="./" style="display:inline-flex;align-items:center;gap:10px;color:#f4f6f8;text-decoration:none;white-space:nowrap;">
+      <a class="ta-brand" href="./" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
         <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves" width="34" height="34" loading="eager" style="border-radius:999px;object-fit:cover;">
         <span>Tyago<strong>Alves</strong></span>
       </a>
@@ -599,9 +592,12 @@
         <a href="./sobre/">Sobre</a>
       </nav>
       <div class="ta-actions" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;">
-        <a class="btn blue" href="./loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;text-decoration:none;font-weight:600;font-size:.875rem;">Explorar produtos</a>
+        <a class="btn blue" href="./loja/#catalogo" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:#2568ef;color:#fff;font-weight:600;font-size:.875rem;">Explorar produtos</a>
         <button id="loja-theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f4f6f8;font-size:.875rem;cursor:pointer;">Escuro</button>
       </div>
+    </div>
+  </header>
+</div>
     </div>
   </header>
 </div>
@@ -1421,7 +1417,6 @@
   window.addEventListener("load", sync);
 })();
 </script>
-<script src="./assets/nav.js"></script>
 <script>
 (() => {
   const lockNav = () => {
@@ -1443,5 +1438,26 @@
   for (const ms of [100, 400, 1200]) setTimeout(lockNav, ms);
 })();
 </script>
+  <script src="./assets/nav.js"></script>
+  <script>
+  (() => {
+    const syncHdr = () => {
+      const host = document.getElementById("site-navbar");
+      if (!host) return;
+      if (typeof window.__taRenderNav === "function") {
+        try { window.__taRenderNav(); } catch (_) {}
+      }
+      const hdr = host.querySelector("#ta-header-loja, .ta-shared-header");
+      if (hdr) {
+        hdr.style.setProperty("display", "block", "important");
+        hdr.style.setProperty("visibility", "visible", "important");
+        hdr.style.setProperty("opacity", "1", "important");
+      }
+    };
+    document.addEventListener("DOMContentLoaded", syncHdr);
+    window.addEventListener("load", syncHdr);
+    setTimeout(syncHdr, 250);
+  })();
+  </script>
 </body>
 </html>

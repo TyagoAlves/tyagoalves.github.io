@@ -821,3 +821,25 @@ body.dark #loja-filtros button.active {
   border-color: #2568ef;
   color: #ffffff;
 }
+
+
+/* ta-header-shield: mantém cabeçalho escuro unificado e esconde headers legados */
+body > header:not(#ta-header-loja),
+.wrap > header:not(#ta-header-loja),
+.site-header:not(#ta-header-loja) {
+  display: none !important;
+}
+#site-navbar,
+#site-navbar > header,
+#ta-header-loja {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #111317 !important;
+  color: #f4f6f8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+#ta-header-loja a {
+  color: #f4f6f8;
+  text-decoration: none;
+}
