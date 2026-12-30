@@ -686,3 +686,46 @@ body.dark #loja-categorias-chips .loja-chip span {
   background: rgba(148, 163, 184, 0.16);
   color: #cbd5e1;
 }
+
+
+/* loja-cards-v11: contraste forte no escuro e CTA limpo */
+.loja-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.loja-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141b29 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+.loja-card .loja-meta,
+.loja-card .loja-meta span {
+  color: #cbd5e1 !important;
+}
+.loja-card .loja-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.loja-card h3 {
+  color: #ffffff !important;
+}
+.loja-card p {
+  color: #cbd5e1 !important;
+}
+.loja-card a.btn,
+.loja-card .btn.blue {
+  width: 100% !important;
+  justify-content: center !important;
+  background: #2568ef !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  min-height: 40px !important;
+}
