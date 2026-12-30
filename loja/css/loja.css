@@ -528,3 +528,103 @@ body.dark .loja-card {
   font-weight: 600;
   text-decoration: none !important;
 }
+
+
+/* loja-cards-v10: contraste legivel, alinhamento e CTA limpo */
+.loja-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.loja-card,
+.loja-card * {
+  box-sizing: border-box;
+}
+.loja-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+  padding: 0 !important;
+}
+html[data-theme="dark"] .loja-card,
+body.dark .loja-card {
+  background: #141a26 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.36) !important;
+}
+.loja-card img,
+.loja-card .loja-thumb {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  display: block;
+  background: #0f172a;
+}
+.loja-card .loja-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px 0 !important;
+  font-size: 0.78rem !important;
+  color: #475569 !important;
+}
+html[data-theme="dark"] .loja-card .loja-meta,
+body.dark .loja-card .loja-meta {
+  color: #cbd5e1 !important;
+}
+.loja-card .loja-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  font-weight: 600;
+}
+.loja-card h3 {
+  margin: 6px 0 0 !important;
+  padding: 0 16px !important;
+  font-size: 1.06rem !important;
+  line-height: 1.3 !important;
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .loja-card h3,
+body.dark .loja-card h3 {
+  color: #f8fafc !important;
+}
+.loja-card p {
+  margin: 6px 0 0 !important;
+  padding: 0 16px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.48 !important;
+  color: #334155 !important;
+}
+html[data-theme="dark"] .loja-card p,
+body.dark .loja-card p {
+  color: #cbd5e1 !important;
+}
+.loja-card > div:last-child {
+  margin-top: auto !important;
+  padding: 16px !important;
+}
+.loja-card a.btn,
+.loja-card .btn.blue {
+  width: 100% !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  min-height: 42px !important;
+  background: #2568ef !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
