@@ -22,7 +22,7 @@
 
   const cardHtml = (item) => {
     const url = item.url || "./";
-    const cta = (item.cta && item.cta !== "Ver detalhes") ? item.cta : "Ver detalhes";
+    const cta = (item.cta && item.cta !== "Ver produto") ? item.cta : "Ver produto";
     const badge = badgeModelo(item);
     const attrs = isExternal(url)
       ? ' target="_blank" rel="noopener sponsored"'
