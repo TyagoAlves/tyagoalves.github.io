@@ -821,7 +821,7 @@
             <span class="cat" style="color:var(--blue)">Tutorial · Atalhos Linux</span>
             <span class="badge">Site próprio</span>
           </div>
-          <img src="assets/prints/antigravity-no-linux.svg" alt="Guia Antigravity no Linux" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <img src="assets/prints/antigravity-no-linux.svg" alt="Antigravity no Linux" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
           <h3><a href="https://tyagoalves.github.io/wintools/">Como trazer Win+H, Win+Shift+S, Win+Shift+T e Win+V ao Linux</a></h3>
           <p>Passo a passo para instalar os painéis flutuantes estilo Windows 11 (ditado faster-whisper offline, barra de captura, OCR interativo e histórico nativo com emojis) em menos de 1 minuto.</p>
           <div class="card-links">
@@ -837,4 +837,512 @@
             <span class="cat" style="color:var(--green)">Guia Linux · Script</span>
             <span class="badge">Shell</span>
           </div>
-          
+          <img src="assets/prints/monitores-no-linux.svg" alt="Monitores sem EDID" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/antigravity-no-linux/">Instalando o Google Antigravity (v2.0+) no sistema Linux</a></h3>
+          <p>Guia passo a passo e script que instala o pacote .tar.gz no modo usuário ou /opt, extrai o ícone oficial do app.asar e cria o atalho no menu.</p>
+          <div class="card-links">
+            <a href="projetos/antigravity-no-linux/">Abrir guia →</a>
+            <a href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--amber)">Guia Linux · Monitores</span>
+            <span class="badge">Xorg / Wayland</span>
+          </div>
+          <h3><a href="projetos/monitores-no-linux/">Configurando múltiplos monitores sem EDID (1368×768)</a></h3>
+          <p>Solução prática com script para forçar a resolução correta em monitores que não enviam o EDID e ficam travados em 1024×768 no Linux.</p>
+          <div class="card-links">
+            <a href="projetos/monitores-no-linux/">Abrir guia →</a>
+            <a href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="sec-head">
+      <h2>Projetos públicos em destaque<span class="dot">.</span></h2>
+      <a href="projetos/">Ver todos os projetos →</a>
+    
+</div>
+
+<div id="proj-filter-bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;">
+  <input id="proj-search" type="search" placeholder="Buscar projeto..." aria-label="Buscar projeto" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border,#2b3548);background:var(--card,#111827);color:inherit;min-width:210px;">
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="all">Todos</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Finanças">Finanças</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Planejamento">Planejamento</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Produtividade">Produtividade</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Conteúdo">Conteúdo</button>
+  <button type="button" class="btn ghost small proj-cat-btn" data-cat="Utilidades">Utilidades</button>
+</div>
+<script>
+(function(){
+  var q = document.getElementById("proj-search");
+  var btns = document.querySelectorAll(".proj-cat-btn");
+  var activeCat = "all";
+  function applyFilter(){
+    var term = (q && q.value || "").toLowerCase().trim();
+    var sec = document.getElementById("projetos");
+    if(!sec) return;
+    sec.querySelectorAll("article.proj-card, article.post, .mini-list .mini-item").forEach(function(card){
+      var text = card.innerText.toLowerCase();
+      var okCat = (activeCat === "all") || text.indexOf(activeCat.toLowerCase()) !== -1;
+      var okTerm = !term || text.indexOf(term) !== -1;
+      card.style.display = (okCat && okTerm) ? "" : "none";
+    });
+  }
+  if(q) q.addEventListener("input", applyFilter);
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      activeCat = b.getAttribute("data-cat") || "all";
+      applyFilter();
+    });
+  });
+})();
+</script>
+
+<p class="sec-sub">Todos os projetos com página dedicada, divididos por área de atuação.</p>
+
+    <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false">Linux</button>
+      <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Desktop &amp; Software</button>
+      <button type="button" class="filter-btn" data-filter="ia" aria-pressed="false">IA &amp; Privacidade</button>
+      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Sistemas</button>
+      <button type="button" class="filter-btn" data-filter="seguranca" aria-pressed="false">Redes &amp; Segurança</button>
+    </div>
+
+    <div class="cards" id="projects-grid">
+      <div class="post" data-cat="linux software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--blue)">Linux · Produtividade</span>
+            <span class="badge">Python · GTK3</span>
+          </div>
+          <img src="assets/prints/antigravity-no-linux.svg" alt="Antigravity no Linux" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="https://tyagoalves.github.io/wintools/">WinTools</a></h3>
+          <p>Instalador gráfico GTK3 (v2.0.0) com janelas flutuantes estilo Windows 11: Win+H (ditado faster-whisper offline), Win+Shift+S (barra de captura), Win+Shift+T (OCR interativo) e Win+V (histórico nativo e emojis, sem CopyQ).</p>
+          <div class="card-links">
+            <a href="https://tyagoalves.github.io/wintools/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/wintools">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="linux">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--green)">Linux · Instalação</span>
+            <span class="badge">Bash · Python 3</span>
+          </div>
+          <img src="assets/prints/monitores-no-linux.svg" alt="Monitores sem EDID" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/antigravity-no-linux/">Antigravity no Linux</a></h3>
+          <p>Script automatizado para instalar o Google Antigravity 2.0+ (.tar.gz) com ícone oficial no menu, dock e comando no terminal.</p>
+          <div class="card-links">
+            <a href="projetos/antigravity-no-linux/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/configurando-antigravity-no-sistema">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="linux">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--amber)">Linux · Monitores</span>
+            <span class="badge">Xorg · Wayland</span>
+          </div>
+          <img src="assets/prints/pomodoro-tomato.png" alt="Captura do Pomodoro Tomato" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/monitores-no-linux/">Monitores sem EDID</a></h3>
+          <p>Script e guia para forçar 1368×768 e alinhar múltiplos monitores VGA/adaptadores que não enviam o EDID no Linux.</p>
+          <div class="card-links">
+            <a href="projetos/monitores-no-linux/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/configurando-monitores-no-sistema">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--amber)">Desktop · Produtividade</span>
+            <span class="badge">Rust · Tauri · TS</span>
+          </div>
+          <img src="assets/prints/cinecpp-core.svg" alt="CineCPP-Core" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/pomodoro-tomato/">Pomodoro Tomato</a></h3>
+          <p>Temporizador Pomodoro desktop com widget flutuante e histórico local em SQLite, unindo backend em Rust/Tauri e interface em TypeScript.</p>
+          <div class="card-links">
+            <a href="projetos/pomodoro-tomato/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/Pomodoro-Tomato">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="software linux">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--red)">Mídia · Nativo</span>
+            <span class="badge">C++20</span>
+          </div>
+          <img src="assets/prints/opencode-lite.svg" alt="OpenCode Lite" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/cinecpp-core/">CineCPP-Core</a></h3>
+          <p>Núcleo leve de editor de vídeo em C++20 voltado a Alpine Linux, com timeline, leitura nativa via FFmpeg e atalhos inspirados em editores profissionais.</p>
+          <div class="card-links">
+            <a href="projetos/cinecpp-core/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/CineCPP-Core">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="ia">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--purple)">Inteligência Artificial</span>
+            <span class="badge">Python</span>
+          </div>
+          <h3><a href="projetos/opencode-lite/">OpenCode Lite</a></h3>
+          <p>Assistente de programação no terminal com IA local via Ollama ou APIs na nuvem, capaz de ler, editar e buscar arquivos com tool calling.</p>
+          <div class="card-links">
+            <a href="projetos/opencode-lite/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/opencode-lite">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="ia seguranca web">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--green)">Segurança &amp; Privacidade</span>
+            <span class="badge">JavaScript</span>
+          </div>
+          <h3><a href="projetos/anonimizador-local-presidio-js/">Anonimizador Local</a></h3>
+          <p>Limpe CPF, CNPJ, e-mails, telefones e cartões direto no navegador antes de colar textos em IAs — 100% offline e com trava de validação.</p>
+          <div class="card-links">
+            <a href="projetos/anonimizador-local-presidio-js/">Abrir página →</a>
+            <a href="https://tyagoalves.github.io/Anonimizador-Local-Presidio-JS/">App ao vivo</a>
+            <a href="https://github.com/TyagoAlves/Anonimizador-Local-Presidio-JS">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="seguranca linux">
+        <img src="assets/prints/anonimizador-local.png" alt="Captura do Anonimizador Local" width="1280" height="800" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--cyan)">Infraestrutura &amp; Redes</span>
+            <span class="badge">FreeBSD · PF · AWS</span>
+          </div>
+          <img src="assets/prints/prontuario-psicologico.png" alt="Captura do Prontuário Psicológico" width="1280" height="720" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-bottom:1px solid var(--line);" />
+          <h3><a href="projetos/brsense/">BRSense</a></h3>
+          <p>Laboratório de firewall combinando FreeBSD 14 (PF) e automação no Windows Defender Firewall, com exportação de logs para AWS S3 e painel web.</p>
+          <div class="card-links">
+            <a href="projetos/brsense/">Abrir página →</a>
+            <a href="https://github.com/TyagoAlves/brsense">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="web">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--blue)">Sistemas &amp; Aplicações</span>
+            <span class="badge">TypeScript</span>
+          </div>
+          <h3><a href="projetos/prontuario-para-psicologos/">Prontuário Psicológico</a></h3>
+          <p>Sistema web open source para organizar pacientes, evoluções de sessão, agenda e termos LGPD, com exportação em PDF e painel personalizável.</p>
+          <div class="card-links">
+            <a href="projetos/prontuario-para-psicologos/">Abrir página →</a>
+            <a href="https://psipront.vercel.app">Demo</a>
+            <a href="https://github.com/TyagoAlves/Prontuario-para-Psiclogos">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post" data-cat="web software">
+        <div class="in">
+          <div class="top-row">
+            <span class="cat" style="color:var(--purple)">Design &amp; Desktop</span>
+            <span class="badge">Rust · Tauri · Fabric.js</span>
+          </div>
+          <h3><a href="projetos/opendesign-rust/">OpenDesign</a></h3>
+          <p>Editor gráfico offline e open source (alternativa ao Canva) para posts e carrosséis, empacotado em um único .exe para Windows via Tauri.</p>
+          <div class="card-links">
+            <a href="projetos/opendesign-rust/">Abrir página →</a>
+            <a href="https://tyagoalves.github.io/OpenDesign-Rust/">Site oficial</a>
+            <a href="https://github.com/TyagoAlves/OpenDesign-Rust">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-list">
+      <a class="mini-item" href="https://github.com/TyagoAlves/Gerenciador-AD">
+        <b>Gerenciador AD</b>
+        <span>Gerenciamento de Active Directory com PowerShell e Windows Forms.</span>
+      </a>
+      <a class="mini-item" href="https://github.com/TyagoAlves/Fila-Tecnicos-Service-Desk">
+        <b>Fila de Técnicos — Service Desk</b>
+        <span>Organização de filas e rotinas de atendimento para equipes de suporte.</span>
+      </a>
+      <a class="mini-item" href="https://github.com/TyagoAlves/CaixaD-aguaSmart">
+        <b>Caixa d'Água Smart</b>
+        <span>Automação e monitoramento com hardware usando C++ e ESP8266.</span>
+      </a>
+    </div>
+  <div class="proj-grid">
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/dashboard-financeiro-print-mobile.png"><img src="assets/dashboard-financeiro-print.png" alt="Preview do projeto dashboard-financeiro" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/dashboard-financeiro/">Dashboard Financeiro</a></h3><p>Painel web para acompanhar saldo, contas mensais, cartões e margem disponível sem backend.</p><div class="card-links"><a href="projetos/dashboard-financeiro/">Abrir página →</a><a href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/dashboard-financeiro-app-print-mobile.png"><img src="assets/dashboard-financeiro-app-print.png" alt="Preview do projeto dashboard-financeiro-app" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/dashboard-financeiro-app/">Dashboard Financeiro App</a></h3><p>Aplicativo web para lançar receitas e despesas com recálculo imediato e salvamento em localStorage.</p><div class="card-links"><a href="projetos/dashboard-financeiro-app/">Abrir página →</a><a href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/planos-para-2027-print-mobile.png"><img src="assets/planos-para-2027-print.png" alt="Preview do projeto planos-para-2027" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Planejamento & Estudos</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/planos-para-2027/">Planos para 2027</a></h3><p>Organizador anual com metas por trimestre, concursos, isenção por doação e treino de questões.</p><div class="card-links"><a href="projetos/planos-para-2027/">Abrir página →</a><a href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/quadro-kanban-de-atividades-print-mobile.png"><img src="assets/quadro-kanban-de-atividades-print.png" alt="Preview do projeto quadro-kanban-de-atividades" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--purple)">Produtividade & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/quadro-kanban-de-atividades/">Quadro Kanban de Atividades</a></h3><p>Quadro de tarefas com colunas A fazer, Fazendo e Feito, botões de mover e persistência local.</p><div class="card-links"><a href="projetos/quadro-kanban-de-atividades/">Abrir página →</a><a href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/tiktok-gadgets-conteudo-print-mobile.png"><img src="assets/tiktok-gadgets-conteudo-print.png" alt="Preview do projeto tiktok-gadgets-conteudo" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--purple)">Conteúdo & Social</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/tiktok-gadgets-conteudo/">TikTok Gadgets Conteúdo</a></h3><p>Painel para organizar ideias, roteiros, fila de postagens e metas de seguidores do TikTok.</p><div class="card-links"><a href="projetos/tiktok-gadgets-conteudo/">Abrir página →</a><a href="https://tyagoalves.github.io/tiktok-gadgets-conteudo/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/youtube-postagem-de-videos-print-mobile.png"><img src="assets/youtube-postagem-de-videos-print.png" alt="Preview do projeto youtube-postagem-de-videos" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--purple)">Conteúdo & Social</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/youtube-postagem-de-videos/">YouTube Postagem de Vídeos</a></h3><p>Controle de roteiros, fila de publicação e cópia rápida de título e descrição para o YouTube.</p><div class="card-links"><a href="projetos/youtube-postagem-de-videos/">Abrir página →</a><a href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+    <article class="proj-card">
+<picture><source media="(max-width: 640px)" srcset="assets/aplicativo-do-pet-print-mobile.png"><img src="assets/aplicativo-do-pet-print.png" alt="Preview do projeto aplicativo-do-pet" width="1280" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;"></picture><div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Utilidades & Web</span><span class="badge">HTML · JS</span></div><h3><a href="projetos/aplicativo-do-pet/">Aplicativo do Pet</a></h3><p>Registro local de perfil, vacinas e remédios, gastos, exames e linha do tempo do pet.</p><div class="card-links"><a href="projetos/aplicativo-do-pet/">Abrir página →</a><a href="https://tyagoalves.github.io/aplicativo-do-pet/" target="_blank" rel="noopener">App ao vivo</a></div></article>
+  </div>
+</section>
+</div>
+
+<div class="cta-band">
+  <div class="wrap">
+    <span class="yt-pill">▶ Canal oficial no YouTube</span>
+    <h2>Conheça meu canal no YouTube — Tyago A. Souza.</h2>
+    <p>Tecnologia, Linux e desenvolvimento na prática! Acompanhe tutoriais, ferramentas, automações e os bastidores dos projetos em vídeo no canal Tyago A. Souza.</p>
+    <div class="row">
+      <a class="btn white" href="https://www.youtube.com/@TyagoASouza" target="_blank" rel="noopener">▶ Inscreva-se no canal</a>
+      <a class="btn dark" href="https://github.com/TyagoAlves">★ Acompanhar no GitHub</a>
+      <a class="btn dark" href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">💼 Conectar no LinkedIn</a>
+    </div>
+    <small>Visual inspirado no portal Diolinux · Código aberto · Feito em Brasília, DF</small>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="sobre">
+    <div class="sec-head">
+      <h2>Sobre mim &amp; Carreira<span class="dot">.</span></h2>
+      <a href="sobre/">Abrir página Sobre →</a>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-box">
+        <h3>Olá, sou o Tyago</h3>
+        <p>Sou estudante de <b>Análise e Desenvolvimento de Sistemas</b> e atuo como <b>Analista de Processos (Ticket Manager)</b> em Brasília, DF.</p>
+        <p>Minha trajetória em suporte técnico, infraestrutura e gestão de incidentes me aproximou do desenvolvimento de software. Gosto de identificar problemas reais e transformá-los em soluções práticas: aplicações desktop, ferramentas para Linux, automações e sistemas focados em segurança e privacidade.</p>
+        <ul>
+          <li><b>Experiência:</b> suporte técnico, gestão de incidentes, melhoria de processos e certificação <b>ITIL 4 Foundation</b>.</li>
+          <li><b>Foco atual:</b> desenvolvimento de software, arquitetura de aplicações, IA local, segurança da informação e automação.</li>
+          <li><b>Objetivo:</b> compartilhar projetos úteis, documentar aprendizados neste blog e expandir para conteúdo em vídeo.</li>
+        </ul>
+      </div>
+
+      <div class="about-box">
+        <h3>Tecnologias &amp; Ferramentas</h3>
+        <div class="stack-group">
+          <div class="sg-title">Linguagens</div>
+          <div class="chips">
+            <span class="chip">Rust</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span>
+            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span>
+            <span class="chip">PHP</span><span class="chip">PowerShell</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="sg-title">Frameworks &amp; Apps</div>
+          <div class="chips">
+            <span class="chip">Tauri</span><span class="chip">React</span><span class="chip">Node.js</span>
+            <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Windows Forms</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="sg-title">Dados, Segurança &amp; Infra</div>
+          <div class="chips">
+            <span class="chip">Linux</span><span class="chip">FreeBSD</span><span class="chip">PF</span>
+            <span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">Web Crypto API</span>
+            <span class="chip">Active Directory</span><span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="site-footer">
+<section id="projetos-recentes" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+  <h2 style="margin-bottom: 16px;">Projetos recentes</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+    <a href="./projetos/tiling-i3wm/" style="display: block; padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; text-decoration: none; color: inherit;">
+      <strong style="display: block; margin-bottom: 6px;">Tiling i3wm + Barra de Controles</strong>
+      <span style="opacity: 0.8; font-size: 0.9rem;">Menu de layouts estilo Windows 11/Zorin (Mod+Z) e botões —, □ (hover 450 ms) e × leves em GTK3.</span>
+    </a>
+    <a href="./projetos/wintools/" style="display: block; padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; text-decoration: none; color: inherit;">
+      <strong style="display: block; margin-bottom: 6px;">WinTools v2.0.0</strong>
+      <span style="opacity: 0.8; font-size: 0.9rem;">Win+H, Win+Shift+S, Win+Shift+T e Win+V nativos no Linux com GTK3 + Cairo.</span>
+    </a>
+  </div>
+</section>
+</div>
+
+<script>
+  (function () {
+    var filterBtns = document.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll("#projects-grid .post");
+    filterBtns.forEach(function (fb) {
+      fb.addEventListener("click", function () {
+        var f = fb.getAttribute("data-filter");
+        filterBtns.forEach(function (b) {
+          var active = b === fb;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute("data-cat") || "").split(" ");
+          var show = (f === "all") || cats.indexOf(f) !== -1;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+  })();
+</script>
+
+<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="inicio"></script>
+
+
+
+
+<script id="global-proj-search">
+(function () {
+  function norm(v) {
+    return (v || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function initSearch() {
+    var input = document.querySelector("#proj-search, input[type='search'], [data-proj-search]");
+    var section = document.querySelector("#projetos") || document.body;
+    var cards = Array.from(document.querySelectorAll("#projects-grid .post, .proj-grid .proj-card, #projetos article, .project-card, .mini-list .mini-item"));
+    if (!input || !cards.length) return;
+
+    var emptyEl = document.getElementById("proj-search-empty");
+    if (!emptyEl) {
+      emptyEl = document.createElement("p");
+      emptyEl.id = "proj-search-empty";
+      emptyEl.textContent = "Nenhum projeto encontrado";
+      emptyEl.style.display = "none";
+      emptyEl.style.padding = "16px 0";
+      input.insertAdjacentElement("afterend", emptyEl);
+    }
+
+    function applyFilter() {
+      var q = norm(input.value);
+      var visible = 0;
+      cards.forEach(function (card) {
+        var match = !q || norm(card.textContent).indexOf(q) !== -1;
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      emptyEl.style.display = visible === 0 ? "" : "none";
+    }
+
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("search", applyFilter);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSearch);
+  } else {
+    initSearch();
+  }
+})();
+</script>
+
+<script id="hero-cover-sync">
+(function () {
+  var slides = [
+    { slug: "dashboard-financeiro", label: "Dashboard Financeiro" },
+    { slug: "dashboard-financeiro-app", label: "Dashboard Financeiro App" },
+    { slug: "planos-para-2027", label: "Planos para 2027" },
+    { slug: "quadro-kanban-de-atividades", label: "Quadro Kanban de Atividades" },
+    { slug: "tiktok-gadgets-conteudo", label: "TikTok Gadgets Conteúdo" },
+    { slug: "youtube-postagem-de-videos", label: "YouTube Postagem de Vídeos" },
+    { slug: "aplicativo-do-pet", label: "Aplicativo do Pet" }
+  ];
+  function syncHero(idx) {
+    var img = document.getElementById("hero-cover-img");
+    var src = document.getElementById("hero-cover-source");
+    var cap = document.getElementById("hero-cover-caption");
+    if (!img) return;
+    var item = slides[idx % slides.length] || slides[0];
+    var desk = "assets/" + item.slug + "-print.png";
+    var mob = "assets/" + item.slug + "-print-mobile.png";
+    img.src = desk;
+    img.alt = "Pré-visualização de " + item.label;
+    if (src) src.srcset = mob;
+    if (cap) cap.textContent = "Captura de exemplo — " + item.label + ".";
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("a, button");
+    if (!t) return;
+    var txt = (t.textContent || "").toLowerCase();
+    for (var i = 0; i < slides.length; i++) {
+      if (txt.indexOf(slides[i].label.toLowerCase()) !== -1) {
+        setTimeout(function (k) { return function () { syncHero(k); }; }(i), 40);
+        return;
+      }
+    }
+    if (txt.indexOf("próximo") !== -1 || txt.indexOf("anterior") !== -1) {
+      var cur = Number(document.body.dataset.heroIdx || "0");
+      var next = txt.indexOf("próximo") !== -1 ? (cur + 1) : (cur + slides.length - 1);
+      document.body.dataset.heroIdx = String(next);
+      syncHero(next);
+    }
+  });
+})();
+</script>
+<script id="rodada6-theme-img-sync">
+(function () {
+  function currentTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    try {
+      var saved = localStorage.getItem("ta-theme") || localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (e) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyThemeMedia() {
+    var mode = currentTheme();
+    document.querySelectorAll("img[src*='-print']").forEach(function (img) {
+      var src = img.getAttribute("src") || "";
+      if (mode === "light" && src.indexOf("-print-dark.png") !== -1) {
+        img.dataset.origSrc = img.dataset.origSrc || src;
+        img.setAttribute("src", src.replace("-print-dark.png", "-print-light.png"));
+      } else if (mode === "dark" && src.indexOf("-print-light.png") !== -1) {
+        img.dataset.origSrc = img.dataset.origSrc || src;
+        img.setAttribute("src", src.replace("-print-light.png", "-print-dark.png"));
+      }
+    });
+  }
+  applyThemeMedia();
+  var obs = new MutationObserver(applyThemeMedia);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+<script id="rodada7-carousel-pause">
+(function () {
+  var roots = document.querySelectorAll(".carousel, .hero-carousel, .slides, [data-carousel]");
+  roots.forEach(function (el) {
+    el.addEventListener("pointerenter", function () { el.dataset.paused = "1"; });
+    el.addEventListener("pointerleave", function () { delete el.dataset.paused; });
+    el.addEventListener("touchstart", function () { el.dataset.paused = "1"; }, { passive: true });
+    el.addEventListener("touchend", function () { setTimeout(function () { delete el.dataset.paused; }, 1500); }, { passive: true });
+  });
+})();
+</script>
+</body>
+</html>
