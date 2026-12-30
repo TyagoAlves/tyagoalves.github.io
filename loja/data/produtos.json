@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "slug": "produtos-fisicos",
+    "nome": "Produtos físicos",
+    "categoria": "Curadoria",
+    "imagem": "assets/produtos-fisicos.svg",
+    "url": "produtos-fisicos/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "setups-e-automacao-linux",
+    "nome": "Setups & Automação Linux",
+    "categoria": "Serviço / Digital",
+    "imagem": "../assets/prints/i3wm-personalizado.webp",
+    "fallback": "../assets/prints/i3wm-personalizado.png",
+    "url": "setups-e-automacao-linux/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "ferramentas-e-templates-web",
+    "nome": "Ferramentas & Templates Web",
+    "categoria": "Licença / Código",
+    "imagem": "../assets/prints/anonimizador-local.webp",
+    "fallback": "../assets/prints/anonimizador-local.png",
+    "url": "ferramentas-e-templates-web/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "softwares",
+    "nome": "Softwares",
+    "categoria": "Aplicações",
+    "imagem": "assets/softwares.svg",
+    "url": "softwares/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "cursos",
+    "nome": "Cursos",
+    "categoria": "Formação",
+    "imagem": "assets/cursos.svg",
+    "url": "cursos/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "e-books",
+    "nome": "E-books",
+    "categoria": "Leitura técnica",
+    "imagem": "assets/e-books.svg",
+    "url": "e-books/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "scripts",
+    "nome": "Scripts",
+    "categoria": "Automação",
+    "imagem": "assets/scripts.svg",
+    "url": "scripts/",
+    "cta": "../../#contato"
+  },
+  {
+    "slug": "outros",
+    "nome": "Outros",
+    "categoria": "Extras",
+    "imagem": "assets/outros.svg",
+    "url": "outros/",
+    "cta": "../../#contato"
+  }
+]
