@@ -432,6 +432,25 @@
   }
 </style>
 
+
+<style id="light-mode-search-fix">
+  html[data-theme="light"] input[placeholder*="Buscar"],
+  html[data-theme="light"] input[type="search"],
+  html[data-theme="light"] #proj-search,
+  html[data-theme="light"] [data-proj-search],
+  body.light-theme input[placeholder*="Buscar"],
+  .light input[placeholder*="Buscar"] {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+  }
+  html[data-theme="light"] input[placeholder*="Buscar"]::placeholder,
+  html[data-theme="light"] input[type="search"]::placeholder,
+  html[data-theme="light"] #proj-search::placeholder {
+    color: #475569 !important;
+  }
+</style>
+
 </head>
 <body>
 
