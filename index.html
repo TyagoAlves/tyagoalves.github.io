@@ -491,6 +491,14 @@
     filter: saturate(0.96) contrast(1.02);
   }
 </style>
+<style id="rodada7-carousel-smooth">
+  .carousel-track, .hero-carousel-track, .slides-track, [data-carousel-track] {
+    transition: transform 1.2s ease-in-out !important;
+  }
+  .carousel img, .hero-carousel img, .slides img, [data-carousel] img {
+    transition: opacity 0.9s ease, transform 1.2s ease-in-out !important;
+  }
+</style>
 </head>
 <body>
 
@@ -1143,6 +1151,17 @@
   applyThemeMedia();
   var obs = new MutationObserver(applyThemeMedia);
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+<script id="rodada7-carousel-pause">
+(function () {
+  var roots = document.querySelectorAll(".carousel, .hero-carousel, .slides, [data-carousel]");
+  roots.forEach(function (el) {
+    el.addEventListener("pointerenter", function () { el.dataset.paused = "1"; });
+    el.addEventListener("pointerleave", function () { delete el.dataset.paused; });
+    el.addEventListener("touchstart", function () { el.dataset.paused = "1"; }, { passive: true });
+    el.addEventListener("touchend", function () { setTimeout(function () { delete el.dataset.paused; }, 1500); }, { passive: true });
+  });
 })();
 </script>
 </body>
