@@ -1003,6 +1003,27 @@
       </div>
 
       <div class="about-box about-stack-card">
+        <style>
+          .about-stack-card .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .about-stack-card .chip img {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            object-fit: contain;
+            display: inline-block;
+          }
+          [data-theme="light"] .about-stack-card .chip img[src*="simpleicons.org/expo"] {
+            filter: invert(1);
+          }
+          .about-stack-card .chip .chip-emoji {
+            font-size: 13px;
+            line-height: 1;
+          }
+        </style>
         <h3>Tecnologias &amp; Ferramentas</h3>
         <div class="about-stats">
           <div class="about-stat"><strong>20+</strong><span>Projetos públicos</span></div>
@@ -1012,25 +1033,39 @@
         <div class="stack-group">
           <div class="sg-title">Linguagens</div>
           <div class="chips">
-            <span class="chip">Rust</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span>
-            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span>
-            <span class="chip">PHP</span><span class="chip">PowerShell</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" alt="" width="15" height="15" loading="lazy">Rust</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="15" height="15" loading="lazy">TypeScript</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="15" height="15" loading="lazy">JavaScript</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="15" height="15" loading="lazy">Python</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" width="15" height="15" loading="lazy">C++</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="15" height="15" loading="lazy">Java</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="15" height="15" loading="lazy">PHP</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/powershell/powershell-original.svg" alt="" width="15" height="15" loading="lazy">PowerShell</span>
           </div>
         </div>
         <div class="stack-group">
           <div class="sg-title">Frameworks &amp; Apps</div>
           <div class="chips">
-            <span class="chip">Tauri</span><span class="chip">React</span><span class="chip">Node.js</span>
-            <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">GTK3</span>
-            <span class="chip">Windows Forms</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tauri/tauri-original.svg" alt="" width="15" height="15" loading="lazy">Tauri</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="15" height="15" loading="lazy">React</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="15" height="15" loading="lazy">Node.js</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="15" height="15" loading="lazy">React Native</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="" width="15" height="15" loading="lazy">Expo</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/gtk/7fe719" alt="" width="15" height="15" loading="lazy">GTK3</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" alt="" width="15" height="15" loading="lazy">Windows Forms</span>
           </div>
         </div>
         <div class="stack-group">
           <div class="sg-title">Dados, Segurança &amp; Infra</div>
           <div class="chips">
-            <span class="chip">Linux</span><span class="chip">FreeBSD</span><span class="chip">PF</span>
-            <span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">Web Crypto API</span>
-            <span class="chip">Active Directory</span><span class="chip">GitHub Actions</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" width="15" height="15" loading="lazy">Linux</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/freebsd/ab2b28" alt="" width="15" height="15" loading="lazy">FreeBSD</span>
+            <span class="chip"><span class="chip-emoji" aria-hidden="true">🛡️</span>PF</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="15" height="15" loading="lazy">Docker</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="" width="15" height="15" loading="lazy">SQLite</span>
+            <span class="chip"><span class="chip-emoji" aria-hidden="true">🔐</span>Web Crypto API</span>
+            <span class="chip"><span class="chip-emoji" aria-hidden="true">🗂️</span>Active Directory</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="" width="15" height="15" loading="lazy">GitHub Actions</span>
           </div>
         </div>
       </div>
