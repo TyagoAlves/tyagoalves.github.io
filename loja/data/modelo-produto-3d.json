@@ -1,0 +1,13 @@
+{
+  "id": "slug-do-produto",
+  "nome": "[Nome do produto]",
+  "categoria": "produtos-fisicos",
+  "selo": "Sob encomenda",
+  "beneficio": "[Uma frase curta de benefício]",
+  "preco": null,
+  "preco_texto": "a partir de R$ [valor]",
+  "url": "/loja/[slug-do-produto]/",
+  "imagem": "/assets/prints/[foto-principal].png",
+  "material": "PLA",
+  "prazo_producao": "[prazo real]"
+}

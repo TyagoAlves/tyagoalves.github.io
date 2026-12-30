@@ -1251,6 +1251,221 @@ body.loja-page {
 }
 
 /* ==========================================================================
+   Solicite seu Orçamento (/loja/orcamento/) — Light & Dark Native
+   ========================================================================== */
+.orc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.orc-card {
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--loja-radius);
+  border: 1.5px solid var(--loja-line);
+  background: var(--loja-surface);
+  color: var(--loja-body);
+  cursor: pointer;
+  box-shadow: var(--loja-shadow);
+  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.orc-card:hover {
+  border-color: var(--loja-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--loja-shadow-lg);
+}
+
+.orc-card.is-selected {
+  border-color: var(--loja-accent);
+  background: var(--loja-accent-soft);
+  box-shadow: 0 0 0 3px var(--loja-accent-soft), var(--loja-shadow);
+}
+
+.orc-card:focus-visible,
+.orc-seg-btn:focus-visible,
+.orc-input:focus-visible,
+.orc-textarea:focus-visible {
+  outline: 2px solid var(--loja-accent);
+  outline-offset: 2px;
+}
+
+.orc-card-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--loja-surface-2);
+  color: var(--loja-muted);
+  border: 1px solid var(--loja-line);
+}
+
+.orc-card.is-selected .orc-card-tag {
+  background: var(--loja-accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.orc-card strong {
+  font-size: 0.98rem;
+  color: var(--loja-ink);
+  line-height: 1.3;
+}
+
+.orc-card-desc {
+  font-size: 0.85rem;
+  color: var(--loja-body);
+  line-height: 1.48;
+}
+
+.orc-card-price {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--loja-price);
+}
+
+.orc-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.orc-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.orc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.orc-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--loja-ink);
+}
+
+.orc-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.orc-seg-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--loja-line-strong);
+  background: var(--loja-surface);
+  color: var(--loja-body);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.orc-seg-btn:hover {
+  border-color: var(--loja-accent);
+  color: var(--loja-accent);
+}
+
+.orc-seg-btn.is-active {
+  background: var(--loja-accent);
+  border-color: var(--loja-accent);
+  color: #ffffff;
+}
+
+.orc-hint {
+  font-size: 0.8rem;
+  color: var(--loja-muted);
+}
+
+.orc-input,
+.orc-textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.93rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--loja-line-strong);
+  background: var(--loja-input-bg);
+  color: var(--loja-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.orc-input::placeholder,
+.orc-textarea::placeholder {
+  color: var(--loja-muted);
+}
+
+.orc-input:focus,
+.orc-textarea:focus {
+  border-color: var(--loja-accent);
+  box-shadow: 0 0 0 3px var(--loja-accent-soft);
+  outline: none;
+}
+
+.orc-textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.orc-summary-service {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--loja-ink);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.orc-preview-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orc-preview {
+  margin: 0;
+  padding: 12px 13px !important;
+  border-radius: 10px;
+  border: 1px solid var(--loja-line);
+  background: var(--loja-surface-2) !important;
+  color: var(--loja-body) !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .orc-grid,
+  .orc-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {

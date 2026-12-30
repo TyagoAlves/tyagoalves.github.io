@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Nome do produto] — Loja | Tyago Alves</title>
+  <link rel="stylesheet" href="../assets/chrome.css" data-ta-chrome="1">
+  <link rel="stylesheet" href="../loja/css/loja.css">
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="loja-produto-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Início</a> /
+      <a href="../loja/">Loja</a> /
+      <a href="../loja/produtos-fisicos/">[Categoria]</a> /
+      <span aria-current="page">[Nome do produto]</span>
+    </nav>
+
+    <section class="produto-topo">
+      <div class="galeria">
+        <figure class="galeria-principal">
+          <img id="foto-principal" src="../assets/prints/[foto-principal].png" alt="[Legenda curta da foto principal]">
+          <figcaption id="legenda-principal">[Legenda curta descrevendo o que a foto mostra]</figcaption>
+        </figure>
+        <div class="galeria-thumbs" role="list">
+          <button type="button" data-src="../assets/prints/[foto-principal].png" data-legenda="[Legenda 1]">Foto 1</button>
+          <button type="button" data-src="../assets/prints/[foto-mao].png" data-legenda="[Legenda 2 — escala/mão]">Escala</button>
+          <button type="button" data-src="../assets/prints/[foto-detalhe].png" data-legenda="[Legenda 3 — acabamento]">Detalhe</button>
+        </div>
+      </div>
+
+      <div class="bloco-compra">
+        <span class="selo">[Selo: Sob encomenda / Novo / Mais vendido]</span>
+        <h1>[Nome do produto]</h1>
+        <p class="beneficio">[Uma frase curta de benefício]</p>
+        <p class="preco"><strong>R$ [valor]</strong> <span>[parcelamento ou "a partir de R$ X"]</span></p>
+
+        <div class="variacoes">
+          <label for="var-cor">Cor</label>
+          <select id="var-cor">
+            <option value="">[Cor 1]</option>
+            <option value="">[Cor 2]</option>
+          </select>
+          <label for="var-perso">Personalização</label>
+          <input id="var-perso" type="text" placeholder="[Nome, texto ou logo, se houver]">
+          <label for="var-qtd">Quantidade</label>
+          <input id="var-qtd" type="number" min="1" value="1">
+        </div>
+
+        <p class="prazo">Produção: [prazo real] · Envio/retirada: [prazo real] · [Pronta entrega / Sob encomenda]</p>
+
+        <div class="acoes">
+          <a class="btn-primario" href="[link-whatsapp-ou-checkout]">Pedir pelo WhatsApp</a>
+          <a class="btn-secundario" href="../contato/">Contato</a>
+        </div>
+        <p class="canal-info">Canal: WhatsApp · Resposta em até [prazo real de resposta].</p>
+
+        <ul class="selos-confianca">
+          <li>Pix e cartão</li>
+          <li>Feito sob medida</li>
+          <li>Troca em caso de defeito</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="produto-descricao">
+      <h2>Descrição</h2>
+      <p>[O que é, para quem é, onde usar e o que vem na embalagem.]</p>
+    </section>
+
+    <section class="produto-specs">
+      <h2>Especificações</h2>
+      <table>
+        <tbody>
+          <tr><th>Material</th><td>[PLA / PETG / TPU]</td></tr>
+          <tr><th>Medidas</th><td>[largura x altura x profundidade em cm]</td></tr>
+          <tr><th>Peso aproximado</th><td>[g]</td></tr>
+          <tr><th>Cores disponíveis</th><td>[lista]</td></tr>
+          <tr><th>Personalização</th><td>[sim/não — detalhes]</td></tr>
+          <tr><th>Cuidados</th><td>[Não deixar no sol forte; não usar com alimentos quentes se for PLA]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="produto-como-funciona">
+      <h2>Como funciona a encomenda</h2>
+      <ol>
+        <li>Escolher cor e personalização</li>
+        <li>Confirmar pelo WhatsApp</li>
+        <li>Produção em impressão 3D</li>
+        <li>Foto da peça pronta antes do envio</li>
+        <li>Entrega ou retirada e pagamento</li>
+      </ol>
+    </section>
+
+    <section class="produto-faq">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Qual o prazo de produção?</summary><p>[Resposta real]</p></details>
+      <details><summary>Posso personalizar?</summary><p>[Resposta real]</p></details>
+      <details><summary>Como funciona a troca por defeito?</summary><p>[Resposta real]</p></details>
+      <details><summary>Tem retirada local?</summary><p>[Resposta real]</p></details>
+    </section>
+
+    <section class="produto-relacionados">
+      <h2>Itens relacionados</h2>
+      <div class="grade-relacionados"></div>
+    </section>
+  </main>
+
+  <footer id="loja-footer" aria-label="Rodapé do site"></footer>
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../assets/theme-prints.js"></script>
+</body>
+</html>
