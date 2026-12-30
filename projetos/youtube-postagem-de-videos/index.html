@@ -1,53 +1,77 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YouTube Postagem de Vídeos — Tyago Alves</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-  <style>
-    :root { --bg:#0f172a; --card:#111827; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#2563eb; }
-    body { background:var(--bg); color:var(--text); margin:0; font-family:system-ui,-apple-system,sans-serif; line-height:1.6; }
-    .ventoy-box { max-width:920px; margin:2rem auto; padding:0 1rem 3rem; }
-    .ventoy-back { color:#60a5fa; text-decoration:none; font-size:.95rem; }
-    .ventoy-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-top:1rem; }
-    .ventoy-badge { display:inline-block; font-size:.8rem; padding:.2rem .6rem; border-radius:999px; border:1px solid var(--border); color:var(--muted); margin-bottom:.5rem; }
-    .ventoy-actions { display:flex; gap:.75rem; flex-wrap:wrap; margin:1.25rem 0 .5rem; }
-    .ventoy-btn { padding:.65rem 1.1rem; border-radius:8px; text-decoration:none; border:1px solid var(--border); font-weight:600; color:var(--text); background:#1e293b; }
-    .ventoy-btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    table { width:100%; border-collapse:collapse; margin:1rem 0; background:var(--card); }
-    th, td { border:1px solid var(--border); padding:.65rem .8rem; text-align:left; }
-    th { width:220px; color:var(--muted); font-weight:600; }
-    h2 { margin-top:1.75rem; font-size:1.2rem; }
-    ul { padding-left:1.2rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Postagem de Vídeos — Tyago Alves</title>
+<meta name="description" content="Organizador de postagem para YouTube com controle de roteiros, fila de publicação e atalho para copiar título e descrição com um clique.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/theme.css?v=7">
+<link rel="stylesheet" href="../../assets/portal.css?v=1">
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=3">
+<style>
+  .ventoy-spec { width:100%; border-collapse:collapse; margin:16px 0 24px; }
+  .ventoy-spec th, .ventoy-spec td { border:1px solid var(--border, #334155); padding:10px 12px; text-align:left; }
+  .ventoy-spec th { width:200px; opacity:.85; }
+  .ventoy-note { padding:14px 16px; border-left:3px solid var(--accent, #2563eb); background:rgba(37,99,235,.08); border-radius:6px; margin:16px 0; }
+</style>
 </head>
 <body>
-  <main class="ventoy-box">
-    <a class="ventoy-back" href="../../">← Voltar ao portal</a>
-    <section class="ventoy-card">
-      <span class="ventoy-badge">Web · localStorage · GitHub Pages</span>
-      <h1>YouTube Postagem de Vídeos</h1>
-      <p>Controle de roteiros, fila de publicação e cópia rápida de título e descrição.</p>
-      <div class="ventoy-actions">
-        <a class="ventoy-btn primary" href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">Abrir App ao vivo</a>
-        <a class="ventoy-btn" href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">Ver no GitHub</a>
+
+<div id="site-navbar"></div>
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Projetos</a><span>/</span><span>YouTube Postagem de Vídeos</span></div>
+
+  <div class="project-grid">
+    <article class="article-body">
+      <div class="back-row"><a class="back-link" href="../">← Todos os projetos</a></div>
+      <span class="cat-chip" style="background:var(--purple)">Conteúdo & Social</span>
+      <h1>YouTube Postagem de Vídeos: fila editorial e cópia rápida</h1>
+      <p class="lead">Organizador de postagem para YouTube com controle de roteiros, fila de publicação e atalho para copiar título e descrição com um clique.</p>
+      <div class="meta">
+        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
+        <span>30/12/2026</span><span class="sep">•</span>
+        <span>HTML · CSS · JS · Criadores</span>
       </div>
-    </section>
 
-    <h2>Ficha técnica</h2>
-    <table>
-      <tr><th>Tipo</th><td>Aplicação web estática (HTML/CSS/JS)</td></tr>
-      <tr><th>Armazenamento</th><td>Local no navegador (localStorage, sem backend)</td></tr>
-      <tr><th>Hospedagem</th><td>GitHub Pages (branch <code>main</code>, raiz <code>/</code>)</td></tr>
-      <tr><th>Repositório</th><td><a style="color:#60a5fa" href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">TyagoAlves/youtube-postagem-de-videos</a></td></tr>
-    </table>
+      <div class="hero-actions" style="margin:18px 0 22px;">
+        <a class="btn blue" href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">🎬 Abrir app ao vivo</a>
+        <a class="btn ghost" href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">Ver código no GitHub</a>
+      </div>
 
-    <h2>Notas rápidas de uso</h2>
-    <ul>
-      <li>Funciona 100% no navegador, sem necessidade de servidor ou login.</li>
-      <li>Os dados ficam salvos no perfil atual do navegador; evite limpar o cache sem exportar/anotar registros importantes.</li>
-    </ul>
-  </main>
+      <div class="ventoy-note">
+        <strong>Resumo rápido:</strong> aplicação web estática pronta para uso imediato no navegador, sem cadastro, sem backend e com persistência em <code>localStorage</code>.
+      </div>
+
+      <h2>Ficha técnica</h2>
+      <table class="ventoy-spec">
+        <tr><th>Projeto</th><td>YouTube Postagem de Vídeos</td></tr>
+        <tr><th>Stack</th><td>HTML · CSS · JS · Criadores</td></tr>
+        <tr><th>Armazenamento</th><td>Local no navegador (<code>localStorage</code>)</td></tr>
+        <tr><th>Demo / Pages</th><td><a href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">tyagoalves.github.io/youtube-postagem-de-videos/</a></td></tr>
+        <tr><th>Repositório</th><td><a href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">github.com/TyagoAlves/youtube-postagem-de-videos</a></td></tr>
+      </table>
+
+      <h2>Como usar e cuidados</h2>
+      <ul>
+        <li>Abra o app ao vivo para começar a registrar dados no perfil atual do navegador.</li>
+        <li>Como não há banco remoto, evite limpar os dados do site sem exportar ou anotar registros importantes.</li>
+      </ul>
+    </article>
+  </div>
+</div>
+
+<script src="../../assets/theme.js?v=1"></script>
 </body>
 </html>

@@ -318,96 +318,128 @@
   <div class="crumbs"><span>Início</span></div>
 
   <div class="hero-grid">
-    <article>
-      <a class="cat-chip" href="https://tyagoalves.github.io/wintools/">Projeto em destaque</a>
-      <h1>WinTools: trazendo Win+H, Win+Shift+S, Win+Shift+T e Win+V para o Linux</h1>
-      <p class="lead">Migrou do Windows para o Linux e sente falta de ditar por voz, recortar a tela ou consultar o histórico do Ctrl+C? O WinTools v2.0.0 traz painéis flutuantes nativos estilo Windows 11 em GTK3 + Cairo — sem CopyQ nem VOSK, com ditado offline e pacotes para Debian/Ubuntu/Zorin, Fedora, Arch e Alpine.</p>
-      <div class="meta">
-        <span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span>
-        <span>22/12/2026</span><span class="sep">•</span>
-        <span>v2.0.0 · Linux · Python · Open Source</span>
+    <article id="hero-carousel">
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn ghost" id="hero-prev">← Anterior</button>
+        <button type="button" class="btn ghost" id="hero-next">Próximo →</button>
       </div>
-      <figure class="cover">
-        <a href="https://tyagoalves.github.io/wintools/">
-          <img src="assets/wintools-painel.png" alt="Painel do WinTools v2.0.0 no Linux mostrando status dos componentes">
-        </a>
-        <figcaption>Painel do WinTools v2.0.0: configura ditado Whisper offline, captura estilo Windows 11, OCR interativo e histórico nativo com um clique.</figcaption>
-      </figure>
-      <div class="hero-actions">
-        <a class="btn blue" href="https://tyagoalves.github.io/wintools/">🪟 Abrir página do WinTools</a>
-        <a class="btn ghost" href="https://github.com/TyagoAlves/wintools">Ver código no GitHub</a>
+      <div class="hero-slide" style='display:block'>
+        <a class="cat-chip" href="projetos/dashboard-financeiro/">Projeto em destaque</a>
+        <h1>Dashboard Financeiro</h1>
+        <p class="lead">Saldo, contas do mês, cartões e margem para gastar direto no navegador.</p>
+        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Web · localStorage</span></div>
+        <div class="hero-actions">
+          <a class="btn blue" href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">📊 Abrir app ao vivo</a>
+          <a class="btn ghost" href="projetos/dashboard-financeiro/">Ficha técnica</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/dashboard-financeiro" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>      <div class="hero-slide" style='display:none'>
+        <a class="cat-chip" href="projetos/planos-para-2027/">Projeto em destaque</a>
+        <h1>Planos para 2027</h1>
+        <p class="lead">Checklist trimestral, guia de concursos, isenção e treino de questões.</p>
+        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Planejamento · Web</span></div>
+        <div class="hero-actions">
+          <a class="btn blue" href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">🎯 Abrir app ao vivo</a>
+          <a class="btn ghost" href="projetos/planos-para-2027/">Ficha técnica</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/planos-para-2027" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>      <div class="hero-slide" style='display:none'>
+        <a class="cat-chip" href="projetos/quadro-kanban-de-atividades/">Projeto em destaque</a>
+        <h1>Quadro Kanban de Atividades</h1>
+        <p class="lead">Organize tarefas em A fazer, Fazendo e Feito com cartões movíveis.</p>
+        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Produtividade · Web</span></div>
+        <div class="hero-actions">
+          <a class="btn blue" href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">🗂️ Abrir app ao vivo</a>
+          <a class="btn ghost" href="projetos/quadro-kanban-de-atividades/">Ficha técnica</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/quadro-kanban-de-atividades" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>      <div class="hero-slide" style='display:none'>
+        <a class="cat-chip" href="projetos/aplicativo-do-pet/">Projeto em destaque</a>
+        <h1>Aplicativo do Pet</h1>
+        <p class="lead">Perfil, remédios e doses, gastos, exames e linha do tempo no navegador.</p>
+        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>30/12/2026 · Utilidades · Web</span></div>
+        <div class="hero-actions">
+          <a class="btn blue" href="https://tyagoalves.github.io/aplicativo-do-pet/" target="_blank" rel="noopener">🐾 Abrir app ao vivo</a>
+          <a class="btn ghost" href="projetos/aplicativo-do-pet/">Ficha técnica</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/aplicativo-do-pet" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>      <div class="hero-slide" style='display:none'>
+        <a class="cat-chip" href="https://tyagoalves.github.io/wintools/">Projeto em destaque</a>
+        <h1>WinTools v2.0.0</h1>
+        <p class="lead">Win+H, Win+Shift+S, Win+Shift+T e Win+V nativos no Linux com GTK3 + Cairo.</p>
+        <div class="meta"><span>Por <span class="author">Tyago Alves</span></span><span class="sep">•</span><span>22/12/2026 · v2.0.0 · Linux · Python</span></div>
+        <div class="hero-actions">
+          <a class="btn blue" href="https://tyagoalves.github.io/wintools/" target="_blank" rel="noopener">🪟 Abrir app ao vivo</a>
+          <a class="btn ghost" href="https://tyagoalves.github.io/wintools/">Ficha técnica</a>
+          <a class="btn ghost" href="https://github.com/TyagoAlves/wintools" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
     </article>
 
     <aside>
       <h3 class="side-title">Mais destaques</h3>
-      <a class="hl" href="projetos/tiling-i3wm/">
+      <a class="hl" href="projetos/dashboard-financeiro/">
         <span class="num">1</span>
         <span>
-          <span class="t">Tiling i3wm + Barra de Controles</span>
-          <span class="s">i3wm · Layouts Win11, GTK3 e hover 450 ms</span>
+          <span class="t">Dashboard Financeiro</span>
+          <span class="s">Saldo, contas do mês, cartões e margem para gastar</span>
         </span>
-      </a>
-      <a class="hl" href="https://github.com/TyagoAlves/desktop-ryzen5600gt-linux" target="_blank" rel="noopener">
+      </a>      <a class="hl" href="projetos/dashboard-financeiro-app/">
         <span class="num">2</span>
         <span>
-          <span class="t">Desktop Ryzen 5 5600GT + GTX 660</span>
-          <span class="s">Linux · Correção nouveau/Xorg e scripts do PC</span>
+          <span class="t">Dashboard Financeiro App</span>
+          <span class="s">Entradas, saídas e totais salvos no navegador</span>
         </span>
-      </a>
-      <a class="hl" href="projetos/antigravity-no-linux/">
+      </a>      <a class="hl" href="projetos/planos-para-2027/">
         <span class="num">3</span>
         <span>
-          <span class="t">Configurando o Google Antigravity (v2.0+) no Linux</span>
-          <span class="s">Guia &amp; Script · Menu, ícone e terminal</span>
+          <span class="t">Planos para 2027</span>
+          <span class="s">Metas por trimestre, concursos e isenção</span>
         </span>
-      </a>
-      <a class="hl" href="projetos/monitores-no-linux/">
+      </a>      <a class="hl" href="projetos/quadro-kanban-de-atividades/">
         <span class="num">4</span>
         <span>
-          <span class="t">Múltiplos monitores sem EDID (1368×768) no Linux</span>
-          <span class="s">Guia &amp; Script · Xorg e Wayland</span>
+          <span class="t">Quadro Kanban de Atividades</span>
+          <span class="s">Cartões criáveis e movíveis na rotina diária</span>
         </span>
-      </a>
-      <a class="hl" href="projetos/opencode-lite/">
+      </a>      <a class="hl" href="projetos/tiktok-gadgets-conteudo/">
         <span class="num">5</span>
         <span>
-          <span class="t">OpenCode Lite: assistente de código com IA local</span>
-          <span class="s">IA Local · Ollama, OpenRouter e tool calling</span>
+          <span class="t">TikTok Gadgets Conteúdo</span>
+          <span class="s">Roteiros, fila de vídeos e meta de seguidores</span>
         </span>
-      </a>
-      <a class="hl" href="projetos/anonimizador-local-presidio-js/">
+      </a>      <a class="hl" href="projetos/youtube-postagem-de-videos/">
         <span class="num">6</span>
         <span>
-          <span class="t">Anonimizador Local: proteja CPF e e-mails antes de usar IA</span>
-          <span class="s">Privacidade · 100% no navegador</span>
+          <span class="t">YouTube Postagem de Vídeos</span>
+          <span class="s">Roteiros, fila e copiar título/descrição</span>
+        </span>
+      </a>      <a class="hl" href="projetos/aplicativo-do-pet/">
+        <span class="num">7</span>
+        <span>
+          <span class="t">Aplicativo do Pet</span>
+          <span class="s">Remédios, gastos, exames e histórico local</span>
         </span>
       </a>
-
-      <div class="profile-mini">
-        <div class="pm-head">
-          <img src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Tyago Alves">
-          <div>
-            <b>Tyago Alves</b>
-            <small>Brasília, DF · Dev &amp; Ticket Manager</small>
-          </div>
-        </div>
-        <p>Desenvolvedor focado em problemas reais: Linux, Rust, TypeScript, Python, IA local, privacidade e automação.</p>
-      </div>
     </aside>
   </div>
-</div>
-
-<div class="quick">
-  <div class="wrap">
-    <div class="item"><span class="ic">🐧</span><b>Linux &amp; Comunidade</b><p>Ferramentas práticas, scripts e guias diretos ao ponto para melhorar o desktop Linux.</p></div>
-    <div class="item"><span class="ic">🦀</span><b>Software &amp; Full-Stack</b><p>Aplicações desktop e web usando Rust, Tauri, TypeScript, Python e C++.</p></div>
-    <div class="item"><span class="ic">🤖</span><b>IA Local &amp; Privacidade</b><p>LLMs locais, OCR offline, anonimização de dados sensíveis e ferramentas sem telemetria.</p></div>
-    <div class="item"><span class="ic">🔐</span><b>Infra &amp; Segurança</b><p>Redes, firewall FreeBSD/PF, gestão de incidentes, Active Directory e automação.</p></div>
-  </div>
-</div>
-
-<div class="wrap">
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('#hero-carousel .hero-slide'));
+      if (!slides.length) return;
+      let i = 0;
+      const show = (idx) => {
+        i = (idx + slides.length) % slides.length;
+        slides.forEach((el, k) => el.style.display = k === i ? 'block' : 'none');
+      };
+      document.getElementById('hero-prev')?.addEventListener('click', () => show(i - 1));
+      document.getElementById('hero-next')?.addEventListener('click', () => show(i + 1));
+      let timer = setInterval(() => show(i + 1), 7000);
+      const box = document.getElementById('hero-carousel');
+      box?.addEventListener('mouseenter', () => clearInterval(timer));
+      box?.addEventListener('mouseleave', () => timer = setInterval(() => show(i + 1), 7000));
+    })();
+  </script>
 
   <section id="guias">
     <div class="sec-head">
@@ -467,7 +499,80 @@
     <div class="sec-head">
       <h2>Projetos públicos em destaque<span class="dot">.</span></h2>
       <a href="projetos/">Ver todos os projetos →</a>
-    </div>
+    
+<!-- HOME_NOVOS_PROJETOS_START -->
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · CSS · JavaScript · localStorage</span></div>
+        <h3><a href="projetos/dashboard-financeiro/">Dashboard Financeiro</a></h3>
+        <p>Painel financeiro pessoal em HTML, CSS e JavaScript para acompanhar saldo, contas do mês, cartões e quanto dá para gastar sem depender de servidor.</p>
+        <div class="card-links">
+          <a href="projetos/dashboard-financeiro/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/dashboard-financeiro/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/dashboard-financeiro" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--blue)">Finanças & Web</span><span class="badge">HTML · CSS · JS · localStorage</span></div>
+        <h3><a href="projetos/dashboard-financeiro-app/">Dashboard Financeiro App</a></h3>
+        <p>Aplicativo financeiro pessoal para lançar entradas e saídas, acompanhar totais recalculados na hora e manter tudo salvo localmente no navegador.</p>
+        <div class="card-links">
+          <a href="projetos/dashboard-financeiro-app/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/dashboard-financeiro-app/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/dashboard-financeiro-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Planejamento & Estudos</span><span class="badge">HTML · CSS · JS · Produtividade</span></div>
+        <h3><a href="projetos/planos-para-2027/">Planos para 2027</a></h3>
+        <p>Planejador anual com checklist por trimestre, guia de concursos, controle de doações para isenção e treino de questões direto no navegador.</p>
+        <div class="card-links">
+          <a href="projetos/planos-para-2027/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/planos-para-2027/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/planos-para-2027" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--purple)">Produtividade & Web</span><span class="badge">HTML · CSS · JS · Kanban</span></div>
+        <h3><a href="projetos/quadro-kanban-de-atividades/">Quadro Kanban de Atividades</a></h3>
+        <p>Quadro Kanban pessoal para organizar tarefas do dia com cartões criáveis e movíveis entre colunas, sem necessidade de conta ou backend.</p>
+        <div class="card-links">
+          <a href="projetos/quadro-kanban-de-atividades/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/quadro-kanban-de-atividades/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/quadro-kanban-de-atividades" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--blue)">Conteúdo & Social</span><span class="badge">HTML · CSS · JS · Criadores</span></div>
+        <h3><a href="projetos/tiktok-gadgets-conteudo/">TikTok Gadgets Conteúdo</a></h3>
+        <p>Organizador de conteúdo para TikTok focado em gadgets, reunindo ideias, roteiros, vídeos a postar, postados e acompanhamento de meta de seguidores.</p>
+        <div class="card-links">
+          <a href="projetos/tiktok-gadgets-conteudo/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/tiktok-gadgets-conteudo/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/tiktok-gadgets-conteudo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--purple)">Conteúdo & Social</span><span class="badge">HTML · CSS · JS · Criadores</span></div>
+        <h3><a href="projetos/youtube-postagem-de-videos/">YouTube Postagem de Vídeos</a></h3>
+        <p>Organizador de postagem para YouTube com controle de roteiros, fila de publicação e atalho para copiar título e descrição com um clique.</p>
+        <div class="card-links">
+          <a href="projetos/youtube-postagem-de-videos/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/youtube-postagem-de-videos/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/youtube-postagem-de-videos" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-top"><span class="cat" style="color:var(--green, #16a34a)">Utilidades & Web</span><span class="badge">HTML · CSS · JS · localStorage</span></div>
+        <h3><a href="projetos/aplicativo-do-pet/">Aplicativo do Pet</a></h3>
+        <p>Aplicativo de cuidados com pet para registrar perfil, remédios e doses, gastos, exames e linha do tempo com persistência local no navegador.</p>
+        <div class="card-links">
+          <a href="projetos/aplicativo-do-pet/">Abrir página →</a>
+          <a href="https://tyagoalves.github.io/aplicativo-do-pet/" target="_blank" rel="noopener">App ao vivo</a>
+          <a href="https://github.com/TyagoAlves/aplicativo-do-pet" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+<!-- HOME_NOVOS_PROJETOS_END -->
+</div>
     <p class="sec-sub">Todos os projetos com página dedicada, divididos por área de atuação.</p>
 
     <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
