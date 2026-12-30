@@ -156,6 +156,7 @@
   .related-link span{display:block;color:var(--mut,#838ea3);font-size:.79rem;margin-top:2px}
 </style>
 <style id="sidebar-scroll-fix">aside.sidebar{max-height:none!important;overflow-y:visible!important}</style>
+<style id="sidebar-grid-fix">.project-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}aside.sidebar{grid-column:2;align-self:start;max-height:none!important;overflow-y:visible!important}@media (max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}aside.sidebar{grid-column:auto}}</style>
 </head>
 <body>
 <div id="site-navbar"></div>
@@ -242,29 +243,5 @@
       
       </div>
     
-      <div class="side-card outros-blog-card">
-        <h3>Outros projetos no blog</h3>
-        <a class="related-link" href="../youtube-postagem-de-videos/"><b>YouTube Postagem de Vídeos</b><span>Conteúdo & Social · HTML · JS</span></a>
-        <a class="related-link" href="../aplicativo-do-pet/"><b>Aplicativo do Pet</b><span>Utilidades & Web · HTML · JS</span></a>
-        <a class="related-link" href="../dashboard-financeiro/"><b>Dashboard Financeiro</b><span>Finanças & Web · HTML · JS</span></a>
-        <a class="related-link" href="../"><b>Ver todos os projetos →</b><span>Catálogo completo no portal</span></a>
-      </div>
-    </aside>
-  </div>
-<script src="https://tyagoalves.github.io/style/layout.js?v=3" data-active="projetos"></script>
-<script src="../../assets/theme.js?v=1"></script>
-
-</html>
-
-<div class="cta-band">
-  <div class="wrap">
-    <h2>Código aberto, local-first e direto no navegador.</h2>
-    <p>Explore o aplicativo ao vivo, inspecione o código-fonte no GitHub ou volte ao catálogo completo de projetos.</p>
-    <div class="row">
-      <a class="btn blue" href="https://tyagoalves.github.io/tiktok-gadgets-conteudo/" target="_blank" rel="noopener">Abrir app ao vivo</a>
-      <a class="btn ghost" href="https://github.com/TyagoAlves/tiktok-gadgets-conteudo" target="_blank" rel="noopener">Ver no GitHub</a>
-    </div>
-    <small>Grátis e open source (MIT) · Sem telemetria · Dados salvos localmente no navegador</small>
-  </div>
-</div>
+      
 <footer class="ta-footer" id="contato"><div class="ta-wrap"><div class="ta-bottom"><span>© 2026 Tyago Alves · Projetos Open Source</span><span>·</span><a href="https://tyagoalves.github.io/">tyagoalves.github.io</a></div></div></footer>
