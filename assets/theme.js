@@ -46,3 +46,20 @@
     wrapper.appendChild(copy);
   });
 })();
+
+
+(() => {
+  const syncThemeMedia = () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark"
+      || document.documentElement.classList.contains("dark");
+    document.querySelectorAll("img[data-src-light][data-src-dark]").forEach((img) => {
+      const target = isDark ? img.dataset.srcDark : img.dataset.srcLight;
+      if (target && img.getAttribute("src") !== target) img.setAttribute("src", target);
+    });
+  };
+  new MutationObserver(syncThemeMedia).observe(document.documentElement, {
+    attributes: true, attributeFilter: ["data-theme", "class"]
+  });
+  document.addEventListener("DOMContentLoaded", syncThemeMedia);
+  window.addEventListener("load", syncThemeMedia);
+})();

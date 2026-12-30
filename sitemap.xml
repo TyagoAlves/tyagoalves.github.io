@@ -39,4 +39,5 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url><loc>https://tyagoalves.github.io/projetos/gerenciador-ad/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

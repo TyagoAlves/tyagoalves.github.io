@@ -12,7 +12,14 @@
     "marketplace": "Curadoria / Externo",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Seleção de periféricos, setups e acessórios testados na prática.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Cursos",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "setups-e-automacao-linux",
@@ -28,7 +35,14 @@
     "marketplace": "Tyago Store",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Dotfiles, ajustes de tiling/Xorg/Wayland e hardening base para estações Linux.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Sites",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "ferramentas-e-templates-web",
@@ -44,7 +58,14 @@
     "marketplace": "Tyago Store",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Bases estáticas, painéis leves e utilitários web prontos para publicar.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Produtos",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "softwares",
@@ -59,7 +80,14 @@
     "marketplace": "Tyago Store",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Utilitários e aplicações locais focadas em produtividade e privacidade.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Objetos",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "cursos",
@@ -74,7 +102,14 @@
     "marketplace": "Parceiros",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Trilhas práticas e guias estruturados de Linux, redes e automação.",
-    "status": "Afiliado"
+    "status": "Afiliado",
+    "frente": "Serviços",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "e-books",
@@ -89,7 +124,14 @@
     "marketplace": "Tyago Store",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Playbooks técnicos diretos ao ponto para consulta no dia a dia.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Cursos",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "scripts",
@@ -104,7 +146,14 @@
     "marketplace": "Tyago Store",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Rotinas em Shell, PowerShell e Python para provisionamento e suporte.",
-    "status": "Sob consulta"
+    "status": "Sob consulta",
+    "frente": "Sites",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   },
   {
     "slug": "outros",
@@ -119,6 +168,13 @@
     "marketplace": "Externo",
     "cta_label": "Solicitar / Ver detalhes",
     "resumo": "Pacotes complementares, templates e recomendações externas.",
-    "status": "Curadoria"
+    "status": "Curadoria",
+    "frente": "Produtos",
+    "entrega": "Digital / Sob demanda",
+    "beneficios": [
+      "Estrutura testada em produção",
+      "Documentação direta ao ponto",
+      "Suporte inicial via canal oficial"
+    ]
   }
 ]
