@@ -77,6 +77,42 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+html[data-theme="light"] #ta-header-loja {
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] #ta-header-loja .ta-brand {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #ta-header-loja .ta-nav a {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] #ta-header-loja .ta-nav a:hover,
+html[data-theme="light"] #ta-header-loja .ta-nav a[aria-current="page"] {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #ta-header-loja #loja-theme-toggle,
+html[data-theme="light"] #ta-header-loja #ta-lang-toggle,
+html[data-theme="light"] #ta-header-loja .ta-menu-toggle {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a !important;
+}
+
+@media (max-width: 820px) {
+  html[data-theme="light"] #ta-header-loja .ta-nav {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+  }
+}
+
 #ta-header-loja .ta-wrap {
   max-width: var(--ta-chrome-max);
   min-height: var(--ta-header-h);
