@@ -358,99 +358,47 @@
 
 <style id="light-mode-home-fix">
   html[data-theme="light"] #proj-search,
-  html[data-theme="light"] input[type="search"],
-  html[data-theme="light"] [data-proj-search],
   body.light-theme #proj-search,
-  body.light-theme input[type="search"],
-  .light #proj-search,
-  .light input[type="search"] {
-    background: #ffffff;
-    color: #0f172a;
-    border-color: #cbd5e1;
+  .light #proj-search {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
   }
   html[data-theme="light"] #proj-search::placeholder,
-  html[data-theme="light"] input[type="search"]::placeholder,
   body.light-theme #proj-search::placeholder,
   .light #proj-search::placeholder {
-    color: #64748b;
+    color: #64748b !important;
   }
 
-  html[data-theme="light"] .proj-card,
-  html[data-theme="light"] .project-card,
-  body.light-theme .proj-card,
-  .light .proj-card {
-    background: #ffffff;
-    color: #0f172a;
-    border-color: #cbd5e1;
-  }
-  html[data-theme="light"] .proj-card .muted,
-  body.light-theme .proj-card .muted,
-  .light .proj-card .muted {
-    color: #475569;
+  html[data-theme="light"] .card-links,
+  body.light-theme .card-links,
+  .light .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
   html[data-theme="light"] .card-links a,
-  html[data-theme="light"] .proj-card .btn,
-  html[data-theme="light"] .project-card a[href*="github"],
-  html[data-theme="light"] .project-card a[href*="projetos/"],
   body.light-theme .card-links a,
   .light .card-links a {
-    background: #f1f5f9;
+    background: #f8fafc;
     color: #0f172a;
-    border: 1px solid #94a3b8;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
   }
   html[data-theme="light"] .card-links a:hover,
   body.light-theme .card-links a:hover,
   .light .card-links a:hover {
     background: #e2e8f0;
+    border-color: #94a3b8;
     color: #020617;
   }
 </style>
-
-
-<style id="light-mode-buttons-fix">
-  html[data-theme="light"] .card-links a,
-  html[data-theme="light"] .proj-card a[href*="projetos/"],
-  html[data-theme="light"] .proj-card a[href*="github.com"],
-  html[data-theme="light"] .proj-card a[target="_blank"],
-  html[data-theme="light"] article a[href*="projetos/"],
-  html[data-theme="light"] article a[href*="github.com"],
-  body.light-theme .card-links a,
-  .light .card-links a {
-    background: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #0f172a !important;
-  }
-  html[data-theme="light"] .card-links a:hover,
-  html[data-theme="light"] .proj-card a[href*="projetos/"]:hover,
-  html[data-theme="light"] .proj-card a[href*="github.com"]:hover,
-  html[data-theme="light"] .proj-card a[target="_blank"]:hover,
-  body.light-theme .card-links a:hover,
-  .light .card-links a:hover {
-    background: #1e293b !important;
-    color: #ffffff !important;
-  }
-</style>
-
-
-<style id="light-mode-search-fix">
-  html[data-theme="light"] input[placeholder*="Buscar"],
-  html[data-theme="light"] input[type="search"],
-  html[data-theme="light"] #proj-search,
-  html[data-theme="light"] [data-proj-search],
-  body.light-theme input[placeholder*="Buscar"],
-  .light input[placeholder*="Buscar"] {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    border: 1px solid #94a3b8 !important;
-  }
-  html[data-theme="light"] input[placeholder*="Buscar"]::placeholder,
-  html[data-theme="light"] input[type="search"]::placeholder,
-  html[data-theme="light"] #proj-search::placeholder {
-    color: #475569 !important;
-  }
-</style>
-
 </head>
 <body>
 
