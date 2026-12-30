@@ -31,7 +31,7 @@
           <p style="margin:0;font-size:.92rem">${item.resumo}</p>
           <div class="loja-meta"><strong>${preco}</strong></div>
           <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn blue" href="${item.url}" target="_blank" rel="noopener sponsored">${item.cta || "Abrir"}</a>
+            ${/^https?:/i.test(item.url || "") ? `<a class="btn blue" href="${item.url}" target="_blank" rel="noopener sponsored">${item.cta || "Abrir"}</a>` : `<a class="btn blue" href="${item.url}">${item.cta || "Abrir"}</a>`}
           </div>
         </article>
       `;
