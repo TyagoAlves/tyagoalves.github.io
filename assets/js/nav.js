@@ -433,28 +433,31 @@ window.TA_CHROME = Object.freeze({
     if (langBtn && langBtn.dataset.bound !== "1") {
       langBtn.dataset.bound = "1";
       const label = langBtn.querySelector("span:last-child");
-      let currentLang = "pt";
+      let currentLang = "pt-BR";
       try {
-        currentLang = localStorage.getItem("ta-lang") === "en" ? "en" : "pt";
+        currentLang = localStorage.getItem("ta-lang") === "en" ? "en" : "pt-BR";
       } catch (_) {}
       if (label) label.textContent = currentLang === "en" ? "EN" : "PT-BR";
+
+      // Load native i18n module automatically
+      if (!document.querySelector('script[src*="assets/js/i18n.js"]')) {
+        const s = document.createElement("script");
+        s.src = "/assets/js/i18n.js";
+        s.defer = true;
+        (document.head || document.documentElement).appendChild(s);
+      }
+
       langBtn.addEventListener("click", () => {
-        const next = currentLang === "pt" ? "en" : "pt";
+        const next = currentLang === "pt-BR" ? "en" : "pt-BR";
         currentLang = next;
-        try {
-          localStorage.setItem("ta-lang", next);
-        } catch (_) {}
-        if (label) label.textContent = next === "en" ? "EN" : "PT-BR";
-        document.documentElement.lang = next === "en" ? "en" : "pt-BR";
-        if (next === "en") {
-          const url = location.href;
-          if (!/^https?:\/\/(?:127\.0\.0\.1|localhost)/i.test(url)) {
-            window.open(
-              "https://translate.google.com/translate?sl=pt&tl=en&u=" + encodeURIComponent(url),
-              "_blank",
-              "noopener"
-            );
-          }
+        if (typeof window.__taSetLang === "function") {
+          window.__taSetLang(next);
+        } else {
+          try {
+            localStorage.setItem("ta-lang", next);
+          } catch (_) {}
+          if (label) label.textContent = next === "en" ? "EN" : "PT-BR";
+          document.documentElement.lang = next;
         }
       });
     }
