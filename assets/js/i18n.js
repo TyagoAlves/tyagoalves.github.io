@@ -14,11 +14,23 @@
     return nav.indexOf("pt") === 0 ? "pt-BR" : "en";
   }
 
+  function setText(sel, val) {
+    if (!val) return;
+    var el = document.querySelector(sel);
+    if (el) el.textContent = val;
+  }
+
+  function setTitleWithDot(sel, val) {
+    if (!val) return;
+    var el = document.querySelector(sel);
+    if (el) el.innerHTML = val + '<span class="dot">.</span>';
+  }
+
   function applyDict(lang, dict) {
     if (!dict) return;
     document.documentElement.lang = lang;
 
-    // Nav links by href pattern
+    // Header nav links
     var navMap = {
       "/loja/": "nav.loja",
       "/projetos/": "nav.projetos",
@@ -41,20 +53,40 @@
       if (dict[key]) el.textContent = dict[key];
     });
 
-    // Home section titles (non-destructive fallback when data-i18n isn't present)
-    var recTitle = document.getElementById("recrutadores-titulo");
-    if (recTitle && dict["recrutadores.title"]) {
-      recTitle.innerHTML = dict["recrutadores.title"] + '<span class="dot">.</span>';
-    }
-    var recSub = document.querySelector("#recrutadores .sec-sub");
-    if (recSub && dict["recrutadores.sub"]) recSub.textContent = dict["recrutadores.sub"];
-    var recMore = document.querySelector("#recrutadores .sec-head a");
-    if (recMore && dict["recrutadores.more"]) recMore.textContent = dict["recrutadores.more"];
+    // Home sections
+    setTitleWithDot("#recrutadores-titulo", dict["recrutadores.title"]);
+    setText("#recrutadores .sec-sub", dict["recrutadores.sub"]);
+    setText("#recrutadores .sec-head a", dict["recrutadores.more"]);
 
-    var lojaEye = document.querySelector("#loja-destaque .loja-spot-eyebrow");
-    if (lojaEye && dict["loja.spot.eyebrow"]) lojaEye.textContent = dict["loja.spot.eyebrow"];
-    var lojaTitle = document.getElementById("loja-destaque-titulo");
-    if (lojaTitle && dict["loja.spot.title"]) lojaTitle.textContent = dict["loja.spot.title"];
+    setText("#loja-destaque .loja-spot-eyebrow", dict["loja.spot.eyebrow"]);
+    setText("#loja-destaque-titulo", dict["loja.spot.title"]);
+    setText("#loja-destaque .loja-spot-copy > p", dict["loja.spot.desc"]);
+    setText("#loja-destaque .loja-spot-actions a.blue", dict["loja.spot.cta"]);
+    setText("#loja-destaque .loja-spot-actions a.loja-spot-secondary", dict["loja.spot.quote"]);
+
+    setTitleWithDot("#sobre .sec-head h2", dict["sobre.title"]);
+    setText("#sobre .sec-head a", dict["sobre.more"]);
+
+    setTitleWithDot("#projetos-recentes .sec-head h2", dict["recentes.title"]);
+    setText("#projetos-recentes .sec-head a", dict["recentes.more"]);
+    setText("#projetos-recentes .sec-sub", dict["recentes.sub"]);
+
+    // Footer
+    setText("#loja-footer .loja-footer-brand p", dict["footer.tagline"]);
+    var copySpan = document.querySelector("#loja-footer .loja-footer-copy > span:first-child");
+    if (copySpan && dict["footer.copy"]) copySpan.textContent = dict["footer.copy"];
+
+    // Subpages (/sobre/ & /contato/)
+    var path = location.pathname || "/";
+    if (path.indexOf("/sobre") === 0) {
+      setText(".page-hero h1", dict["sobre.page.title"]);
+      setText(".page-hero .lead", dict["sobre.page.lead"]);
+    } else if (path.indexOf("/contato") === 0) {
+      setText(".page-hero h1", dict["contato.page.title"]);
+      setText(".page-hero .lead", dict["contato.page.lead"]);
+      setText(".page-hero .btn.blue", dict["contato.page.quote"]);
+      setText(".page-hero .btn.ghost", dict["contato.page.email"]);
+    }
 
     // Update header toggle label
     var langBtn = document.getElementById("ta-lang-toggle");

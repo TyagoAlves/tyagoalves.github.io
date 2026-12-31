@@ -11,8 +11,20 @@
   "recrutadores.sub": "De suporte técnico, infraestrutura e gestão de incidentes (ITIL 4) para engenharia de software — resolvendo problemas reais com foco em arquitetura, automação e privacidade.",
   "loja.spot.eyebrow": "🛍️ Loja oficial · 5 frentes",
   "loja.spot.title": "Conheça a Loja do Tyago",
+  "loja.spot.desc": "Templates estáticos local-first, scripts prontos, utilitários web offline, cursos selecionados, periféricos testados e setups Linux sob medida — tudo em um catálogo direto, com transparência e resposta em até 1 dia útil.",
   "loja.spot.cta": "Explorar a Loja →",
   "loja.spot.quote": "Pedir orçamento",
   "recentes.title": "Projetos recentes",
-  "recentes.more": "Ver catálogo completo →"
+  "recentes.more": "Ver catálogo completo →",
+  "recentes.sub": "Atualizações recentes em ferramentas Linux, administração de sistemas, IA local e produtividade.",
+  "sobre.title": "Sobre mim & Carreira",
+  "sobre.more": "Abrir página Sobre →",
+  "sobre.page.title": "Olá, eu sou o Tyago Alves",
+  "sobre.page.lead": "Estudante de Análise e Desenvolvimento de Sistemas e Analista de Processos (Ticket Manager) em Brasília, DF — transformando problemas reais em software aberto e ferramentas úteis para Linux.",
+  "contato.page.title": "Vamos conversar",
+  "contato.page.lead": "Fique à vontade para mandar dúvidas sobre qualquer guia, sugerir melhorias nos projetos, trocar ideias sobre Linux e automação ou pedir um orçamento.",
+  "contato.page.quote": "Solicitar orçamento →",
+  "contato.page.email": "Enviar e-mail direto",
+  "footer.tagline": "Blog de tecnologia, guias de Linux e projetos open source — de Brasília para a comunidade dev.",
+  "footer.copy": "© 2026 Tyago Alves · Projetos Open Source"
 }

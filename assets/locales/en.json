@@ -11,8 +11,20 @@
   "recrutadores.sub": "From technical support, infrastructure, and incident management (ITIL 4) to software engineering — solving real-world problems with architecture, automation, and privacy.",
   "loja.spot.eyebrow": "🛍️ Official Store · 5 categories",
   "loja.spot.title": "Explore Tyago's Store",
+  "loja.spot.desc": "Local-first static templates, ready-to-use scripts, offline web utilities, curated courses, tested peripherals, and custom Linux setups — direct catalog with transparent pricing and replies within 1 business day.",
   "loja.spot.cta": "Browse Store →",
   "loja.spot.quote": "Request a quote",
   "recentes.title": "Recent Projects",
-  "recentes.more": "View full catalog →"
+  "recentes.more": "View full catalog →",
+  "recentes.sub": "Recent updates across Linux tools, systems administration, local AI, and productivity apps.",
+  "sobre.title": "About Me & Career",
+  "sobre.more": "Open About page →",
+  "sobre.page.title": "Hi, I'm Tyago Alves",
+  "sobre.page.lead": "Systems Analysis student and Process Analyst (Ticket Manager) based in Brasília, Brazil — turning real-world operational problems into open-source software and practical Linux tools.",
+  "contato.page.title": "Get in Touch",
+  "contato.page.lead": "Feel free to ask about any guide, suggest project improvements, chat about Linux and automation, or request a quote.",
+  "contato.page.quote": "Request a quote →",
+  "contato.page.email": "Send direct email",
+  "footer.tagline": "Tech blog, Linux guides, and open-source projects — from Brasília to the dev community.",
+  "footer.copy": "© 2026 Tyago Alves · Open Source Projects"
 }
