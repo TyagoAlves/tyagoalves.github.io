@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guias de impressão 3D — Ender-3 V3 SE | Tyago Alves</title>
+<meta name="description" content="Resumos próprios sobre a Ender-3 V3 SE a partir de vídeos estudados: upgrades, Klipper, primeira camada perfeita, erros de iniciante, hotend all-metal e avaliação de 2 anos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("theme") || localStorage.getItem("wintools-theme");
+      var mode = (saved === "light" || saved === "dark") ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      document.documentElement.classList.toggle("dark", mode === "dark");
+      document.documentElement.classList.toggle("light", mode === "light");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/portal.css">
+<link rel="stylesheet" href="../../assets/css/chrome.css" data-ta-chrome="1">
+<style>
+  .guide-list{
+    display:grid;
+    gap:20px;
+    margin:24px 0 36px;
+  }
+  .guide-item{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--surface);
+    padding:22px 24px;
+    box-shadow:var(--card-shadow-rest);
+  }
+  .guide-item h2{
+    margin:6px 0 12px;
+    font-size:1.25rem;
+    line-height:1.35;
+    color:var(--ink);
+  }
+  .guide-item p{
+    margin:0 0 14px;
+    color:var(--sub);
+    line-height:1.7;
+    font-size:.97rem;
+  }
+  .guide-item p strong{
+    color:var(--ink);
+  }
+  .guide-num{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    background:rgba(46,229,157,.14);
+    color:var(--green);
+  }
+  .guide-source{
+    margin:0;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+    font-size:.88rem;
+    color:var(--mut);
+  }
+  .guide-source a{
+    color:var(--blue);
+    font-weight:600;
+    text-decoration:none;
+  }
+  .guide-source a:hover{
+    text-decoration:underline;
+  }
+  .guide-back{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:8px;
+    color:var(--blue);
+    font-weight:600;
+    text-decoration:none;
+  }
+  .guide-back:hover{
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../../">Início</a><span>/</span><a href="../">Blog &amp; Guias</a><span>/</span><span>Ender-3 V3 SE</span></div>
+
+  <div class="page-hero">
+    <span class="cat-chip" style="background:var(--green)">Guia · Impressão 3D</span>
+    <h1>Guias de impressão 3D — Ender-3 V3 SE</h1>
+    <p class="lead">Resumos próprios a partir de vídeos que estudei, com crédito e link para o original. Use como ponto de partida e confira sempre o vídeo completo antes de mexer na sua máquina.</p>
+  </div>
+
+  <section class="guide-list" aria-label="Lista de guias sobre a Ender-3 V3 SE">
+    <article class="guide-item">
+      <span class="guide-num">Guia 1</span>
+      <h2>1. A verdade sobre a Ender-3 V3 SE após 3 meses</h2>
+      <p><strong>O que aprendi:</strong> a SE entrega qualidade alta, mas cobra aprendizado. Os três upgrades que mais mudam o jogo são hotend cerâmico (menos entupimento, temperatura estável, abre caminho para TPU), secadora de filamento (umidade é a causa silenciosa de impressão ruim) e tubo PTFE guiando o filamento (menos poeira). No software, Orca Slicer com bons perfis de velocidade e temperatura transforma a máquina. Acima de ~100 mm/s, vibração e manutenção em dia decidem a qualidade. Veredito do autor: vale para quem quer aprender impressão de verdade; quem quer só apertar o botão vai sofrer em qualquer máquina.</p>
+      <p class="guide-source">Vídeo original: <a href="https://www.youtube.com/watch?v=XXqoeTXFufo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=XXqoeTXFufo</a></p>
+    </article>
+
+    <article class="guide-item">
+      <span class="guide-num">Guia 2</span>
+      <h2>2. Klipper na Ender-3 V3 SE, sem medo e com ajuda de IA</h2>
+      <p><strong>O que aprendi:</strong> dá para levar a SE muito além do original. Upgrades que ajudaram de verdade: trilho linear no eixo X, bico/hotend cerâmico, cooler duplo de peça, sensor de fim de filamento e luminária. Antes do Klipper, o OctoPrint já resolve enviar arquivo por Wi-Fi e monitorar pelo celular, mas tanto ele quanto o Klipper perdem a recuperação nativa de queda de energia do cartão SD. O caminho do Klipper: Raspberry Pi (2 GB já serve) com Mainsail, firmware compilado para a sua placa (confira se termina em C13 ou C14), <code>printer.cfg</code> bem configurado e calibrações na ordem Z offset, mapa da mesa e, opcional, input shaping com acelerômetro. A tela original para de funcionar com Klipper, isso é normal. IA ajuda muito no processo, colando prints e erros.</p>
+      <p class="guide-source">Vídeo original: <a href="https://www.youtube.com/watch?v=JXjvsIK3J8w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JXjvsIK3J8w</a></p>
+    </article>
+
+    <article class="guide-item">
+      <span class="guide-num">Guia 3</span>
+      <h2>3. Primeira camada perfeita na Ender-3 V3 SE</h2>
+      <p><strong>O que aprendi:</strong> primeira camada boa é método, não sorte. Comece com cold pull: aqueça o bico a ~90 °C e puxe o filamento para tirar resíduos, assim nada pinga durante o nivelamento. Rode o nivelamento automático com bico e mesa quentes e salve a configuração. Depois imprima um quadrado grande de teste (15×15 cm até 22×22 cm), camada de 0,2 mm e primeira camada lenta, entre 30 e 50 mm/s, ajustando o Z offset durante a impressão: camada áspera é bico perto demais (deixe o valor menos negativo); linhas abertas é bico alto (deixe mais negativo), sempre de pouquinho em pouquinho. Nunca copie o offset de outra máquina. Salve a configuração no fim, lave a placa com detergente neutro de tempos em tempos e evite tocar nela com a mão.</p>
+      <p class="guide-source">Vídeo original: <a href="https://www.youtube.com/watch?v=LneV1tpVZAU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=LneV1tpVZAU</a></p>
+    </article>
+
+    <article class="guide-item">
+      <span class="guide-num">Guia 4</span>
+      <h2>4. Erros de iniciante nos primeiros 30 dias</h2>
+      <p><strong>O que aprendi:</strong> não compre filamento só pelo preço; teste marcas e valide antes de estocar. Filamento tem que chegar a vácuo e ser guardado a vácuo com sílica. Nada de vento direto na peça e nada de mudar a temperatura do quarto no meio da impressão. Faça sempre uma peça teste antes de produzir em quantidade, principalmente ao trocar de marca ou cor. Limpe a placa PEI só com detergente neutro e lado amarelo da bucha. Para pintar: primer, tinta fosca adequada e verniz. Cuidado com direitos autorais ao vender personagens. AMS ou troca manual de cor depende do nicho: cor na mesma camada pede sistema multicolor; peça em partes separadas dispensa. Manutenção preventiva a cada ~30 dias.</p>
+      <p class="guide-source">Vídeo original: <a href="https://www.youtube.com/watch?v=udkQiiWHCDc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=udkQiiWHCDc</a></p>
+    </article>
+
+    <article class="guide-item">
+      <span class="guide-num">Guia 5</span>
+      <h2>5. Melhorias obrigatórias na Ender-3 V3 SE</h2>
+      <p><strong>O que aprendi:</strong> dois upgrades baratos resolvem os problemas mais chatos da SE. O primeiro é trocar o hotend original, que tem um tubinho de PTFE dentro da garganta que com o calor fecha e para de extrudar depois de alguns meses, por um hotend all-metal completo (bloco, garganta, resistência, sensor e bico juntos, cerca de R$ 30 no AliExpress na época do vídeo). Com bico de aço endurecido, a troca de bico passa de ~5 kg para 30–50 kg de filamento, pedindo só ~5 °C a mais de temperatura. O segundo é uma placa PEI dupla face (235×235 mm serve na SE): um lado PEI texturizado, outro com efeito (triângulos, estrelas, fibra de carbono) que transfere para a primeira camada de chaveiros e luminárias. Depois de trocar hotend, bico ou placa: rode o Auto PID do bico e da mesa nas temperaturas que você usa, salve as configurações e refaça o nivelamento com o offset, tudo sem filamento carregado para não pingar. Se só der para escolher um upgrade, o autor escolhe o hotend.</p>
+      <p class="guide-source">Vídeo original: <a href="https://www.youtube.com/watch?v=Ij8cIYt4fXI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Ij8cIYt4fXI</a></p>
+    </article>
+
+    <article class="guide-item">
+      <span class="guide-num">Guia 6</span>
+      <h2>6. Ender-3 V3 SE depois de 2 anos de uso diário</h2>
+      <p><strong>O que aprendi:</strong> com os preços das impressoras subindo no Brasil, a SE continua sendo a máquina de entrada imbatível na faixa até R$ 2.000. Em 2 anos de uso praticamente diário, o único problema recorrente foi a garganta com tubo PTFE dentro do hotend, que deforma com o calor e entope a cada 2–3 meses; trocar o hotend por um all-metal resolve de vez. Nivelamento automático é bom, mas pede ajuste fino de Z offset de vez em quando. Velocidade real com qualidade: até ~100 mm/s, os 250 mm/s anunciados são deslocamento. Ela é excelente para PLA, PETG e TPU; ABS até imprime em máquina aberta nos testes, mas não é o trabalho dela, ABS/ASA pedem máquina fechada. Peças de reposição são baratíssimas no AliExpress. O segredo da qualidade não é a máquina, é calibração: fluxo, velocidade e temperatura bem ajustados entregam bustos, articulados e peças gigantes em partes com camada 0,16 mm. Comece com uma cor só, domine os parâmetros e só depois pense em multicolor.</p>
+      <p class="guide-source">Vídeo original: canal Baú de Experiências (Hugo), avaliação da Ender-3 V3 SE após 2 anos de uso.</p>
+    </article>
+  </section>
+
+  <a class="guide-back" href="../">← Voltar para todos os guias</a>
+</main>
+
+<footer id="loja-footer" aria-label="Rodapé do site"></footer>
+<script src="../../assets/js/nav.js" defer></script>
+</body>
+</html>
